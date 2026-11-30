@@ -1,0 +1,93 @@
+/* Direct stylesheet authoring is an advanced feature. Knowledge of CSS required.*/
+
+/*.apexcharts-bar-series path {*/
+/*    transform: none !important;*/
+/*    transition: none !important;*/
+/*}*/
+/**/
+/*/* Used for shift schedule view */*/
+/*.psc-stripe-background {*/
+/*    background: repeating-linear-gradient(*/
+/*        45deg,*/
+/*        var(--base-color, #606dbc), /* Fallback value is #606dbc */*/
+/*        var(--base-color, #606dbc) 10px,*/
+/*        var(--alternate-color, #465298) 10px,*/
+/*        var(--alternate-color, #465298) 20px*/
+/*    );*/
+/*}*/
+/**/
+/*/* Used for loading blur */*/
+/*.psc-blur>* {*/
+/*	filter: blur(5px);	*/
+/*}*/
+
+/*.psc-disable-blur {*/
+/*	filter: blur(0) !important;	*/
+/*}*/
+
+
+:root {
+	--white: #F8F2E6;
+	--darkBlue: #2E4A67;
+	--red: #C22D2E;
+	--green: #597D4F;
+	--yellow: #FFDE70;
+	--lightBlue: #A3C4EB;
+
+/* This will be all of the light mode colors */
+
+	/* Neutrals */
+	--neutral-10: #FAFAFA;
+	--neutral-20: #F4F4F4;
+	--neutral-30: #D8D8D8;
+	--neutral-40: #BDBDBD;
+	--neutral-50: #A1A1A1;
+	--neutral-60: #767676;
+	--neutral-70: #5E5E5E;
+	--neutral-80: #515151;
+	--neutral-90: #323232;
+	--neutral-100: #161616;
+	
+	--sideBarLight: #ededed;
+	--container: #ededed;
+	--containerNested: var(--neutral-30);
+	--callToAction: #0C7BB3;
+  
+}
+
+.ia_popup {
+    border-radius: 20px;
+    border: none; /* Optional: remove or customize the default border */
+    overflow: hidden; /* Ensures inner content respects the rounded corners */
+}
+/*  .alarmTable .alarmTableToolbar .alarmPreFiltersFilter .alarmPreFiltersPillsCCC .alarmPreFiltersPillsContainer .alarmPreFiltersPills .alarmPreFilterPill .alarmPreFilterPillClose {*/
+/*  cursor:pointer;*/
+/*  margin-left:5px;*/
+/*  padding-right:4px;*/
+/*  display:flex;*/
+/*  align-items:center;*/
+/*  width:20px;*/
+/*  color: #000000;*/
+/*  fill: black;*/
+/*  .iaCloseIcon {*/
+/*    fill:#000000;*/
+/*  }*/
+/*}*/
+/**/
+/*.alarmTable .alarmTableToolbar .alarmPreFiltersFilter .alarmPreFiltersPillsCCC .alarmPreFiltersPillsContainer .alarmPreFiltersPills .alarmPreFilterPill .alarmPreFilterPillClose:hover {*/
+/*  fill-opacity:50%; */
+/*}*/
+/**/
+/* --infoSecondary: yellow; /* blue-30 *.dateSelectInput > select:nth-child(1) */*/
+/**/
+/*ia_dateTimePicker>.iaDateRangePicker.ia_dateRangePicker>.monthAndYearSelectorContainer>.iaMonthSelector.monthSelectorContainer>.iaSelectCommon.dateSelectInput.monthSelector.ia_select.popup-not-draggable>select.iaSelectCommon_select.ia_select__select:hover {*/
+/*	color: purple;*/
+/*}*/
+/**/
+/*.dateSelectInput.select:hover{*/
+/*	fill:yellow;*/
+/*}*/
+/**/
+/*.ia_dateRangePicker__calendar__dayTile:hover:not(.ia_dateRangePicker__calendar__dayTile--fillerTile):not(.ia_dateRangePicker__calendar__dayTile--node):not(.ia_dateRangePicker__calendar__dayTile--rangeNode):not(.ia_dateRangePicker__calendar__dayTile--outOfRange):not(.hasTouch) {*/
+/*	background-color: var(--callToAction--hover);*/
+/*}*/

@@ -1,0 +1,131 @@
+{
+  "custom": {},
+  "params": {
+    "backgroundColor": "var(--neutral-20)",
+    "selectedColor": "#EDEDED",
+    "textColor": "#252525"
+  },
+  "propConfig": {
+    "params.backgroundColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.selectedColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textColor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 685,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.backgroundColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.selectedColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.selectedColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.textColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.textColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "Utilities/Navigation/Sidebar/sidebarLinks"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Footer"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.params.textColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.textColor"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Utilities/Navigation/Sidebar/Components/sidebarFooter"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Util"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.background": {
+        "binding": {
+          "config": {
+            "path": "view.params.backgroundColor"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "border-right": "1px solid var(--neutral-30)",
+        "classes": "nav",
+        "font-Family": "Roboto, sans-serif",
+        "font-size": "0.9rem",
+        "paddingBottom": "1rem"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

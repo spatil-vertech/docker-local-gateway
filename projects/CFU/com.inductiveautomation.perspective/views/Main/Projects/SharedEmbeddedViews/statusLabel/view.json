@@ -1,0 +1,224 @@
+{
+  "custom": {},
+  "params": {
+    "state": "Clear"
+  },
+  "propConfig": {
+    "params.state": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 39,
+      "width": 77
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Drawing"
+        },
+        "position": {
+          "basis": "77px"
+        },
+        "propConfig": {
+          "props.elements[0].elements[0].fill.paint": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.state"
+              },
+              "transforms": [
+                {
+                  "fallback": "#00D900",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": "Normal",
+                      "output": "#00D900"
+                    },
+                    {
+                      "input": "Alert",
+                      "output": "#D90000"
+                    },
+                    {
+                      "input": "Warning",
+                      "output": "#D97700"
+                    }
+                  ],
+                  "outputType": "color",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.elements[0].elements[1].text": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.state"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "fill": {},
+                  "name": "Test",
+                  "opacity": 0.7,
+                  "specialPath": {
+                    "end": 0,
+                    "height": 26.214285758989718,
+                    "slice": true,
+                    "start": 0,
+                    "width": 71.30000016093254,
+                    "x": 0,
+                    "y": 6.25
+                  },
+                  "stroke": {
+                    "opacity": 0.2704777717590332,
+                    "paint": "#000000"
+                  },
+                  "type": "perspective-arc"
+                },
+                {
+                  "fill": {
+                    "opacity": "",
+                    "paint": "#223631"
+                  },
+                  "fontSize": "12px",
+                  "name": "Clear",
+                  "type": "text",
+                  "x": "21.062110900878906",
+                  "y": "23.049999237060547"
+                }
+              ],
+              "name": "group",
+              "type": "group"
+            }
+          ]
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "meta": {
+          "name": "MoreLetters_0"
+        },
+        "position": {
+          "basis": "77px",
+          "display": false
+        },
+        "propConfig": {
+          "props.elements[0].elements[0].fill.paint": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.state"
+              },
+              "transforms": [
+                {
+                  "fallback": "#00D900",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": "Normal",
+                      "output": "#00D900"
+                    },
+                    {
+                      "input": "Alert",
+                      "output": "#D90000"
+                    },
+                    {
+                      "input": "Warning",
+                      "output": "#D97700"
+                    }
+                  ],
+                  "outputType": "color",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.elements[0].elements[1].text": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.state"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "fill": {},
+                  "name": "Test",
+                  "opacity": 0.7,
+                  "specialPath": {
+                    "end": 0,
+                    "height": 26.214285758989718,
+                    "slice": true,
+                    "start": 0,
+                    "width": 71.30000016093254,
+                    "x": 0,
+                    "y": 6.25
+                  },
+                  "stroke": {
+                    "opacity": 0.2704777717590332,
+                    "paint": "#000000"
+                  },
+                  "type": "perspective-arc"
+                },
+                {
+                  "fill": {
+                    "opacity": "",
+                    "paint": "#223631"
+                  },
+                  "fontSize": "12px",
+                  "name": "Clear",
+                  "type": "text",
+                  "x": "13.262112617492676",
+                  "y": "22.85000228881836"
+                }
+              ],
+              "name": "group",
+              "type": "group"
+            }
+          ]
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.state": {
+        "binding": {
+          "config": {
+            "path": "view.params.state"
+          },
+          "type": "property"
+        },
+        "onChange": {
+          "enabled": null,
+          "script": "\t#script for if the word is 6+ letters \n\t#normal or warning\n\tif currentValue.value \u003d\u003d \"Normal\" or currentValue.value \u003d\u003d \"Warning\":\n\t\tself.getChild(\"Drawing\").position.display \u003d False\n\t\tself.getChild(\"MoreLetters_0\").position.display \u003d True\n\telse:\n\t\tself.getChild(\"Drawing\").position.display \u003d True\n\t\tself.getChild(\"MoreLetters_0\").position.display \u003d False"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "paddingTop": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

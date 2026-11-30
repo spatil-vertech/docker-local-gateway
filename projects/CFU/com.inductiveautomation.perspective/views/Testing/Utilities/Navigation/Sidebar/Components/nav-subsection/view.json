@@ -1,0 +1,277 @@
+{
+  "custom": {
+    "linkId": "8a59b7ac-4773-4939-8951-f5e1a1075002",
+    "showChildLinks": false
+  },
+  "params": {
+    "backgroundColor": "var(--neutral-20)",
+    "icon": "material/face",
+    "items": [],
+    "label": "Label",
+    "linkId": 1,
+    "parentLabel": "",
+    "parentLinkId": 1,
+    "selectedColor": "#EDEDED",
+    "target": "",
+    "textColor": "#252525"
+  },
+  "propConfig": {
+    "custom.linkId": {
+      "persistent": true
+    },
+    "custom.showChildLinks": {
+      "persistent": true
+    },
+    "params.backgroundColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.icon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.items": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.linkId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.parentLabel": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.parentLinkId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.selectedColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.target": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textColor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 250,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.backgroundColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.isParent": {
+            "binding": {
+              "config": {
+                "path": "view.params.items"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn True if value else False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.params.label": {
+            "binding": {
+              "config": {
+                "path": "view.params.label"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.linkId": {
+            "binding": {
+              "config": {
+                "path": "view.params.linkId"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.materialIcon": {
+            "binding": {
+              "config": {
+                "path": "view.params.icon"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.parentLabel": {
+            "binding": {
+              "config": {
+                "path": "view.params.parentLabel"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.parentLinkId": {
+            "binding": {
+              "config": {
+                "path": "view.params.parentLinkId"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.selectedColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.selectedColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.target": {
+            "binding": {
+              "config": {
+                "path": "view.params.target"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.textColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.textColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "isSelected": false,
+            "isSubLink": true
+          },
+          "path": "Utilities/Navigation/Sidebar/Components/nav-link"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.showChildLinks"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "backgroundColor": "{view.params.backgroundColor}",
+                  "items": "{view.params.items}",
+                  "selectedColor": "{view.params.selectedColor}",
+                  "textColor": "{view.params.textColor}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tsubItems \u003d []\n\t\n\tfor item in value.items:\n\t\tsubItems.append({\n\t\t\t\"icon\": item.get(\"icon\", \"\"),\n\t\t\t\"items\": item.get(\"items\", []),\n\t\t\t\"label\": item.get(\"label\", \"\"),\n\t\t\t\"target\": item.get(\"target\", \"#\"),\n\t\t\t\"backgroundColor\": item.get(\"backgroundColor\", value.backgroundColor),\n\t\t\t\"textColor\": item.get(\"textColor\", value.textColor),\n\t\t\t\"selectedColor\": item.get(\"selectedColor\", value.selectedColor),\n\t\t\t\"isSubLink\": True,\n\t\t\t\"linkId\": str(uuid.uuid4()),\n\t\t\t\"isSelected\": False\n\t\t})\n\t\t\n\treturn subItems",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.backgroundColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementPosition": {
+            "basis": "auto",
+            "grow": 0,
+            "shrink": 0
+          },
+          "path": "Utilities/Navigation/Sidebar/nav-link",
+          "style": {
+            "overflow": "hidden"
+          },
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "events": {
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\timport uuid\n\tself.view.custom.showChildLinks \u003d False\n\t\n\tself.view.custom.linkId \u003d str(uuid.uuid4())"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "gap": "8px",
+        "overflow": "hidden"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "showChildLink",
+          "pageScope": true,
+          "script": "\tif payload[\"linkId\"] \u003d\u003d self.view.custom.linkId:\n\t\tself.view.custom.showChildLinks \u003d payload[\"show\"]",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

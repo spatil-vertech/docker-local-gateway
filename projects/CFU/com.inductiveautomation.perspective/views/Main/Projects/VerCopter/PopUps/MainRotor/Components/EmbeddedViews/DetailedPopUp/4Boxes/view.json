@@ -1,0 +1,374 @@
+{
+  "custom": {},
+  "params": {
+    "title": "Blade Pitch"
+  },
+  "propConfig": {
+    "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 275,
+      "width": 446
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "446px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.title"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "16px",
+                        "fontWeight": "normal"
+                      },
+                      "text": "Collective"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "bolder"
+                      },
+                      "text": 8.4
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Collective"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "--neutral-20",
+                    "borderBottomLeftRadius": "15px",
+                    "borderBottomRightRadius": "15px",
+                    "borderColor": "#c0c0c0",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": "15px",
+                    "borderTopRightRadius": "15px",
+                    "borderWidth": "0.5px",
+                    "overflow": "hidden",
+                    "paddingBottom": "10px",
+                    "paddingLeft": "15px",
+                    "paddingRight": "15px",
+                    "paddingTop": "15px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "16px",
+                        "fontWeight": "normal"
+                      },
+                      "text": "Cyclic lat"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "bolder"
+                      },
+                      "text": 2.1
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Collective_0"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "--neutral-20",
+                    "borderBottomLeftRadius": "15px",
+                    "borderBottomRightRadius": "15px",
+                    "borderColor": "#c0c0c0",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": "15px",
+                    "borderTopRightRadius": "15px",
+                    "borderWidth": "0.5px",
+                    "overflow": "hidden",
+                    "paddingBottom": "10px",
+                    "paddingLeft": "15px",
+                    "paddingRight": "15px",
+                    "paddingTop": "15px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Row1"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "justify": "space-between",
+              "style": {
+                "paddingBottom": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "16px",
+                        "fontWeight": "normal"
+                      },
+                      "text": "Cycling long"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "bolder"
+                      },
+                      "text": -1.4
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Collective"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "--neutral-20",
+                    "borderBottomLeftRadius": "15px",
+                    "borderBottomRightRadius": "15px",
+                    "borderColor": "#c0c0c0",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": "15px",
+                    "borderTopRightRadius": "15px",
+                    "borderWidth": "0.5px",
+                    "overflow": "hidden",
+                    "paddingBottom": "10px",
+                    "paddingLeft": "15px",
+                    "paddingRight": "15px",
+                    "paddingTop": "15px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "16px",
+                        "fontWeight": "normal"
+                      },
+                      "text": "Track / balance"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Label_0"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "22px",
+                        "fontWeight": "bolder"
+                      },
+                      "text": "In track"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Collective_0"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "--neutral-20",
+                    "borderBottomLeftRadius": "15px",
+                    "borderBottomRightRadius": "15px",
+                    "borderColor": "#c0c0c0",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": "15px",
+                    "borderTopRightRadius": "15px",
+                    "borderWidth": "0.5px",
+                    "overflow": "hidden",
+                    "paddingBottom": "10px",
+                    "paddingLeft": "15px",
+                    "paddingRight": "15px",
+                    "paddingTop": "15px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Row2"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "justify": "space-between",
+              "style": {
+                "paddingTop": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "--neutral-20",
+        "borderBottomLeftRadius": "15px",
+        "borderBottomRightRadius": "15px",
+        "borderColor": "#c0c0c0",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "15px",
+        "borderTopRightRadius": "15px",
+        "borderWidth": "0.5px",
+        "overflow": "hidden",
+        "paddingBottom": "10px",
+        "paddingLeft": "15px",
+        "paddingRight": "15px",
+        "paddingTop": "15px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

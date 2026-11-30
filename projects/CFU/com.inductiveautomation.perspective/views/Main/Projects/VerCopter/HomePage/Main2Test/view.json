@@ -1,0 +1,1274 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 704,
+      "width": 1201
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Drawing"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "fill": {
+                    "paint": "#FFFFFF"
+                  },
+                  "height": "700",
+                  "id": "background",
+                  "name": "background",
+                  "type": "rect",
+                  "width": "1200",
+                  "x": "0",
+                  "y": "0"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#55737B"
+                      },
+                      "id": "mainRotor_bladeLeft",
+                      "name": "mainRotor_bladeLeft",
+                      "points": "106,344 542,120 553,140 114,366",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#55737B"
+                      },
+                      "id": "mainRotor_bladeRight",
+                      "name": "mainRotor_bladeRight",
+                      "points": "578,106 968,12 992,16 1000,30 588,132",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "id": "mainRotor_bladeLeftStripe",
+                      "name": "mainRotor_bladeLeftStripe",
+                      "stroke": {
+                        "paint": "#7E9CA3",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "140",
+                      "x2": "535",
+                      "y1": "342",
+                      "y2": "138"
+                    },
+                    {
+                      "id": "mainRotor_bladeRightStripe",
+                      "name": "mainRotor_bladeRightStripe",
+                      "stroke": {
+                        "paint": "#7E9CA3",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "600",
+                      "x2": "975",
+                      "y1": "118",
+                      "y2": "26"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#5E777D"
+                      },
+                      "height": "64",
+                      "id": "mainRotor_mast",
+                      "name": "mainRotor_mast",
+                      "rx": "6",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "type": "rect",
+                      "width": "14",
+                      "x": "557",
+                      "y": "128"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#3F5559"
+                      },
+                      "id": "mainRotor_gripLeft",
+                      "name": "mainRotor_gripLeft",
+                      "points": "520,128 548,114 556,130 528,140",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#3F5559"
+                      },
+                      "id": "mainRotor_gripRight",
+                      "name": "mainRotor_gripRight",
+                      "points": "576,114 604,118 600,132 578,132",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "cx": "564",
+                      "cy": "126",
+                      "fill": {
+                        "paint": "#2B3E43"
+                      },
+                      "id": "mainRotor_hub",
+                      "name": "mainRotor_hub",
+                      "rx": "20",
+                      "ry": "13",
+                      "stroke": {
+                        "paint": "#16252A",
+                        "width": "2"
+                      },
+                      "type": "ellipse"
+                    },
+                    {
+                      "fill": {
+                        "paint": "transparent"
+                      },
+                      "id": "mainRotor_hubLink",
+                      "name": "mainRotor_hubLink",
+                      "points": "552,118 560,104 568,104 574,120",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#E8EEF0",
+                        "width": "3"
+                      },
+                      "type": "polyline"
+                    },
+                    {
+                      "cx": "564",
+                      "cy": "128",
+                      "fill": {
+                        "paint": "#E8EEF0"
+                      },
+                      "id": "mainRotor_hubCap",
+                      "name": "mainRotor_hubCap",
+                      "r": "6",
+                      "type": "circle"
+                    }
+                  ],
+                  "id": "mainRotor",
+                  "name": "mainRotor",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#4E6A72"
+                      },
+                      "id": "airframe_tailBoom",
+                      "name": "airframe_tailBoom",
+                      "points": "690,300 1098,76 1114,96 718,346",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "3"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "id": "airframe_boomStripe",
+                      "name": "airframe_boomStripe",
+                      "stroke": {
+                        "paint": "#6A8890",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "720",
+                      "x2": "1100",
+                      "y1": "318",
+                      "y2": "90"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#557A84"
+                      },
+                      "id": "airframe_finA",
+                      "name": "airframe_finA",
+                      "points": "805,238 830,198 868,226 858,262",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#557A84"
+                      },
+                      "id": "airframe_finB",
+                      "name": "airframe_finB",
+                      "points": "895,196 920,154 958,184 944,222",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#5A8290"
+                      },
+                      "id": "airframe_verticalStabilizer",
+                      "name": "airframe_verticalStabilizer",
+                      "points": "944,82 982,62 986,156 948,166",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#5A7C86"
+                      },
+                      "id": "airframe_boomFairing",
+                      "name": "airframe_boomFairing",
+                      "points": "682,312 716,290 738,330 712,356",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    }
+                  ],
+                  "id": "airframe",
+                  "name": "airframe",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#55737B"
+                      },
+                      "height": "116",
+                      "id": "tailRotor_bladeUp",
+                      "name": "tailRotor_bladeUp",
+                      "rx": "5",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "transform": "rotate(4)",
+                      "type": "rect",
+                      "width": "14",
+                      "x": "-6",
+                      "y": "-124"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#55737B"
+                      },
+                      "height": "116",
+                      "id": "tailRotor_bladeDown",
+                      "name": "tailRotor_bladeDown",
+                      "rx": "5",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "transform": "rotate(-6)",
+                      "type": "rect",
+                      "width": "14",
+                      "x": "-6",
+                      "y": "8"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#4A666D"
+                      },
+                      "height": "76",
+                      "id": "tailRotor_bladeRight",
+                      "name": "tailRotor_bladeRight",
+                      "rx": "5",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "transform": "rotate(105)",
+                      "type": "rect",
+                      "width": "12",
+                      "x": "-6",
+                      "y": "-80"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#4A666D"
+                      },
+                      "height": "70",
+                      "id": "tailRotor_bladeLeft",
+                      "name": "tailRotor_bladeLeft",
+                      "rx": "5",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "transform": "rotate(100)",
+                      "type": "rect",
+                      "width": "12",
+                      "x": "-6",
+                      "y": "4"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#2B3E43"
+                      },
+                      "id": "tailRotor_hub",
+                      "name": "tailRotor_hub",
+                      "r": "9",
+                      "stroke": {
+                        "paint": "#16252A",
+                        "width": "2"
+                      },
+                      "type": "circle"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#E8EEF0"
+                      },
+                      "id": "tailRotor_hubCap",
+                      "name": "tailRotor_hubCap",
+                      "r": "4",
+                      "type": "circle"
+                    }
+                  ],
+                  "id": "tailRotor",
+                  "name": "tailRotor",
+                  "transform": "translate(1052,124)",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#8E999C"
+                      },
+                      "id": "landingGear_rearStrut",
+                      "name": "landingGear_rearStrut",
+                      "points": "580,514 600,504 642,576 620,586",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#3A4649",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "cx": "656",
+                      "cy": "580",
+                      "fill": {
+                        "paint": "#7C878A"
+                      },
+                      "id": "landingGear_rearSkid",
+                      "name": "landingGear_rearSkid",
+                      "rx": "46",
+                      "ry": "11",
+                      "stroke": {
+                        "paint": "#3A4649",
+                        "width": "2.5"
+                      },
+                      "type": "ellipse"
+                    }
+                  ],
+                  "id": "landingGearRear",
+                  "name": "landingGearRear",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "d": "M 262,600 C 236,525 290,442 382,390 C 470,340 600,284 700,270 C 738,266 744,290 722,302 L 700,332 C 622,420 474,530 362,600 C 322,626 276,632 262,600 Z",
+                      "fill": {
+                        "paint": "#4E6A72"
+                      },
+                      "id": "fuselage_body",
+                      "name": "fuselage_body",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "3"
+                      },
+                      "type": "path"
+                    },
+                    {
+                      "d": "M 280,606 C 330,612 470,520 560,450 C 470,540 360,612 300,618 Z",
+                      "fill": {
+                        "paint": "#3C555C"
+                      },
+                      "id": "fuselage_belly",
+                      "name": "fuselage_belly",
+                      "type": "path"
+                    },
+                    {
+                      "d": "M 362,394 L 495,338 L 470,400 L 380,430 Z",
+                      "fill": {
+                        "paint": "#30474D"
+                      },
+                      "id": "fuselage_roofPanel",
+                      "name": "fuselage_roofPanel",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "type": "path"
+                    },
+                    {
+                      "cx": "425",
+                      "cy": "388",
+                      "fill": {
+                        "paint": "#1F3035"
+                      },
+                      "id": "fuselage_roofVent",
+                      "name": "fuselage_roofVent",
+                      "rx": "25",
+                      "ry": "14",
+                      "type": "ellipse"
+                    },
+                    {
+                      "d": "M 268,560 C 262,505 298,452 340,426 L 396,410 L 382,468 L 332,520 L 292,580 Z",
+                      "fill": {
+                        "paint": "#6F9AA5"
+                      },
+                      "id": "fuselage_windshield",
+                      "name": "fuselage_windshield",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "path"
+                    },
+                    {
+                      "fill": {
+                        "paint": "transparent"
+                      },
+                      "id": "fuselage_windshieldFrame",
+                      "name": "fuselage_windshieldFrame",
+                      "points": "330,428 380,408 372,470",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#E8EEF0",
+                        "width": "5"
+                      },
+                      "type": "polyline"
+                    },
+                    {
+                      "id": "fuselage_windshieldDivider",
+                      "name": "fuselage_windshieldDivider",
+                      "stroke": {
+                        "paint": "#22343A",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "300",
+                      "x2": "335",
+                      "y1": "470",
+                      "y2": "520"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#6A8D96"
+                      },
+                      "id": "fuselage_noseBubble",
+                      "name": "fuselage_noseBubble",
+                      "points": "276,540 330,524 386,546 346,592 290,592",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#7EA8B3"
+                      },
+                      "id": "fuselage_window1",
+                      "name": "fuselage_window1",
+                      "points": "405,440 455,418 462,480 412,500",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#7EA8B3"
+                      },
+                      "id": "fuselage_window2",
+                      "name": "fuselage_window2",
+                      "points": "470,410 515,392 520,452 475,470",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#7EA8B3"
+                      },
+                      "id": "fuselage_window3",
+                      "name": "fuselage_window3",
+                      "points": "530,380 570,364 575,420 535,436",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#7EA8B3"
+                      },
+                      "id": "fuselage_window4",
+                      "name": "fuselage_window4",
+                      "points": "585,350 625,336 628,388 590,402",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#22343A",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "id": "fuselage_window1Glare",
+                      "name": "fuselage_window1Glare",
+                      "stroke": {
+                        "paint": "#D6E6EA",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "420",
+                      "x2": "445",
+                      "y1": "452",
+                      "y2": "442"
+                    },
+                    {
+                      "id": "fuselage_window2Glare",
+                      "name": "fuselage_window2Glare",
+                      "stroke": {
+                        "paint": "#D6E6EA",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "484",
+                      "x2": "506",
+                      "y1": "424",
+                      "y2": "415"
+                    },
+                    {
+                      "id": "fuselage_window3Glare",
+                      "name": "fuselage_window3Glare",
+                      "stroke": {
+                        "paint": "#D6E6EA",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "542",
+                      "x2": "562",
+                      "y1": "394",
+                      "y2": "386"
+                    },
+                    {
+                      "id": "fuselage_window4Glare",
+                      "name": "fuselage_window4Glare",
+                      "stroke": {
+                        "paint": "#D6E6EA",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "596",
+                      "x2": "616",
+                      "y1": "364",
+                      "y2": "356"
+                    },
+                    {
+                      "id": "fuselage_doorLine1",
+                      "name": "fuselage_doorLine1",
+                      "stroke": {
+                        "paint": "#8FB0B8",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "505",
+                      "x2": "508",
+                      "y1": "330",
+                      "y2": "368"
+                    },
+                    {
+                      "id": "fuselage_doorLine2",
+                      "name": "fuselage_doorLine2",
+                      "stroke": {
+                        "paint": "#8FB0B8",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "545",
+                      "x2": "548",
+                      "y1": "315",
+                      "y2": "352"
+                    },
+                    {
+                      "id": "fuselage_doorLine3",
+                      "name": "fuselage_doorLine3",
+                      "stroke": {
+                        "paint": "#8FB0B8",
+                        "width": "2"
+                      },
+                      "type": "line",
+                      "x1": "580",
+                      "x2": "583",
+                      "y1": "302",
+                      "y2": "340"
+                    },
+                    {
+                      "id": "fuselage_statusStripe",
+                      "name": "fuselage_statusStripe",
+                      "stroke": {
+                        "linecap": "round",
+                        "paint": "#E0A030",
+                        "width": "4"
+                      },
+                      "type": "line",
+                      "x1": "610",
+                      "x2": "646",
+                      "y1": "312",
+                      "y2": "302"
+                    }
+                  ],
+                  "id": "fuselage",
+                  "name": "fuselage",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#8E999C"
+                      },
+                      "id": "landingGear_frontStrut",
+                      "name": "landingGear_frontStrut",
+                      "points": "374,580 394,570 434,640 412,648",
+                      "stroke": {
+                        "linejoin": "round",
+                        "paint": "#3A4649",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "cx": "416",
+                      "cy": "656",
+                      "fill": {
+                        "paint": "#7C878A"
+                      },
+                      "id": "landingGear_frontSkid",
+                      "name": "landingGear_frontSkid",
+                      "rx": "42",
+                      "ry": "10",
+                      "stroke": {
+                        "paint": "#3A4649",
+                        "width": "2.5"
+                      },
+                      "type": "ellipse"
+                    }
+                  ],
+                  "id": "landingGearFront",
+                  "name": "landingGearFront",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#5A3B1A"
+                      },
+                      "height": "32",
+                      "id": "transmission_shaftTop",
+                      "name": "transmission_shaftTop",
+                      "stroke": {
+                        "paint": "#2E1E0C",
+                        "width": "2"
+                      },
+                      "type": "rect",
+                      "width": "16",
+                      "x": "890",
+                      "y": "297"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#B8862F"
+                      },
+                      "height": "62",
+                      "id": "transmission_shaft",
+                      "name": "transmission_shaft",
+                      "rx": "3",
+                      "stroke": {
+                        "paint": "#5A4418",
+                        "width": "2"
+                      },
+                      "type": "rect",
+                      "width": "26",
+                      "x": "885",
+                      "y": "322"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#8E9A9D"
+                      },
+                      "id": "transmission_outputRight",
+                      "name": "transmission_outputRight",
+                      "points": "970,426 1030,420 1034,437 972,446",
+                      "stroke": {
+                        "paint": "#3A4649",
+                        "width": "2"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#8E9A9D"
+                      },
+                      "id": "transmission_outputDown",
+                      "name": "transmission_outputDown",
+                      "points": "884,468 900,466 906,512 892,516",
+                      "stroke": {
+                        "paint": "#3A4649",
+                        "width": "2"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "d": "M 838,422 C 842,386 878,370 914,372 C 956,374 978,396 980,430 C 982,466 950,480 910,480 C 868,480 836,462 838,422 Z",
+                      "fill": {
+                        "paint": "#C79B3D"
+                      },
+                      "id": "transmission_gearbox",
+                      "name": "transmission_gearbox",
+                      "stroke": {
+                        "paint": "#5A4418",
+                        "width": "3"
+                      },
+                      "type": "path"
+                    },
+                    {
+                      "fill": {
+                        "paint": "transparent"
+                      },
+                      "id": "transmission_seamTop",
+                      "name": "transmission_seamTop",
+                      "points": "845,410 880,388 940,388 972,410",
+                      "stroke": {
+                        "paint": "#8C6A24",
+                        "width": "2"
+                      },
+                      "type": "polyline"
+                    },
+                    {
+                      "fill": {
+                        "paint": "transparent"
+                      },
+                      "id": "transmission_seamBottom",
+                      "name": "transmission_seamBottom",
+                      "points": "845,445 880,462 940,462 974,444",
+                      "stroke": {
+                        "paint": "#8C6A24",
+                        "width": "2"
+                      },
+                      "type": "polyline"
+                    },
+                    {
+                      "cx": "906",
+                      "cy": "430",
+                      "fill": {
+                        "paint": "#F2E2A8"
+                      },
+                      "id": "transmission_center",
+                      "name": "transmission_center",
+                      "r": "8",
+                      "stroke": {
+                        "paint": "#5A4418",
+                        "width": "2"
+                      },
+                      "type": "circle"
+                    }
+                  ],
+                  "id": "transmission",
+                  "name": "transmission",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "id": "powerplant_postLeft",
+                      "name": "powerplant_postLeft",
+                      "stroke": {
+                        "paint": "#3E4A4D",
+                        "width": "3"
+                      },
+                      "type": "line",
+                      "x1": "876",
+                      "x2": "876",
+                      "y1": "548",
+                      "y2": "572"
+                    },
+                    {
+                      "id": "powerplant_postRight",
+                      "name": "powerplant_postRight",
+                      "stroke": {
+                        "paint": "#3E4A4D",
+                        "width": "3"
+                      },
+                      "type": "line",
+                      "x1": "1116",
+                      "x2": "1116",
+                      "y1": "548",
+                      "y2": "572"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#4B5A5E"
+                      },
+                      "height": "76",
+                      "id": "powerplant_block",
+                      "name": "powerplant_block",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#2C3638",
+                        "width": "3"
+                      },
+                      "type": "rect",
+                      "width": "240",
+                      "x": "876",
+                      "y": "560"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#6F7F83"
+                      },
+                      "height": "10",
+                      "id": "powerplant_band",
+                      "name": "powerplant_band",
+                      "type": "rect",
+                      "width": "220",
+                      "x": "886",
+                      "y": "568"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#D9DEE0"
+                      },
+                      "id": "powerplant_cyl1",
+                      "name": "powerplant_cyl1",
+                      "points": "906,584 916,572 934,572 944,584 934,606 916,606",
+                      "stroke": {
+                        "paint": "#2C3638",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#D9DEE0"
+                      },
+                      "id": "powerplant_cyl2",
+                      "name": "powerplant_cyl2",
+                      "points": "952,584 962,572 980,572 990,584 980,606 962,606",
+                      "stroke": {
+                        "paint": "#2C3638",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#D9DEE0"
+                      },
+                      "id": "powerplant_cyl3",
+                      "name": "powerplant_cyl3",
+                      "points": "998,584 1008,572 1026,572 1036,584 1026,606 1008,606",
+                      "stroke": {
+                        "paint": "#2C3638",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#D9DEE0"
+                      },
+                      "id": "powerplant_cyl4",
+                      "name": "powerplant_cyl4",
+                      "points": "1044,584 1054,572 1072,572 1082,584 1072,606 1054,606",
+                      "stroke": {
+                        "paint": "#2C3638",
+                        "width": "2.5"
+                      },
+                      "type": "polygon"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#4B5A5E"
+                      },
+                      "height": "18",
+                      "id": "powerplant_cyl1Core",
+                      "name": "powerplant_cyl1Core",
+                      "rx": "3",
+                      "type": "rect",
+                      "width": "14",
+                      "x": "918",
+                      "y": "580"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#4B5A5E"
+                      },
+                      "height": "18",
+                      "id": "powerplant_cyl2Core",
+                      "name": "powerplant_cyl2Core",
+                      "rx": "3",
+                      "type": "rect",
+                      "width": "14",
+                      "x": "964",
+                      "y": "580"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#4B5A5E"
+                      },
+                      "height": "18",
+                      "id": "powerplant_cyl3Core",
+                      "name": "powerplant_cyl3Core",
+                      "rx": "3",
+                      "type": "rect",
+                      "width": "14",
+                      "x": "1010",
+                      "y": "580"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#4B5A5E"
+                      },
+                      "height": "18",
+                      "id": "powerplant_cyl4Core",
+                      "name": "powerplant_cyl4Core",
+                      "rx": "3",
+                      "type": "rect",
+                      "width": "14",
+                      "x": "1056",
+                      "y": "580"
+                    },
+                    {
+                      "fill": {
+                        "paint": "transparent"
+                      },
+                      "id": "powerplant_mount",
+                      "name": "powerplant_mount",
+                      "points": "905,636 905,652 1085,652 1085,636",
+                      "stroke": {
+                        "paint": "#7D8A8D",
+                        "width": "4"
+                      },
+                      "type": "polyline"
+                    }
+                  ],
+                  "id": "powerplant",
+                  "name": "powerplant",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "id": "leader_mainRotor",
+                      "name": "leader_mainRotor",
+                      "points": "305,140 520,140",
+                      "type": "polyline"
+                    },
+                    {
+                      "id": "leader_fuselage",
+                      "name": "leader_fuselage",
+                      "points": "237,422 268,422 300,458",
+                      "type": "polyline"
+                    },
+                    {
+                      "id": "leader_airframe",
+                      "name": "leader_airframe",
+                      "points": "745,347 718,347 706,332",
+                      "type": "polyline"
+                    },
+                    {
+                      "id": "leader_tailRotor",
+                      "name": "leader_tailRotor",
+                      "points": "1053,263 1053,236",
+                      "type": "polyline"
+                    },
+                    {
+                      "id": "leader_transmission",
+                      "name": "leader_transmission",
+                      "points": "991,347 962,347 950,378",
+                      "type": "polyline"
+                    },
+                    {
+                      "id": "leader_powerplant",
+                      "name": "leader_powerplant",
+                      "points": "1023,525 1023,556",
+                      "type": "polyline"
+                    },
+                    {
+                      "id": "leader_landingGear",
+                      "name": "leader_landingGear",
+                      "points": "589,675 562,675 532,634",
+                      "type": "polyline"
+                    }
+                  ],
+                  "fill": {
+                    "paint": "transparent"
+                  },
+                  "id": "leaders",
+                  "name": "leaders",
+                  "stroke": {
+                    "paint": "#6B7C80",
+                    "width": "1.5"
+                  },
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "id": "mainRotor_labelBox",
+                      "name": "mainRotor_labelBox",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "198",
+                      "x": "107",
+                      "y": "124"
+                    },
+                    {
+                      "id": "mainRotor_label",
+                      "name": "mainRotor_label",
+                      "text": "Main rotor system",
+                      "type": "text",
+                      "x": "121",
+                      "y": "145"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "id": "fuselage_labelBox",
+                      "name": "fuselage_labelBox",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "130",
+                      "x": "107",
+                      "y": "406"
+                    },
+                    {
+                      "id": "fuselage_label",
+                      "name": "fuselage_label",
+                      "text": "Fuselage",
+                      "type": "text",
+                      "x": "121",
+                      "y": "427"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "id": "airframe_labelBox",
+                      "name": "airframe_labelBox",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "117",
+                      "x": "745",
+                      "y": "331"
+                    },
+                    {
+                      "id": "airframe_label",
+                      "name": "airframe_label",
+                      "text": "Airframe",
+                      "type": "text",
+                      "x": "759",
+                      "y": "352"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "id": "tailRotor_labelBox",
+                      "name": "tailRotor_labelBox",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "205",
+                      "x": "951",
+                      "y": "263"
+                    },
+                    {
+                      "id": "tailRotor_label",
+                      "name": "tailRotor_label",
+                      "text": "Tail rotor system",
+                      "type": "text",
+                      "x": "965",
+                      "y": "284"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "id": "transmission_labelBox",
+                      "name": "transmission_labelBox",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "165",
+                      "x": "991",
+                      "y": "331"
+                    },
+                    {
+                      "id": "transmission_label",
+                      "name": "transmission_label",
+                      "text": "Transmission",
+                      "type": "text",
+                      "x": "1005",
+                      "y": "352"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "id": "powerplant_labelBox",
+                      "name": "powerplant_labelBox",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "140",
+                      "x": "955",
+                      "y": "493"
+                    },
+                    {
+                      "id": "powerplant_label",
+                      "name": "powerplant_label",
+                      "text": "Powerplant",
+                      "type": "text",
+                      "x": "969",
+                      "y": "514"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "id": "landingGear_labelBox",
+                      "name": "landingGear_labelBox",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "160",
+                      "x": "589",
+                      "y": "659"
+                    },
+                    {
+                      "id": "landingGear_label",
+                      "name": "landingGear_label",
+                      "text": "Landing gear",
+                      "type": "text",
+                      "x": "603",
+                      "y": "680"
+                    }
+                  ],
+                  "fill": {
+                    "paint": "#2B3A40"
+                  },
+                  "id": "labels",
+                  "name": "labels",
+                  "type": "group"
+                }
+              ],
+              "name": "import",
+              "type": "group"
+            }
+          ]
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

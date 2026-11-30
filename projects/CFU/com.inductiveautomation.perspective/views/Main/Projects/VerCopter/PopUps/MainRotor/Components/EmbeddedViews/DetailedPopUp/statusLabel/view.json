@@ -1,0 +1,64 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 39,
+      "width": 128
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Drawing"
+        },
+        "position": {
+          "basis": "128px"
+        },
+        "props": {
+          "elements": [
+            {
+              "fill": {
+                "paint": "#00D900"
+              },
+              "name": "Test",
+              "opacity": 0.699999988079071,
+              "specialPath": {
+                "end": 0,
+                "height": 31.214285714286234,
+                "slice": true,
+                "start": 0,
+                "width": 121.83333337306976,
+                "x": 0,
+                "y": 3.25
+              },
+              "stroke": {
+                "opacity": 0.2704777717590332,
+                "paint": "#000000"
+              },
+              "type": "perspective-arc"
+            },
+            {
+              "fill": {
+                "opacity": "",
+                "paint": "#475E47"
+              },
+              "fontSize": "12px",
+              "name": "label",
+              "text": "All systems normal",
+              "type": "text",
+              "x": "6.649997234344482",
+              "y": "22.049999237060547"
+            }
+          ]
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

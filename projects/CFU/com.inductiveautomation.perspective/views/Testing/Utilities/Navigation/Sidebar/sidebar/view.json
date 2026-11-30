@@ -1,0 +1,178 @@
+{
+  "custom": {
+    "README": "Edit sidebarLinks in order to add links to the sidebar",
+    "backgroundColor": "--cc-black",
+    "breakpoint": 900,
+    "currentPath": "/",
+    "selectedColor": "--cc-red",
+    "textColor": "#FFFFFF"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.README": {
+      "persistent": true
+    },
+    "custom.backgroundColor": {
+      "persistent": true
+    },
+    "custom.breakpoint": {
+      "persistent": true
+    },
+    "custom.currentPath": {
+      "binding": {
+        "config": {
+          "path": "page.props.path"
+        },
+        "transforms": [
+          {
+            "code": "\tsystem.perspective.sendMessage(\n\t\t\"collapseHandler\",\n\t\t{},\n\t\tscope\u003d\"page\"\n\t)\n\t\n\tsystem.perspective.sendMessage(\n\t\t\"expandSelected\",\n\t\t{\"pagePath\": value},\n\t\tscope\u003d\"page\"\n\t)\n\t\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.selectedColor": {
+      "persistent": true
+    },
+    "custom.textColor": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 685,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "sidebarLarge"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "page.props.dimensions.viewport.width"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn True if value \u003e\u003d self.view.custom.breakpoint else False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.params.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.backgroundColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.selectedColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.selectedColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.textColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.textColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "Utilities/Navigation/Sidebar/sidebarLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "sidebarSmall"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "page.props.dimensions.viewport.width"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn True if value \u003c self.view.custom.breakpoint else False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.params.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.backgroundColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.selectedColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.selectedColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.textColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.textColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "Utilities/Navigation/Sidebar/sidebarSmall"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "events": {
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\tisAuth \u003d system.perspective.isAuthorized(\n\t\tFalse,\n\t\t[\"Authenticated\"]\n\t)\n\t\n\tif not isAuth:\n\t\tsystem.perspective.login()"
+          },
+          "enabled": false,
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

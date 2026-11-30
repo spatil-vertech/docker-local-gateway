@@ -1,0 +1,101 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 303,
+      "width": 446
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "text": "Gearbox and drivetrain"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "props": {
+          "direction": "column",
+          "instances": [
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "borderBottom": "solid",
+                "borderColor": "#c0c0c0",
+                "classes": ""
+              },
+              "num": 82,
+              "title": "Oil Temperature"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "borderBottom": "solid",
+                "borderColor": "#c0c0c0",
+                "classes": ""
+              },
+              "num": "48 PSI",
+              "title": "Oil Pressure"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "borderBottom": "solid",
+                "borderColor": "#c0c0c0",
+                "classes": ""
+              },
+              "num": "6,340 rpm",
+              "title": "Drive shaft torque"
+            },
+            {
+              "instancePosition": {},
+              "instanceStyle": {
+                "borderBottom": "solid",
+                "borderColor": "#c0c0c0",
+                "classes": ""
+              },
+              "num": "Chip Detector",
+              "title": "Clear"
+            }
+          ],
+          "path": "Main/Dashboards/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/SmallComponentViews/SmallComponentFooter"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "backgroundColor": "--neutral-20",
+        "borderBottomLeftRadius": "15px",
+        "borderBottomRightRadius": "15px",
+        "borderColor": "#c0c0c0",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "15px",
+        "borderTopRightRadius": "15px",
+        "borderWidth": "0.5px",
+        "overflow": "hidden",
+        "paddingBottom": "10px",
+        "paddingLeft": "15px",
+        "paddingRight": "15px",
+        "paddingTop": "15px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

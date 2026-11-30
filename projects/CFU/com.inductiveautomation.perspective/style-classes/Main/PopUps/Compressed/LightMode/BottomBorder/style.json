@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "borderBottomColor": "#808080",
+      "borderBottomStyle": "solid",
+      "borderLeftStyle": "hidden",
+      "borderRightStyle": "hidden",
+      "borderTopStyle": "hidden"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 66,
+      "width": 509
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onMouseDown": {
+              "config": {
+                "id": "sidebar",
+                "type": "toggle"
+              },
+              "scope": "C",
+              "type": "dock"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "color": "#57574F",
+          "path": "material/menu",
+          "style": {
+            "cursor": "pointer",
+            "marginLeft": "1rem"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Logo"
+        },
+        "position": {
+          "basis": "170px"
+        },
+        "propConfig": {
+          "props.source": {
+            "binding": {
+              "config": {
+                "path": "session.custom.redMode"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn \"/system/images/coca-cola-logo_white.png\"\n\treturn \"/system/images/coca-cola-logo_red.png\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "style": {
+            "padding": "0.5rem"
+          }
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Spacer"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "space-between",
+      "style": {
+        "backgroundColor": "#F3F3F3"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

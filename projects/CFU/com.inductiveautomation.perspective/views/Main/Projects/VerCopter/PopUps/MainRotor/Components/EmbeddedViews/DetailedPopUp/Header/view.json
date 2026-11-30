@@ -1,0 +1,142 @@
+{
+  "custom": {},
+  "params": {
+    "icon": "material/airplanemode_active",
+    "projectTitle": "value",
+    "state": "value"
+  },
+  "propConfig": {
+    "params.icon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.projectTitle": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.state": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 60,
+      "width": 1000
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "align": "auto",
+              "basis": "67px"
+            },
+            "propConfig": {
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.icon"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "paddingRight": "5px"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "AreaClicked"
+            },
+            "position": {
+              "basis": "99px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.projectTitle"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "marginRight": "auto",
+                "paddingLeft": "5px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "EmbeddedView"
+            },
+            "position": {
+              "align": "auto",
+              "basis": "129px"
+            },
+            "propConfig": {
+              "props.params.state": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.state"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Main/Projects/SharedEmbeddedViews/statusLabel",
+              "style": {
+                "overflow": "hidden",
+                "paddingRight": "15px"
+              },
+              "useDefaultViewHeight": true,
+              "useDefaultViewWidth": true
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "51px"
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "classes": "Main/CompressedHome/Vercopter",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden",
+        "paddingBottom": "10px",
+        "paddingLeft": "15px",
+        "paddingTop": "5px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

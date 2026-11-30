@@ -1,0 +1,586 @@
+{
+  "custom": {},
+  "params": {
+    "graphBars": {
+      "limit": 1,
+      "title": "Vibration monitoring",
+      "units": "IPS",
+      "xAxisNum": 0.4,
+      "yAxisNum": 0.3,
+      "zAxisNum": 0.6
+    }
+  },
+  "propConfig": {
+    "params.graphBars": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 275,
+      "width": 446
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "414px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.graphBars.title"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedView"
+                },
+                "position": {
+                  "basis": "138px"
+                },
+                "propConfig": {
+                  "props.params.number": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.xAxisNum"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.units": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.units"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "title": "X Axis"
+                  },
+                  "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/graphBarSmall",
+                  "style": {
+                    "textAlignLast": "center"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "X Axis"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "paddingRight": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedView"
+                },
+                "position": {
+                  "basis": "138px"
+                },
+                "propConfig": {
+                  "props.params.number": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.yAxisNum"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.units": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.units"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "title": "Y Axis"
+                  },
+                  "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/graphBarSmall",
+                  "style": {
+                    "textAlignLast": "center"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Y Axis"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "paddingLeft": "10px",
+                "paddingRight": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedView"
+                },
+                "position": {
+                  "basis": "138px"
+                },
+                "propConfig": {
+                  "props.params.number": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.zAxisNum"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.units": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.units"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "title": "Z Axis"
+                  },
+                  "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/graphBarSmall",
+                  "style": {
+                    "paddingLeft": "10px",
+                    "paddingRight": "10px",
+                    "textAlignLast": "center"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Z Axis"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Axis Body Info"
+        },
+        "position": {
+          "basis": "111.8px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "414px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "limit": "{view.params.graphBars.limit}",
+                      "title": "{view.params.graphBars.title}",
+                      "units": "{view.params.graphBars.units}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\ttitle \u003d value.get(\"title\")\n\tunits \u003d value.get(\"units\")\n\tlimit \u003d value.get(\"limit\")\n\ttext \u003d title + (\" limit: \") + str(limit) + (\" \") + units\n\treturn text",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Limit"
+        },
+        "position": {
+          "basis": "33px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "text": "X"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Progress"
+                    },
+                    "position": {
+                      "basis": "13px"
+                    },
+                    "type": "ia.display.progress"
+                  }
+                ],
+                "meta": {
+                  "name": "Progress Bar"
+                },
+                "position": {
+                  "basis": "289px"
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Percent"
+                },
+                "position": {
+                  "basis": "75px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.xAxisNum"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value * 100",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "alignItems": "flex-end"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "X"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "text": "Y"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Progress_0"
+                    },
+                    "position": {
+                      "basis": "13px"
+                    },
+                    "type": "ia.display.progress"
+                  }
+                ],
+                "meta": {
+                  "name": "Progress Bar"
+                },
+                "position": {
+                  "basis": "289px"
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "75px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.yAxisNum"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value * 100",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "alignItems": "flex-end"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Y"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "text": "Z"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Progress"
+                    },
+                    "position": {
+                      "basis": "13px"
+                    },
+                    "type": "ia.display.progress"
+                  }
+                ],
+                "meta": {
+                  "name": "Progress Bar"
+                },
+                "position": {
+                  "basis": "289px"
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "75px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.graphBars.zAxisNum"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn value * 100",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "alignItems": "flex-end"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Z"
+            },
+            "position": {
+              "basis": "200px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "BarLineGraphs"
+        },
+        "position": {
+          "basis": "90px"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "414px"
+            },
+            "props": {
+              "text": "Warning Label"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Updates"
+        },
+        "position": {
+          "basis": "44px"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "--neutral-20",
+        "borderBottomLeftRadius": "15px",
+        "borderBottomRightRadius": "15px",
+        "borderColor": "#c0c0c0",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "15px",
+        "borderTopRightRadius": "15px",
+        "borderWidth": "0.5px",
+        "overflow": "hidden",
+        "paddingBottom": "10px",
+        "paddingLeft": "15px",
+        "paddingRight": "15px",
+        "paddingTop": "15px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

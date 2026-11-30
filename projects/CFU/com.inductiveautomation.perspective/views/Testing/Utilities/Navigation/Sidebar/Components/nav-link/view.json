@@ -1,0 +1,472 @@
+{
+  "custom": {
+    "arrowIcon": "material/arrow_right",
+    "expanded": false,
+    "highlighted": false,
+    "linkId": "86e620ea-efc9-4e0f-9e67-c56666529a29",
+    "notes": "Logic for navigating to the correct link is stored in the currentPath custom property.",
+    "selected": true,
+    "textColor": "#252525"
+  },
+  "params": {
+    "backgroundColor": "--neutral-20",
+    "collapsed": false,
+    "isParent": false,
+    "isSubLink": false,
+    "label": "Link 1",
+    "linkId": "86e620ea-efc9-4e0f-9e67-c56666529a29",
+    "materialIcon": "material/visibility",
+    "parentLabel": "",
+    "parentLinkId": "",
+    "selectedColor": "#EDEDED",
+    "target": "/",
+    "textColor": "#252525"
+  },
+  "propConfig": {
+    "custom.arrowIcon": {
+      "persistent": true
+    },
+    "custom.expanded": {
+      "persistent": true
+    },
+    "custom.highlighted": {
+      "persistent": true
+    },
+    "custom.linkId": {
+      "binding": {
+        "config": {
+          "struct": {},
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\timport uuid\n\treturn str(uuid.uuid4())",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.notes": {
+      "persistent": true
+    },
+    "custom.selected": {
+      "binding": {
+        "config": {
+          "struct": {
+            "pagePath": "{page.props.path}",
+            "target": "{view.params.target}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\t# Does the current page match what this button navigates to?\n\tselected \u003d True if value.pagePath \u003d\u003d value.target else False\n\treturn selected",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.textColor": {
+      "binding": {
+        "config": {
+          "struct": {
+            "expanded": "{view.custom.expanded}",
+            "highlighted": "{view.custom.highlighted}",
+            "selected": "{view.custom.selected}",
+            "textColor": "{view.params.textColor}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tif value.highlighted or value.selected or value.expanded:\n\t    return value.textColor\n\t    \n\tif value.textColor.upper() \u003d\u003d \"#FFFFFF\":\n\t    return vertech.util.common.generateDarkerColorFromHex(\n\t        value.textColor,\n\t        35\n\t    )\n\telse:\n\t    return vertech.util.common.generateLighterColorFromHex(\n\t        value.textColor,\n\t        35\n\t    )",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.backgroundColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.collapsed": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.isParent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.isSubLink": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.linkId": {
+      "binding": {
+        "config": {
+          "path": "view.custom.linkId"
+        },
+        "type": "property"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.materialIcon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.parentLabel": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.parentLinkId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.selectedColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.target": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "props.defaultSize.width": {
+      "binding": {
+        "config": {
+          "path": "view.params.collapsed"
+        },
+        "transforms": [
+          {
+            "code": "\treturn 55 if value else 250",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 44
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "icon"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.color": {
+            "binding": {
+              "config": {
+                "path": "view.custom.textColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.path": {
+            "binding": {
+              "config": {
+                "path": "view.params.materialIcon"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginRight": "0.5rem"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(page \u003d self.view.params.target)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "label"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.collapsed"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn False if value else True",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.custom.textColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.label"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "0.8rem"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "icon"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.textColor"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.arrowIcon"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "iconContainer"
+        },
+        "position": {
+          "basis": "20px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.isParent"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn True if value else False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginRight": "0.5rem"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tif self.view.custom.selected:\n\t\treturn\n\telif self.view.params.isParent:\n\t\tif self.view.custom.arrowIcon \u003d\u003d \"material/arrow_right\":\n\t\t\tself.expand()\n\t\t\t\n\t\telif self.view.custom.arrowIcon \u003d\u003d \"material/arrow_drop_down\":\n\t\t\tself.collapse()\n\t\t\t\n\t\telse:\n\t\t\tself.view.custom.arrowIcon \u003d \"material/arrow_right\"\n\t\t\tself.collapse()\n\t\t\t\n\telse:\n\t\tself.collapse()\n\t\tsystem.perspective.navigate(page\u003dself.view.params.target)\n"
+          },
+          "scope": "G",
+          "type": "script"
+        },
+        "onMouseEnter": {
+          "config": {
+            "script": "\tsystem.perspective.sendMessage(\n\t\t\"highlight\",\n\t\t{\n\t\t\t\"current\": self.meta.name,\n\t\t\t\"linkId\": self.view.custom.linkId\n\t\t}\n\t)"
+          },
+          "scope": "G",
+          "type": "script"
+        },
+        "onMouseLeave": {
+          "config": {
+            "script": "\tself.view.custom.highlighted \u003d False"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      },
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\timport uuid\n\tself.view.custom.linkId \u003d str(uuid.uuid4())\n\tself.collapse()"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.backgroundColor": {
+        "binding": {
+          "config": {
+            "struct": {
+              "backgroundColor": "{view.params.backgroundColor}",
+              "isParent": "{view.params.isParent}",
+              "selected": "{view.custom.selected}",
+              "selectedColor": "{view.params.selectedColor}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tif value.selected and not value.isParent:\n\t\treturn value.selectedColor\n\t\t\n\treturn value.backgroundColor",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "props.style.borderLeftColor": {
+        "binding": {
+          "config": {
+            "path": "view.custom.textColor"
+          },
+          "type": "property"
+        }
+      },
+      "props.style.borderLeftStyle": {
+        "binding": {
+          "config": {
+            "expression": "if({view.custom.selected} || {view.custom.highlighted}, \"solid\", \"none\")"
+          },
+          "type": "expr"
+        }
+      },
+      "props.style.paddingLeft": {
+        "binding": {
+          "config": {
+            "expression": "if(\r\n\t{view.custom.selected}||{view.custom.highlighted}, \r\n\tif({view.params.isSubLink}, \"15px\", \"10px\"),\r\n\tif({view.params.isSubLink}, \"20px\", \"15px\")\r\n)"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "borderLeftWidth": "5px",
+        "cursor": "pointer",
+        "paddingRight": "0.5rem"
+      }
+    },
+    "scripts": {
+      "customMethods": [
+        {
+          "name": "collapse",
+          "params": [],
+          "script": "\t# Collapse the child links\n\tself.view.custom.arrowIcon \u003d \"material/arrow_right\"\n\tself.view.custom.expanded \u003d False\n\tself.showLinks(False)"
+        },
+        {
+          "name": "showLinks",
+          "params": [
+            "boolFlag"
+          ],
+          "script": "\t# Send message to show the child links\n\tsystem.perspective.sendMessage(\n\t\t\"showChildLink\",\n\t\t{\n\t\t\t\"show\": boolFlag,\n\t\t\t\"linkId\": self.view.params.parentLinkId\n\t\t},\n\t\tscope\u003d\"page\"\n\t)"
+        },
+        {
+          "name": "expand",
+          "params": [],
+          "script": "\t# Expand the child links\n\tself.view.custom.arrowIcon \u003d \"material/arrow_drop_down\"\n\tself.view.custom.expanded \u003d True\n\tself.showLinks(True)"
+        },
+        {
+          "name": "expandParent",
+          "params": [
+            "parentId"
+          ],
+          "script": "\tsystem.perspective.sendMessage(\n\t\t\"expandHandler\",\n\t\t{\n\t\t\t\"linkId\": parentId\n\t\t},\n\t\tscope\u003d\"page\"\n\t)"
+        }
+      ],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "highlight",
+          "pageScope": true,
+          "script": "\tif payload[\"current\"] \u003d\u003d self.meta.name and payload[\"linkId\"] \u003d\u003d self.view.custom.linkId:\n\t\tself.view.custom.highlighted \u003d True\n\telse:\n\t\tself.view.custom.highlighted \u003d False",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "collapseHandler",
+          "pageScope": true,
+          "script": "\t# Message handler for collapsing the child links\n\tif self.view.params.isParent:\n\t\tself.collapse()",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "expandHandler",
+          "pageScope": true,
+          "script": "\t# Message handler for expanding the child links\n\tif self.view.custom.linkId \u003d\u003d payload[\"linkId\"]:\n\t\tif self.view.params.isParent:\n\t\t\tself.expand()",
+          "sessionScope": false,
+          "viewScope": true
+        },
+        {
+          "messageType": "expandSelected",
+          "pageScope": true,
+          "script": "\t# This component is selected. Expand parent.\n\tif self.view.params.target \u003d\u003d payload[\"pagePath\"]:\n\t\tself.expandParent(self.view.params.parentLinkId)",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

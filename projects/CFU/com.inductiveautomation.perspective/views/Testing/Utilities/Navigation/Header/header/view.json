@@ -1,0 +1,47 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 66
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "headerLarge"
+        },
+        "position": {
+          "size": "large"
+        },
+        "props": {
+          "path": "Utilities/Navigation/Header/headerLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "headerSmall"
+        },
+        "props": {
+          "path": "Utilities/Navigation/Header/headerSmall"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "breakpoint": 900,
+      "currentBreakpoint": "small",
+      "style": {
+        "borderBottomColor": "#dee2e6",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "1px"
+      }
+    },
+    "type": "ia.container.breakpt"
+  }
+}

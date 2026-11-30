@@ -1,0 +1,19 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 220
+    }
+  },
+  "root": {
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "currentBreakpoint": "small"
+    },
+    "type": "ia.container.breakpt"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "color": "#555555",
+      "fontFamily": "Roboto",
+      "fontSize": "16px"
+    }
+  }
+}

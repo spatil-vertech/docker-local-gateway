@@ -1,0 +1,624 @@
+{
+  "custom": {},
+  "params": {
+    "icon": "material/airplanemode_active",
+    "projectTitle": "VerCopter",
+    "row1": {
+      "box1": {
+        "label": "value",
+        "num": "value",
+        "progressBar": "value",
+        "units": "value"
+      },
+      "box2": {
+        "label": "value",
+        "num": "value",
+        "progressBar": "value",
+        "units": "value"
+      },
+      "box3": {
+        "label": "value",
+        "num": "value",
+        "progressBar": "value",
+        "units": "value"
+      },
+      "box4": {
+        "label": "value",
+        "num": "value",
+        "progressBar": "value",
+        "units": "value"
+      }
+    },
+    "row2": {
+      "box1": {
+        "xAxisNum": "value",
+        "yAxisNum": "value",
+        "zAxisNum": "value"
+      },
+      "textBox": {
+        "label1": "value",
+        "label2": "value",
+        "label3": "value",
+        "label4": "value",
+        "label5": "value",
+        "num1": "value",
+        "num2": "value",
+        "num3": "value",
+        "num4": "value",
+        "num5": "value"
+      }
+    },
+    "row3": {
+      "box": {
+        "label1": "value",
+        "label2": "value",
+        "label3": "value",
+        "label4": "value",
+        "num1": "value",
+        "num2": "value",
+        "num3": "value",
+        "num4": "value"
+      },
+      "textbox": {
+        "label1": "value",
+        "label2": "value",
+        "label3": "value",
+        "label4": "value",
+        "label5": "value",
+        "num1": "value",
+        "num2": "value",
+        "num3": "value",
+        "num4": "value",
+        "num5": "value"
+      }
+    },
+    "state": "value"
+  },
+  "propConfig": {
+    "params.icon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.projectTitle": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.row1": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.row2": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.row3": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.state": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 700,
+      "width": 1000
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "EmbeddedView"
+            },
+            "position": {
+              "basis": "967px"
+            },
+            "propConfig": {
+              "props.params.icon": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.icon"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.projectTitle": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.projectTitle"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.state": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.state"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/Header"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "64px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmbeddedView"
+                    },
+                    "position": {
+                      "basis": "320px"
+                    },
+                    "propConfig": {
+                      "props.params.number": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box1.num"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.progressBar": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box1.progressBar"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.title": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box1.label"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.units": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box1.units"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/SmallComponents",
+                      "style": {
+                        "paddingRight": "5px"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Torque"
+                    },
+                    "position": {
+                      "basis": "320px"
+                    },
+                    "propConfig": {
+                      "props.params.number": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box2.num"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.progressBar": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box2.progressBar"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.title": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box2.label"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.units": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box2.units"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/SmallComponents",
+                      "style": {
+                        "paddingLeft": "5px",
+                        "paddingRight": "5px"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Left"
+                },
+                "position": {
+                  "basis": "500px"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Tip Speed"
+                    },
+                    "position": {
+                      "basis": "320px"
+                    },
+                    "propConfig": {
+                      "props.params.number": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box3.num"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.progressBar": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box3.progressBar"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.title": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box3.label"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.units": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box3.units"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/SmallComponents",
+                      "style": {
+                        "paddingLeft": "5px",
+                        "paddingRight": "5px"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Load Factor"
+                    },
+                    "position": {
+                      "basis": "320px"
+                    },
+                    "propConfig": {
+                      "props.params.number": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box4.num"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "progressBar": 80,
+                        "title": "Load Factor",
+                        "units": "G - limit 3.5"
+                      },
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/SmallComponents",
+                      "style": {
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Right"
+                },
+                "position": {
+                  "basis": "500px"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Row1"
+            },
+            "position": {
+              "basis": "122px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "paddingBottom": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmbeddedView"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/GraphBars"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Vibration Monitoring"
+                },
+                "position": {
+                  "basis": "500px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "paddingRight": "5px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmbeddedView"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "Labels": {
+                          "Label1": "Oil Temperature",
+                          "Label2": "Oil Pressure",
+                          "Label3": "Input shaft RPM",
+                          "Label4": "Drive shaft torque",
+                          "Label5": "Chip detector"
+                        },
+                        "Nums": {
+                          "Num1": 82,
+                          "Num2": "48 PSI",
+                          "Num3": "6,340 rpm",
+                          "Num4": "1,840 ft-lb",
+                          "Num5": "Clear"
+                        },
+                        "title": "Gearbox and drivetrain"
+                      },
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/TextBoxesEmbedded",
+                      "style": {
+                        "overflow": "hidden",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Gearbox"
+                },
+                "position": {
+                  "basis": "500px"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Row2"
+            },
+            "position": {
+              "basis": "263px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "paddingBottom": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmbeddedView"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/4Boxes"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Vibration Monitoring"
+                },
+                "position": {
+                  "basis": "500px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "paddingRight": "5px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmbeddedView"
+                    },
+                    "position": {
+                      "basis": "500px"
+                    },
+                    "props": {
+                      "params": {
+                        "Labels": {
+                          "Label1": "Overspeed warning",
+                          "Label2": "Low RPM warning",
+                          "Label3": "Hours since inspection",
+                          "Label4": "Fatigue life remaining",
+                          "Label5": "Bearing temperature "
+                        },
+                        "Nums": {
+                          "Num1": "None",
+                          "Num2": "None",
+                          "Num3": "186 hrs of 300",
+                          "Num4": "74%",
+                          "Num5": 61
+                        },
+                        "title": "Alerts and service life"
+                      },
+                      "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/TextBoxesEmbedded",
+                      "style": {
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Alerts"
+                },
+                "position": {
+                  "basis": "500px"
+                },
+                "props": {
+                  "style": {
+                    "paddingLeft": "5px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Row3"
+            },
+            "position": {
+              "basis": "263px",
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "638.7px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.row1": {
+        "binding": {
+          "config": {
+            "path": "view.params.row1"
+          },
+          "type": "property"
+        }
+      },
+      "custom.row2": {
+        "binding": {
+          "config": {
+            "path": "view.params.row2"
+          },
+          "type": "property"
+        }
+      },
+      "custom.row3": {
+        "binding": {
+          "config": {
+            "path": "view.params.row3"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "--neutral-20",
+        "borderBottomLeftRadius": "15px",
+        "borderBottomRightRadius": "15px",
+        "borderColor": "#c0c0c0",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "15px",
+        "borderTopRightRadius": "15px",
+        "borderWidth": "0.5px",
+        "overflow": "hidden",
+        "paddingBottom": "10px",
+        "paddingLeft": "15px",
+        "paddingTop": "15px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

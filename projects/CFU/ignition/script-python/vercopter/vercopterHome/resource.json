@@ -1,0 +1,17 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "code.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "isizemore",
+      "timestamp": "2026-11-16T21:02:03Z"
+    },
+    "hintScope": 2,
+    "lastModificationSignature": "087ba0856df5b408f41ac22063a47c1bac598376840ba259439d62af4d5b5216"
+  }
+}

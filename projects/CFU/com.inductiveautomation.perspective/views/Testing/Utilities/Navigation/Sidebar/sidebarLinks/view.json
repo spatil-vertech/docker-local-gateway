@@ -1,0 +1,401 @@
+{
+  "custom": {
+    "links": [
+      {
+        "icon": "material/dashboard",
+        "items": [
+          {
+            "icon": "material/stacked_line_chart",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Production Metrics Dashboard",
+            "target": "/dashboards/productionMetrics"
+          },
+          {
+            "icon": "material/timer",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Downtime Dashboard",
+            "target": "/dashboards/downtimeDashboard"
+          },
+          {
+            "icon": "material/pin_drop",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Packaging Area Dashboard",
+            "target": "/dashboards/packagingAreaDashboard"
+          },
+          {
+            "icon": "material/trending_down",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Line Loss Dashboard",
+            "target": "/dashboards/LineLoss"
+          },
+          {
+            "icon": "material/history",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Downtime History",
+            "target": "/dashboards/downtimeHistory"
+          },
+          {
+            "icon": "material/art_track",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Production Detail",
+            "target": "/dashboards/productionDetail"
+          },
+          {
+            "icon": "material/multiline_chart",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Production History",
+            "target": "/dashboards/productionHistory"
+          }
+        ],
+        "label": "Dashboards",
+        "target": ""
+      },
+      {
+        "icon": "material/assignment_ind",
+        "items": [
+          {
+            "icon": "material/developer_board",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Process Diagram",
+            "target": "/ProcessDiagram"
+          }
+        ],
+        "label": "Operator",
+        "target": ""
+      },
+      {
+        "icon": "material/calendar_today",
+        "items": [
+          {
+            "icon": "material/storage",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Shift Schedule Editor",
+            "target": "/management/productionSchedule"
+          },
+          {
+            "icon": "material/today",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Production Schedule",
+            "target": "/productionSchedule"
+          }
+        ],
+        "label": "Schedule",
+        "target": ""
+      },
+      {
+        "icon": "material/insert_chart_outlined",
+        "items": [
+          {
+            "icon": "material/addchart",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Ad Hoc Chart",
+            "target": "/Trends"
+          }
+        ],
+        "label": "Trends",
+        "target": ""
+      },
+      {
+        "icon": "material/wysiwyg",
+        "items": [
+          {
+            "icon": "material/timer",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Downtime",
+            "target": "/reports/downtime"
+          },
+          {
+            "icon": "material/stacked_line_chart",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Production",
+            "target": "/reports/production"
+          },
+          {
+            "icon": "material/insights",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "USLE",
+            "target": "/reports/usle"
+          }
+        ],
+        "label": "Reports",
+        "target": ""
+      }
+    ],
+    "utilitiesLinks": [
+      {
+        "icon": "material/settings",
+        "items": [
+          {
+            "icon": "material/notifications_active",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Active Alarms",
+            "target": "/alarmStatus"
+          },
+          {
+            "icon": "material/notifications_none",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Historical Alarms",
+            "target": "/alarmHistory"
+          },
+          {
+            "icon": "material/analytics",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Alarm Analytics",
+            "target": "/alarmAnalysis"
+          },
+          {
+            "icon": "material/speed",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Rate Manager",
+            "target": "/settings/rates"
+          },
+          {
+            "icon": "material/timelapse",
+            "instancePosition": {},
+            "instanceStyle": {
+              "classes": ""
+            },
+            "items": [],
+            "label": "Downtime Threshold",
+            "target": "/settings/downtimeThreshold"
+          }
+        ],
+        "label": "Utilities",
+        "target": ""
+      }
+    ]
+  },
+  "params": {
+    "backgroundColor": "var(--neutral-20)",
+    "selectedColor": "#EDEDED",
+    "textColor": "#252525"
+  },
+  "propConfig": {
+    "custom.links": {
+      "persistent": true
+    },
+    "custom.utilitiesLinks": {
+      "persistent": true
+    },
+    "params.backgroundColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.selectedColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textColor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 450,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Links"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "backgroundColor": "{view.params.backgroundColor}",
+                  "items": "{view.custom.links}",
+                  "selectedColor": "{view.params.selectedColor}",
+                  "textColor": "{view.params.textColor}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\timport uuid\n\tlinks \u003d []\n\t\t\t\n\tfor item in value.items:\n\t\tlinks.append({\n\t\t\t\"icon\": item.get(\"icon\", \"\"),\n\t\t\t\"items\": item.get(\"items\", []),\n\t\t\t\"label\": item.get(\"label\", \"\"),\n\t\t\t\"target\": item.get(\"target\", \"#\"),\n\t\t\t\"backgroundColor\": item.get(\"backgroundColor\", value.backgroundColor),\n\t\t\t\"textColor\": item.get(\"textColor\", value.textColor),\n\t\t\t\"selectedColor\": item.get(\"selectedColor\", value.selectedColor),\n\t\t\t\"linkId\": str(uuid.uuid4())\n\t\t})\n\t\t\t\n\treturn links",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.backgroundColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementPosition": {
+            "basis": "auto",
+            "grow": 0,
+            "shrink": 0
+          },
+          "path": "Utilities/Navigation/Sidebar/Components/nav-section",
+          "style": {
+            "overflow": "hidden"
+          },
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "meta": {
+          "name": "UtilityLinks"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "backgroundColor": "{view.params.backgroundColor}",
+                  "items": "{view.custom.utilitiesLinks}",
+                  "selectedColor": "{view.params.selectedColor}",
+                  "textColor": "{view.params.textColor}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\timport uuid\n\tlinks \u003d []\n\t\t\t\n\tfor item in value.items:\n\t\tlinks.append({\n\t\t\t\"icon\": item.get(\"icon\", \"\"),\n\t\t\t\"items\": item.get(\"items\", []),\n\t\t\t\"label\": item.get(\"label\", \"\"),\n\t\t\t\"target\": item.get(\"target\", \"#\"),\n\t\t\t\"backgroundColor\": item.get(\"backgroundColor\", value.backgroundColor),\n\t\t\t\"textColor\": item.get(\"textColor\", value.textColor),\n\t\t\t\"selectedColor\": item.get(\"selectedColor\", value.selectedColor),\n\t\t\t\"linkId\": str(uuid.uuid4())\n\t\t})\n\t\t\t\n\treturn links",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.backgroundColor"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column",
+          "elementPosition": {
+            "basis": "auto",
+            "grow": 0,
+            "shrink": 0
+          },
+          "justify": "flex-end",
+          "path": "Utilities/Navigation/Sidebar/Components/nav-section",
+          "style": {
+            "borderTopWidth": 0.5,
+            "marginTop": 4,
+            "overflow": "hidden"
+          },
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.backgroundColor": {
+        "binding": {
+          "config": {
+            "path": "view.params.backgroundColor"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

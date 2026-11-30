@@ -1,0 +1,55 @@
+{
+  "pages": {
+    "/": {
+      "title": "",
+      "viewPath": "Main/Home/HomePage"
+    },
+    "/underConstruction": {
+      "title": "",
+      "viewPath": "Testing/User testing/llaurel/pendingView"
+    },
+    "/vercopter": {
+      "title": "",
+      "viewPath": "Main/Projects/VerCopter/HomePage/Main"
+    },
+    "/vercopterDetailed": {
+      "title": "",
+      "viewPath": "Main/Projects/VerCopter/PopUps/MainRotor/detailedPopUp"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "left-right",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "auto",
+        "handle": "show",
+        "iconUrl": "material/menu",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "auto",
+        "size": 220,
+        "viewParams": {},
+        "viewPath": "Main/Navigation/Sidebar/SideBarDesktopMenuTree"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 65,
+        "viewParams": {},
+        "viewPath": "Main/Navigation/Header/HeaderDesktop"
+      }
+    ]
+  }
+}

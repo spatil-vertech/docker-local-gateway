@@ -7,10 +7,10 @@
     "props.json"
   ],
   "attributes": {
+    "lastModificationSignature": "28f4d4a85e7f63011e4dfd46d657ad713fe585e760f511a51607b0b835099623",
     "lastModification": {
-      "actor": "isizemore",
-      "timestamp": "2026-12-01T20:50:50Z"
-    },
-    "lastModificationSignature": "3cbdabaf8634e302c4b56e8ee1e2c7d579b3fe3251ad041106df84b5b3a015e8"
+      "actor": "admin",
+      "timestamp": "2026-12-02T14:20:04Z"
+    }
   }
 }

@@ -3,7 +3,7 @@
   "params": {},
   "props": {
     "defaultSize": {
-      "height": 700,
+      "height": 750,
       "width": 1000
     },
     "loading": {
@@ -12,6 +12,77 @@
   },
   "root": {
     "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ModelLabel"
+            },
+            "position": {
+              "basis": "60px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "fontWeight": "bold"
+              },
+              "text": "Model"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "ModelDropdown"
+            },
+            "position": {
+              "basis": "160px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "/root.custom.model"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "VC-500",
+                  "value": "VC-500"
+                },
+                {
+                  "label": "VC-600",
+                  "value": "VC-600"
+                }
+              ],
+              "placeholder": {
+                "text": "Select model"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "ModelSelect"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "paddingLeft": "10px",
+            "paddingRight": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
       {
         "children": [
           {
@@ -1240,6 +1311,7 @@
     ],
     "custom": {
       "areaClicked": "mainRotor",
+      "model": "VC-500",
       "mouseClickCoords": {
         "clientX": 427,
         "clientY": 166
@@ -1267,6 +1339,12 @@
           "enabled": false,
           "script": "\tif currentValue.value:\n\t\tsvgPayload \u003d {\n\t\t\t\u0027areaClicked\u0027: str(currentValue.value)\n\t\t}\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d \u0027VercopterFeaturesPopUp\u0027,\n\t\t\tpayload \u003d svgPayload\n\t\t)"
         }
+      },
+      "custom.model": {
+        "onChange": {
+          "enabled": false,
+          "script": "\t# model changed: close popups showing model-specific data,\n\t# the next click reopens them with the newly selected model\n\tif previousValue is not None and currentValue is not None and currentValue.value !\u003d previousValue.value:\n\t\tsystem.perspective.closePopup(\"\")"
+        }
       }
     },
     "props": {
@@ -1279,7 +1357,7 @@
         {
           "messageType": "VercopterFeaturesPopUp",
           "pageScope": true,
-          "script": "\t# this will open the different screens when the user clicks on an area\n\tareaClicked \u003d payload.get(\u0027areaClicked\u0027)\n\t#mainRotor compressed Popup\n\tif areaClicked \u003d\u003d \"mainRotor\":\n\t\tsystem.perspective.print(\"testing\")\n\t\tnewAreaClicked \u003d \"Main Rotor\"\n\t\tsystem.perspective.openPopup(\n\t\t\tid\u003d\"mainRotor\",\n\t\t\t#passing in dynamic params for the small popUp\n\t\t\tparams\u003d {\"areaClicked\": newAreaClicked},\n\t\t\tview\u003d\"Main/Projects/VerCopter/PopUps/MainRotor/smallPopUp\",\n\t\t\t# added additional configuration\n\t\t\tshowCloseIcon \u003d False,\n\t\t\tmodal \u003d True,\n\t\t\toverlayDismiss \u003d True,\n\t\t\tdraggable \u003d False,\n\t\t\tposition \u003d {\u0027left\u0027: self.custom.mouseClickCoords.clientX, \u0027top\u0027: self.custom.mouseClickCoords.clientY}\n\t\t\t)",
+          "script": "\t# this will open the different screens when the user clicks on an area\n\tareaClicked \u003d payload.get(\u0027areaClicked\u0027)\n\t#mainRotor compressed Popup\n\tif areaClicked \u003d\u003d \"mainRotor\":\n\t\tsystem.perspective.print(\"testing\")\n\t\tnewAreaClicked \u003d \"Main Rotor\"\n\t\tsystem.perspective.openPopup(\n\t\t\tid\u003d\"mainRotor\",\n\t\t\t#passing in dynamic params for the small popUp\n\t\t\tparams\u003d {\"areaClicked\": newAreaClicked},\n\t\t\tview\u003d\"Main/Projects/VerCopter/PopUps/MainRotor/smallPopUp\",\n\t\t\t# added additional configuration\n\t\t\tshowCloseIcon \u003d False,\n\t\t\tmodal \u003d True,\n\t\t\toverlayDismiss \u003d True,\n\t\t\tdraggable \u003d False,\n\t\t\tposition \u003d {\u0027left\u0027: self.custom.mouseClickCoords.clientX, \u0027top\u0027: self.custom.mouseClickCoords.clientY}\n\t\t\t)\n\t#fuselage compressed Popup - model comes from root custom.model\n\telif areaClicked \u003d\u003d \"fuselage\":\n\t\tsystem.perspective.openPopup(\n\t\t\tid\u003d\"fuselage\",\n\t\t\tparams\u003d{\"areaClicked\": \"Fuselage\", \"model\": self.custom.model},\n\t\t\tview\u003d\"Main/Projects/VerCopter/PopUps/Fuselage/smallPopUp\",\n\t\t\tshowCloseIcon \u003d False,\n\t\t\tmodal \u003d True,\n\t\t\toverlayDismiss \u003d True,\n\t\t\tdraggable \u003d False,\n\t\t\tposition \u003d {\u0027left\u0027: self.custom.mouseClickCoords.clientX, \u0027top\u0027: self.custom.mouseClickCoords.clientY}\n\t\t\t)",
           "sessionScope": false,
           "viewScope": false
         }

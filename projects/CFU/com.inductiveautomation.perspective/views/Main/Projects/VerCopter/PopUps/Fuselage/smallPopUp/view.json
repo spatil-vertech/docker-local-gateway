@@ -1,0 +1,772 @@
+{
+  "custom": {},
+  "params": {
+    "areaClicked": "Fuselage",
+    "basePath": "[default]VerInc/VerCopter/Fleet",
+    "model": "VC-500"
+  },
+  "propConfig": {
+    "params.areaClicked": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.basePath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.model": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 455,
+      "width": 350
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "EmbeddedView"
+            },
+            "position": {
+              "basis": "330px"
+            },
+            "propConfig": {
+              "props.params.partTitle": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.areaClicked"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.state": {
+                "binding": {
+                  "config": {
+                    "path": "/root.custom.state"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/SmallComponentViews/SmallComponentHeader"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "44px"
+        },
+        "props": {
+          "justify": "space-evenly"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Pitch"
+                },
+                "position": {
+                  "basis": "170px"
+                },
+                "propConfig": {
+                  "props.params.number": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Attitude/Pitch"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if({value} \u003e 0, \"+\", \"\") + numberFormat({value}, \"0.0\") + \"°\"",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  },
+                  "props.params.units": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Attitude/Pitch"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if({value} \u003e\u003d 0.05, \"nose up\", if({value} \u003c\u003d -0.05, \"nose down\", \"level\"))",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "title": "Pitch"
+                  },
+                  "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/SmallComponentViews/smallComponent",
+                  "style": {
+                    "overflow": "hidden",
+                    "paddingRight": "5px"
+                  }
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "Roll"
+                },
+                "position": {
+                  "basis": "170px"
+                },
+                "propConfig": {
+                  "props.params.number": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Attitude/Roll"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if({value} \u003e 0, \"+\", \"\") + numberFormat({value}, \"0.0\") + \"°\"",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  },
+                  "props.params.units": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Attitude/Roll"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if({value} \u003e\u003d 0.05, \"right bank\", if({value} \u003c\u003d -0.05, \"left bank\", \"level\"))",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "title": "Roll"
+                  },
+                  "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/SmallComponentViews/smallComponent",
+                  "style": {
+                    "paddingLeft": "5px"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Row1"
+            },
+            "position": {
+              "basis": "125px"
+            },
+            "props": {
+              "justify": "space-between",
+              "style": {
+                "overflow": "hidden",
+                "paddingBottom": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "LoadFactor"
+                },
+                "position": {
+                  "basis": "170px"
+                },
+                "propConfig": {
+                  "props.params.number": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Attitude/LoadFactor"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "numberFormat({value}, \"0.00\") + \"G\"",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  },
+                  "props.params.units": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Parameters.LoadFactorLimit"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "\"limit \" + numberFormat({value}, \"0.0#\") + \"G\"",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "title": "Load factor"
+                  },
+                  "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/SmallComponentViews/smallComponent",
+                  "style": {
+                    "paddingRight": "5px"
+                  }
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "Vibration"
+                },
+                "position": {
+                  "basis": "170px"
+                },
+                "propConfig": {
+                  "props.params.number": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Attitude/Vibration"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "numberFormat({value}, \"0.0\")",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  },
+                  "props.params.units": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "fuselagePath": "{/root.custom.fuselagePath}"
+                        },
+                        "tagPath": "{fuselagePath}/Attitude/Vibration.engUnit"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "title": "Vibration"
+                  },
+                  "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/SmallComponentViews/smallComponent",
+                  "style": {
+                    "paddingLeft": "5px"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Row2"
+            },
+            "position": {
+              "basis": "125px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Containers"
+        },
+        "position": {
+          "basis": "259px"
+        },
+        "props": {
+          "direction": "column",
+          "justify": "center",
+          "style": {
+            "classes": "Main/PopUps/Compressed/LightMode/BottomBorder",
+            "marginBottom": "5px",
+            "overflow": "hidden",
+            "paddingBottom": "10px",
+            "paddingTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "CabinPressure"
+            },
+            "position": {
+              "basis": "36px"
+            },
+            "propConfig": {
+              "props.params.num": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "fuselagePath": "{/root.custom.fuselagePath}"
+                    },
+                    "tagPath": "{fuselagePath}/Environment/CabinPressure"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "numberFormat({value}, \"0.0\")",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.params.unit": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "fuselagePath": "{/root.custom.fuselagePath}"
+                    },
+                    "tagPath": "{fuselagePath}/Environment/CabinPressure.engUnit"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "upper({value})",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "title": "Cabin pressure"
+              },
+              "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/SmallComponentViews/SmallComponentFooter"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Title"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "props": {
+                  "text": "Structural integrity"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Value"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "propConfig": {
+                  "props.style.color": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({/root.custom.loadsOverLimit} \u003c 0, \"\", if({/root.custom.loadsOverLimit} \u003d 0, \"#00D900\", \"#D90000\"))"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({/root.custom.loadsOverLimit} \u003c 0, \"-\", if({/root.custom.loadsOverLimit} \u003d 0, \"No alerts\", {/root.custom.loadsOverLimit} + \" over limit\"))"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "textAlign": "right"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "StructuralIntegrity"
+            },
+            "position": {
+              "basis": "36px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Title"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "props": {
+                  "text": "Doors sealed"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Value"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "propConfig": {
+                  "props.style.color": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({/root.custom.doorsOpen} \u003c 0, \"\", if({/root.custom.doorsOpen} \u003d 0, \"#00D900\", \"#D90000\"))"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "if({/root.custom.doorsOpen} \u003c 0, \"-\", if({/root.custom.doorsOpen} \u003d 0, \"All closed\", {/root.custom.doorsOpen} + \" open\"))"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "textAlign": "right"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "DoorsSealed"
+            },
+            "position": {
+              "basis": "36px"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "120px"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "--neutral-20",
+            "borderBottomLeftRadius": "10px",
+            "borderBottomRightRadius": "10px",
+            "borderColor": "#c0c0c0",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": "10px",
+            "borderTopRightRadius": "10px",
+            "borderWidth": "0.5px",
+            "overflow": "hidden",
+            "paddingBottom": "5px",
+            "paddingLeft": "15px",
+            "paddingRight": "15px",
+            "paddingTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "doorStates": {},
+      "loadsPct": {}
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.areaClicked": {
+        "binding": {
+          "config": {
+            "path": "view.params.areaClicked"
+          },
+          "type": "property"
+        }
+      },
+      "custom.doorStates.baggageCompartment": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/Doors/BaggageCompartment/State"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.doorStates.cabinDoorRearLeft": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/Doors/CabinDoorRearLeft/State"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.doorStates.copilotDoor": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/Doors/CopilotDoor/State"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.doorStates.engineCowlings": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/Doors/EngineCowlings/State"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.doorStates.pilotDoor": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/Doors/PilotDoor/State"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.doorsOpen": {
+        "binding": {
+          "config": {
+            "expression": "if(isNull({/root.custom.doorStates.pilotDoor}) || isNull({/root.custom.doorStates.copilotDoor}) || isNull({/root.custom.doorStates.cabinDoorRearLeft}) || isNull({/root.custom.doorStates.baggageCompartment}) || isNull({/root.custom.doorStates.engineCowlings}), -1, if({/root.custom.doorStates.pilotDoor} \u003d 0, 1, 0) + if({/root.custom.doorStates.copilotDoor} \u003d 0, 1, 0) + if({/root.custom.doorStates.cabinDoorRearLeft} \u003d 0, 1, 0) + if({/root.custom.doorStates.baggageCompartment} \u003d 0, 1, 0) + if({/root.custom.doorStates.engineCowlings} \u003d 0, 1, 0))"
+          },
+          "type": "expr"
+        }
+      },
+      "custom.fuselagePath": {
+        "binding": {
+          "config": {
+            "expression": "{view.params.basePath} + \"/\" + {view.params.model} + \"/Fuselage\""
+          },
+          "type": "expr"
+        }
+      },
+      "custom.loadsOverLimit": {
+        "binding": {
+          "config": {
+            "expression": "if(isNull({/root.custom.loadsPct.longitudinal}) || isNull({/root.custom.loadsPct.lateral}) || isNull({/root.custom.loadsPct.vertical}) || isNull({/root.custom.loadsPct.tailBoomBending}) || isNull({/root.custom.loadsPct.skidGearLoad}), -1, if({/root.custom.loadsPct.longitudinal} \u003e\u003d 100, 1, 0) + if({/root.custom.loadsPct.lateral} \u003e\u003d 100, 1, 0) + if({/root.custom.loadsPct.vertical} \u003e\u003d 100, 1, 0) + if({/root.custom.loadsPct.tailBoomBending} \u003e\u003d 100, 1, 0) + if({/root.custom.loadsPct.skidGearLoad} \u003e\u003d 100, 1, 0))"
+          },
+          "type": "expr"
+        }
+      },
+      "custom.loadsPct.lateral": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/StructuralLoads/Lateral/PctLimit"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.loadsPct.longitudinal": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/StructuralLoads/Longitudinal/PctLimit"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.loadsPct.skidGearLoad": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/StructuralLoads/SkidGear/Load/PctLimit"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.loadsPct.tailBoomBending": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/StructuralLoads/TailBoomBending/PctLimit"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.loadsPct.vertical": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/StructuralLoads/Vertical/PctLimit"
+          },
+          "type": "tag"
+        }
+      },
+      "custom.state": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "fuselagePath": "{/root.custom.fuselagePath}"
+            },
+            "tagPath": "{fuselagePath}/Status/SystemsNormal"
+          },
+          "transforms": [
+            {
+              "expression": "if(isNull({value}), \"-\", if({value}, \"Normal\", \"Alert\"))",
+              "type": "expression"
+            }
+          ],
+          "type": "tag"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "--neutral-20",
+        "borderBottomLeftRadius": "15px",
+        "borderBottomRightRadius": "15px",
+        "borderColor": "#c0c0c0",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "15px",
+        "borderTopRightRadius": "15px",
+        "borderWidth": "0.5px",
+        "overflow": "hidden",
+        "paddingBottom": "10px",
+        "paddingLeft": "15px",
+        "paddingRight": "15px",
+        "paddingTop": "15px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

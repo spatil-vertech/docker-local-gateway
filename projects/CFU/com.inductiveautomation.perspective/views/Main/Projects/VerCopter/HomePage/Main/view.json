@@ -19,7 +19,7 @@
               "component": {
                 "onElementClicked": {
                   "config": {
-                    "script": "\t#testing purposes only\n\tsystem.perspective.print(event.elementAddress)\n\tpart \u003d vercopter.vercopterHome.eventElement(event.elementAddress)\n\tsystem.perspective.print(\"Clicked on part: \" + str(part))\n\tself.view.getChild(\"root\").custom.areaClicked \u003d str(part)\n\t\n\t#created a message handler to open the popUp based on the area clicked\n\t#system.perspective.sendMessage(\u0027VercopterFeaturesPopUp\u0027)\n\t\n\t#send mouse coords to message handler\n\tself.view.getChild(\"root\").custom.mouseClickCoords.clientX \u003d event.event.clientX\n\tself.view.getChild(\"root\").custom.mouseClickCoords.clientY \u003d event.event.clientY"
+                    "script": "\t#testing purposes only\n\tsystem.perspective.print(event.elementAddress)\n\tpart \u003d vercopter.vercopterHome.eventElement(event.elementAddress)\n\tsystem.perspective.print(\"Clicked on part: \" + str(part))\n\tself.view.getChild(\"root\").custom.areaClicked \u003d str(part)\n\t\n\t#created a message handler to open the popUp based on the area clicked\n\t#system.perspective.sendMessage(\u0027VercopterFeaturesPopUp\u0027)\n\t\n\t#send mouse coords to message handler\n\tself.view.getChild(\"root\").custom.mouseClickCoords.clientX \u003d event.event.clientX\n\tself.view.getChild(\"root\").custom.mouseClickCoords.clientY \u003d event.event.clientY\n\t\n\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \u0027VercopterFeaturesPopUp\u0027,\n\t\tpayload\u003d{\u0027areaClicked\u0027: str(part)},\n\t\tscope\u003d\u0027page\u0027\n\t)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1264,7 +1264,7 @@
           "type": "property"
         },
         "onChange": {
-          "enabled": null,
+          "enabled": false,
           "script": "\tif currentValue.value:\n\t\tsvgPayload \u003d {\n\t\t\t\u0027areaClicked\u0027: str(currentValue.value)\n\t\t}\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d \u0027VercopterFeaturesPopUp\u0027,\n\t\t\tpayload \u003d svgPayload\n\t\t)"
         }
       }
@@ -1279,7 +1279,7 @@
         {
           "messageType": "VercopterFeaturesPopUp",
           "pageScope": true,
-          "script": "\t# this will open the different screens when the user clicks on an area\n\tareaClicked \u003d payload.get(\u0027areaClicked\u0027)\n\t#mainRotor compressed Popup\n\tif areaClicked \u003d\u003d \"mainRotor\":\n\t\tnewAreaClicked \u003d \"Main Rotor\"\n\t\tsystem.perspective.openPopup(\n\t\t\tid\u003d\"mainRotor\",\n\t\t\t#passing in dynamic params for the small popUp\n\t\t\tparams\u003d {\"areaClicked\": newAreaClicked},\n\t\t\tview\u003d\"Main/Projects/VerCopter/PopUps/MainRotor/smallPopUp\",\n\t\t\t# added additional configuration\n\t\t\tshowCloseIcon \u003d False,\n\t\t\tmodal \u003d True,\n\t\t\toverlayDismiss \u003d True,\n\t\t\tdraggable \u003d False,\n\t\t\tposition \u003d {\u0027left\u0027: self.custom.mouseClickCoords.clientX, \u0027top\u0027: self.custom.mouseClickCoords.clientY}\n\t\t\t)",
+          "script": "\t# this will open the different screens when the user clicks on an area\n\tareaClicked \u003d payload.get(\u0027areaClicked\u0027)\n\t#mainRotor compressed Popup\n\tif areaClicked \u003d\u003d \"mainRotor\":\n\t\tsystem.perspective.print(\"testing\")\n\t\tnewAreaClicked \u003d \"Main Rotor\"\n\t\tsystem.perspective.openPopup(\n\t\t\tid\u003d\"mainRotor\",\n\t\t\t#passing in dynamic params for the small popUp\n\t\t\tparams\u003d {\"areaClicked\": newAreaClicked},\n\t\t\tview\u003d\"Main/Projects/VerCopter/PopUps/MainRotor/smallPopUp\",\n\t\t\t# added additional configuration\n\t\t\tshowCloseIcon \u003d False,\n\t\t\tmodal \u003d True,\n\t\t\toverlayDismiss \u003d True,\n\t\t\tdraggable \u003d False,\n\t\t\tposition \u003d {\u0027left\u0027: self.custom.mouseClickCoords.clientX, \u0027top\u0027: self.custom.mouseClickCoords.clientY}\n\t\t\t)",
           "sessionScope": false,
           "viewScope": false
         }

@@ -3,76 +3,8 @@
   "params": {
     "icon": "material/airplanemode_active",
     "projectTitle": "VerCopter",
-    "row1": {
-      "box1": {
-        "label": "value",
-        "num": "value",
-        "progressBar": "value",
-        "units": "value"
-      },
-      "box2": {
-        "label": "value",
-        "num": "value",
-        "progressBar": "value",
-        "units": "value"
-      },
-      "box3": {
-        "label": "value",
-        "num": "value",
-        "progressBar": "value",
-        "units": "value"
-      },
-      "box4": {
-        "label": "value",
-        "num": "value",
-        "progressBar": "value",
-        "units": "value"
-      }
-    },
-    "row2": {
-      "box1": {
-        "xAxisNum": "value",
-        "yAxisNum": "value",
-        "zAxisNum": "value"
-      },
-      "textBox": {
-        "label1": "value",
-        "label2": "value",
-        "label3": "value",
-        "label4": "value",
-        "label5": "value",
-        "num1": "value",
-        "num2": "value",
-        "num3": "value",
-        "num4": "value",
-        "num5": "value"
-      }
-    },
-    "row3": {
-      "box": {
-        "label1": "value",
-        "label2": "value",
-        "label3": "value",
-        "label4": "value",
-        "num1": "value",
-        "num2": "value",
-        "num3": "value",
-        "num4": "value"
-      },
-      "textbox": {
-        "label1": "value",
-        "label2": "value",
-        "label3": "value",
-        "label4": "value",
-        "label5": "value",
-        "num1": "value",
-        "num2": "value",
-        "num3": "value",
-        "num4": "value",
-        "num5": "value"
-      }
-    },
-    "state": "value"
+    "state": "value",
+    "tagPath": "[default]VerInc/VerCopter/MainRotor"
   },
   "propConfig": {
     "params.icon": {
@@ -83,19 +15,11 @@
       "paramDirection": "input",
       "persistent": true
     },
-    "params.row1": {
-      "paramDirection": "input",
-      "persistent": true
-    },
-    "params.row2": {
-      "paramDirection": "input",
-      "persistent": true
-    },
-    "params.row3": {
-      "paramDirection": "input",
-      "persistent": true
-    },
     "params.state": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
       "paramDirection": "input",
       "persistent": true
     }
@@ -177,33 +101,53 @@
                       "props.params.number": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box1.num"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/RotorRPM.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.progressBar": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box1.progressBar"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/RotorRPM.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.title": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box1.label"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/RotorRPM.name"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.units": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box1.units"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/RotorRPM.engunit"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       }
                     },
@@ -226,33 +170,59 @@
                       "props.params.number": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box2.num"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Torque.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.progressBar": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box2.progressBar"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Torque.value"
                           },
-                          "type": "property"
+                          "transforms": [
+                            {
+                              "expression": "{value} * 10",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
                         }
                       },
                       "props.params.title": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box2.label"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Torque.name"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.units": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box2.units"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Torque.engunit"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       }
                     },
@@ -341,14 +311,38 @@
                           },
                           "type": "property"
                         }
+                      },
+                      "props.params.progressBar": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box4.progressBar"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.title": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row1.box4.label"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.units": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/TipSpeed.engunit"
+                          },
+                          "type": "tag"
+                        }
                       }
                     },
                     "props": {
-                      "params": {
-                        "progressBar": 80,
-                        "title": "Load Factor",
-                        "units": "G - limit 3.5"
-                      },
                       "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/SmallComponents",
                       "style": {
                         "paddingLeft": "5px"
@@ -391,7 +385,60 @@
                     "position": {
                       "grow": 1
                     },
+                    "propConfig": {
+                      "props.params.graphBars.limit": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row2.box1.limit"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.graphBars.title": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row2.box1.title"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.graphBars.units": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row2.box1.units"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.graphBars.xAxisNum": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row2.box1.xAxisNum"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.graphBars.yAxisNum": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row2.box1.yAxisNum"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.params.graphBars.zAxisNum": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.row2.box1.zAxisNum"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
                     "props": {
+                      "params": {
+                        "graphBars": {}
+                      },
                       "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/GraphBars"
                     },
                     "type": "ia.display.view"
@@ -401,7 +448,7 @@
                   "name": "Vibration Monitoring"
                 },
                 "position": {
-                  "basis": "500px"
+                  "basis": "483px"
                 },
                 "props": {
                   "direction": "column",
@@ -577,26 +624,10 @@
       "name": "root"
     },
     "propConfig": {
-      "custom.row1": {
+      "custom.tagPath": {
         "binding": {
           "config": {
-            "path": "view.params.row1"
-          },
-          "type": "property"
-        }
-      },
-      "custom.row2": {
-        "binding": {
-          "config": {
-            "path": "view.params.row2"
-          },
-          "type": "property"
-        }
-      },
-      "custom.row3": {
-        "binding": {
-          "config": {
-            "path": "view.params.row3"
+            "path": "view.params.tagPath"
           },
           "type": "property"
         }

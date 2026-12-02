@@ -1,0 +1,1290 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 700,
+      "width": 1000
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onElementClicked": {
+                  "config": {
+                    "script": "\t#testing purposes only\n\tsystem.perspective.print(event.elementAddress)\n\tpart \u003d vercopter.vercopterHome.eventElement(event.elementAddress)\n\tsystem.perspective.print(\"Clicked on part: \" + str(part))\n\tself.view.getChild(\"root\").custom.areaClicked \u003d str(part)\n\t\n\t#created a message handler to open the popUp based on the area clicked\n\t#system.perspective.sendMessage(\u0027VercopterFeaturesPopUp\u0027)\n\t\n\t#send mouse coords to message handler\n\tself.view.getChild(\"root\").custom.mouseClickCoords.clientX \u003d event.event.clientX\n\tself.view.getChild(\"root\").custom.mouseClickCoords.clientY \u003d event.event.clientY\n\t\n\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \u0027VercopterFeaturesPopUp\u0027,\n\t\tpayload\u003d{\u0027areaClicked\u0027: str(part)},\n\t\tscope\u003d\u0027page\u0027\n\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "VerCopter"
+            },
+            "position": {
+              "basis": "1200px"
+            },
+            "props": {
+              "elements": [
+                {
+                  "elements": [],
+                  "name": "group",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#FFFFFF"
+                      },
+                      "height": "700",
+                      "id": "background",
+                      "name": "background",
+                      "type": "rect",
+                      "width": "1000",
+                      "x": "-16",
+                      "y": "0"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#55737B"
+                          },
+                          "id": "mainRotorBladeLeft",
+                          "name": "mainRotorBladeLeft",
+                          "points": "10,332 446,108 457,128 18,354",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#55737B"
+                          },
+                          "id": "mainRotorBladeRight",
+                          "name": "mainRotorBladeRight",
+                          "points": "484,103 874,9 898,13 906,27 494,129",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#7E9CA3",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "19",
+                          "x2": "414",
+                          "y1": "347",
+                          "y2": "143"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#7E9CA3",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "494",
+                          "x2": "869",
+                          "y1": "120",
+                          "y2": "28"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#5E777D"
+                          },
+                          "height": "64",
+                          "id": "mainRotorMast",
+                          "name": "mainRotorMast",
+                          "rx": "6",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "type": "rect",
+                          "width": "14",
+                          "x": "452",
+                          "y": "112"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#3F5559"
+                          },
+                          "name": "polygon",
+                          "points": "415,121 443,107 451,123 423,133",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#3F5559"
+                          },
+                          "name": "polygon",
+                          "points": "471,113 499,117 495,131 473,131",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "cx": "461",
+                          "cy": "115",
+                          "fill": {
+                            "paint": "#2B3E43"
+                          },
+                          "id": "mainRotorHub",
+                          "name": "mainRotorHub",
+                          "rx": "20",
+                          "ry": "13",
+                          "stroke": {
+                            "paint": "#16252A",
+                            "width": "2"
+                          },
+                          "type": "ellipse"
+                        },
+                        {
+                          "fill": {
+                            "paint": "transparent"
+                          },
+                          "name": "polyline",
+                          "points": "448,111 456,97 464,97 470,113",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#E8EEF0",
+                            "width": "3"
+                          },
+                          "type": "polyline"
+                        },
+                        {
+                          "cx": "459",
+                          "cy": "116",
+                          "fill": {
+                            "paint": "#E8EEF0"
+                          },
+                          "name": "circle",
+                          "r": "6",
+                          "type": "circle"
+                        }
+                      ],
+                      "id": "mainRotor",
+                      "name": "mainRotor",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#4E6A72"
+                          },
+                          "id": "tailBoom",
+                          "name": "tailBoom",
+                          "points": "523,296 931,72 947,92 551,342",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "3"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#6A8890",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "555",
+                          "x2": "935",
+                          "y1": "315",
+                          "y2": "87"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#557A84"
+                          },
+                          "id": "finA",
+                          "name": "finA",
+                          "points": "647,231 672,191 710,219 700,255",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#557A84"
+                          },
+                          "id": "finB",
+                          "name": "finB",
+                          "points": "749,184 774,142 812,172 798,210",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#5A8290"
+                          },
+                          "id": "verticalStabilizer",
+                          "name": "verticalStabilizer",
+                          "points": "807,67.53845977783203 845,51 849,128.73077392578125 811,137",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#5A7C86"
+                          },
+                          "id": "boomFairing",
+                          "name": "boomFairing",
+                          "points": "509,312 543,290 565,330 539,356",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        }
+                      ],
+                      "id": "airframe",
+                      "name": "airframe",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#55737B"
+                          },
+                          "height": "79.60867309570312",
+                          "name": "rect_0",
+                          "rx": "5",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "transform": "rotate(4)",
+                          "type": "rect",
+                          "width": "14",
+                          "x": "-140.62942504882812",
+                          "y": "-106.26298522949219"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#55737B"
+                          },
+                          "height": "76.01006317138672",
+                          "name": "rect",
+                          "rx": "5",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "transform": "rotate(-6)",
+                          "type": "rect",
+                          "width": "14",
+                          "x": "-135.6583709716797",
+                          "y": "-30.76533317565918"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#4A666D"
+                          },
+                          "height": "51.656192779541016",
+                          "name": "rect",
+                          "rx": "5",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "transform": "rotate(105)",
+                          "type": "rect",
+                          "width": "12",
+                          "x": "2.9807214736938477",
+                          "y": "74.4528579711914"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#4A666D"
+                          },
+                          "height": "70",
+                          "name": "rect",
+                          "rx": "5",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "transform": "rotate(100)",
+                          "type": "rect",
+                          "width": "12",
+                          "x": "-6.830392837524414",
+                          "y": "143.2598114013672"
+                        },
+                        {
+                          "cx": "-132",
+                          "cy": "-25",
+                          "fill": {
+                            "paint": "#2B3E43"
+                          },
+                          "name": "circle",
+                          "r": "9",
+                          "stroke": {
+                            "paint": "#16252A",
+                            "width": "2"
+                          },
+                          "type": "circle"
+                        },
+                        {
+                          "cx": "-132",
+                          "cy": "-25",
+                          "fill": {
+                            "paint": "#E8EEF0"
+                          },
+                          "name": "circle",
+                          "r": "4",
+                          "type": "circle"
+                        }
+                      ],
+                      "id": "tailRotor",
+                      "name": "tailRotor",
+                      "transform": "translate(1052,124)",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#8E999C"
+                          },
+                          "name": "polygon",
+                          "points": "408,514 428,504 470,576 448,586",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#3A4649",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "cx": "484",
+                          "cy": "580",
+                          "fill": {
+                            "paint": "#7C878A"
+                          },
+                          "name": "ellipse",
+                          "rx": "46",
+                          "ry": "11",
+                          "stroke": {
+                            "paint": "#3A4649",
+                            "width": "2.5"
+                          },
+                          "type": "ellipse"
+                        }
+                      ],
+                      "id": "landingGearRear",
+                      "name": "landingGearRear",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "d": "M90 600C64 525 118 442 210 390 298 340 428 284 528 270 566 266 572 290 550 302L528 332C450 420 302 530 190 600 150 626 104 632 90 600Z",
+                          "fill": {
+                            "paint": "#4E6A72"
+                          },
+                          "id": "fuselageBody",
+                          "name": "fuselageBody",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "3"
+                          },
+                          "type": "path"
+                        },
+                        {
+                          "d": "M108 606C158 612 298 520 388 450 298 540 188 612 128 618Z",
+                          "fill": {
+                            "paint": "#3C555C"
+                          },
+                          "id": "fuselageBelly",
+                          "name": "fuselageBelly",
+                          "type": "path"
+                        },
+                        {
+                          "d": "M190 394L323 338 298 400 208 430Z",
+                          "fill": {
+                            "paint": "#30474D"
+                          },
+                          "id": "roofPanel",
+                          "name": "roofPanel",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "type": "path"
+                        },
+                        {
+                          "cx": "253",
+                          "cy": "388",
+                          "fill": {
+                            "paint": "#1F3035"
+                          },
+                          "id": "roofVent",
+                          "name": "roofVent",
+                          "rx": "25",
+                          "ry": "14",
+                          "type": "ellipse"
+                        },
+                        {
+                          "d": "M96 560C90 505 126 452 168 426L224 410 210 468 160 520 120 580Z",
+                          "fill": {
+                            "paint": "#6F9AA5"
+                          },
+                          "id": "windshield",
+                          "name": "windshield",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "path"
+                        },
+                        {
+                          "fill": {
+                            "paint": "transparent"
+                          },
+                          "name": "polyline",
+                          "points": "158,428 208,408 200,470",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#E8EEF0",
+                            "width": "5"
+                          },
+                          "type": "polyline"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#22343A",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "128",
+                          "x2": "163",
+                          "y1": "470",
+                          "y2": "520"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#6A8D96"
+                          },
+                          "id": "noseBubble",
+                          "name": "noseBubble",
+                          "points": "104,540 158,524 214,546 174,592 118,592",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#7EA8B3"
+                          },
+                          "id": "window1",
+                          "name": "window1",
+                          "points": "233,440 283,418 290,480 240,500",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#7EA8B3"
+                          },
+                          "id": "window2",
+                          "name": "window2",
+                          "points": "298,410 343,392 348,452 303,470",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#7EA8B3"
+                          },
+                          "id": "window3",
+                          "name": "window3",
+                          "points": "358,380 398,364 403,420 363,436",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#7EA8B3"
+                          },
+                          "id": "window4",
+                          "name": "window4",
+                          "points": "413,350 453,336 456,388 418,402",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#22343A",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#D6E6EA",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "248",
+                          "x2": "273",
+                          "y1": "452",
+                          "y2": "442"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#D6E6EA",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "312",
+                          "x2": "334",
+                          "y1": "424",
+                          "y2": "415"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#D6E6EA",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "370",
+                          "x2": "390",
+                          "y1": "394",
+                          "y2": "386"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#D6E6EA",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "424",
+                          "x2": "444",
+                          "y1": "364",
+                          "y2": "356"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#8FB0B8",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "333",
+                          "x2": "336",
+                          "y1": "330",
+                          "y2": "368"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#8FB0B8",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "373",
+                          "x2": "376",
+                          "y1": "315",
+                          "y2": "352"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#8FB0B8",
+                            "width": "2"
+                          },
+                          "type": "line",
+                          "x1": "408",
+                          "x2": "411",
+                          "y1": "302",
+                          "y2": "340"
+                        },
+                        {
+                          "id": "statusStripe",
+                          "name": "statusStripe",
+                          "stroke": {
+                            "linecap": "round",
+                            "paint": "#E0A030",
+                            "width": "4"
+                          },
+                          "type": "line",
+                          "x1": "438",
+                          "x2": "474",
+                          "y1": "312",
+                          "y2": "302"
+                        }
+                      ],
+                      "id": "fuselage",
+                      "name": "fuselage",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#8E999C"
+                          },
+                          "name": "polygon",
+                          "points": "202,580 222,570 262,640 240,648",
+                          "stroke": {
+                            "linejoin": "round",
+                            "paint": "#3A4649",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "cx": "244",
+                          "cy": "656",
+                          "fill": {
+                            "paint": "#7C878A"
+                          },
+                          "name": "ellipse",
+                          "rx": "42",
+                          "ry": "10",
+                          "stroke": {
+                            "paint": "#3A4649",
+                            "width": "2.5"
+                          },
+                          "type": "ellipse"
+                        }
+                      ],
+                      "id": "landingGearFront",
+                      "name": "landingGearFront",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "fill": {
+                            "paint": "#5A3B1A"
+                          },
+                          "height": "32",
+                          "name": "rect",
+                          "stroke": {
+                            "paint": "#2E1E0C",
+                            "width": "2"
+                          },
+                          "type": "rect",
+                          "width": "16",
+                          "x": "785",
+                          "y": "297"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#B8862F"
+                          },
+                          "height": "62",
+                          "name": "rect",
+                          "rx": "3",
+                          "stroke": {
+                            "paint": "#5A4418",
+                            "width": "2"
+                          },
+                          "type": "rect",
+                          "width": "26",
+                          "x": "780",
+                          "y": "322"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#8E9A9D"
+                          },
+                          "name": "polygon",
+                          "points": "865,426 925,420 929,437 867,446",
+                          "stroke": {
+                            "paint": "#3A4649",
+                            "width": "2"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#8E9A9D"
+                          },
+                          "name": "polygon",
+                          "points": "779,468 795,466 801,512 787,516",
+                          "stroke": {
+                            "paint": "#3A4649",
+                            "width": "2"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "d": "M733 422C737 386 773 370 809 372 851 374 873 396 875 430 877 466 845 480 805 480 763 480 731 462 733 422Z",
+                          "fill": {
+                            "paint": "#C79B3D"
+                          },
+                          "id": "gearbox",
+                          "name": "gearbox",
+                          "stroke": {
+                            "paint": "#5A4418",
+                            "width": "3"
+                          },
+                          "type": "path"
+                        },
+                        {
+                          "fill": {
+                            "paint": "transparent"
+                          },
+                          "name": "polyline",
+                          "points": "740,410 775,388 835,388 867,410",
+                          "stroke": {
+                            "paint": "#8C6A24",
+                            "width": "2"
+                          },
+                          "type": "polyline"
+                        },
+                        {
+                          "fill": {
+                            "paint": "transparent"
+                          },
+                          "name": "polyline",
+                          "points": "740,445 775,462 835,462 869,444",
+                          "stroke": {
+                            "paint": "#8C6A24",
+                            "width": "2"
+                          },
+                          "type": "polyline"
+                        },
+                        {
+                          "cx": "801",
+                          "cy": "430",
+                          "fill": {
+                            "paint": "#F2E2A8"
+                          },
+                          "name": "circle",
+                          "r": "8",
+                          "stroke": {
+                            "paint": "#5A4418",
+                            "width": "2"
+                          },
+                          "type": "circle"
+                        }
+                      ],
+                      "id": "transmission",
+                      "name": "transmission",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#3E4A4D",
+                            "width": "3"
+                          },
+                          "type": "line",
+                          "x1": "734",
+                          "x2": "734",
+                          "y1": "548",
+                          "y2": "572"
+                        },
+                        {
+                          "name": "line",
+                          "stroke": {
+                            "paint": "#3E4A4D",
+                            "width": "3"
+                          },
+                          "type": "line",
+                          "x1": "974",
+                          "x2": "974",
+                          "y1": "548",
+                          "y2": "572"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#4B5A5E"
+                          },
+                          "height": "76",
+                          "name": "rect",
+                          "rx": "4",
+                          "stroke": {
+                            "paint": "#2C3638",
+                            "width": "3"
+                          },
+                          "type": "rect",
+                          "width": "240",
+                          "x": "734",
+                          "y": "560"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#6F7F83"
+                          },
+                          "height": "10",
+                          "name": "rect",
+                          "type": "rect",
+                          "width": "220",
+                          "x": "744",
+                          "y": "568"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#D9DEE0"
+                          },
+                          "name": "polygon",
+                          "points": "764,584 774,572 792,572 802,584 792,606 774,606",
+                          "stroke": {
+                            "paint": "#2C3638",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#D9DEE0"
+                          },
+                          "name": "polygon",
+                          "points": "810,584 820,572 838,572 848,584 838,606 820,606",
+                          "stroke": {
+                            "paint": "#2C3638",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#D9DEE0"
+                          },
+                          "name": "polygon",
+                          "points": "856,584 866,572 884,572 894,584 884,606 866,606",
+                          "stroke": {
+                            "paint": "#2C3638",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#D9DEE0"
+                          },
+                          "name": "polygon",
+                          "points": "902,584 912,572 930,572 940,584 930,606 912,606",
+                          "stroke": {
+                            "paint": "#2C3638",
+                            "width": "2.5"
+                          },
+                          "type": "polygon"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#4B5A5E"
+                          },
+                          "height": "18",
+                          "name": "rect",
+                          "rx": "3",
+                          "type": "rect",
+                          "width": "14",
+                          "x": "776",
+                          "y": "580"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#4B5A5E"
+                          },
+                          "height": "18",
+                          "name": "rect",
+                          "rx": "3",
+                          "type": "rect",
+                          "width": "14",
+                          "x": "822",
+                          "y": "580"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#4B5A5E"
+                          },
+                          "height": "18",
+                          "name": "rect",
+                          "rx": "3",
+                          "type": "rect",
+                          "width": "14",
+                          "x": "868",
+                          "y": "580"
+                        },
+                        {
+                          "fill": {
+                            "paint": "#4B5A5E"
+                          },
+                          "height": "18",
+                          "name": "rect",
+                          "rx": "3",
+                          "type": "rect",
+                          "width": "14",
+                          "x": "914",
+                          "y": "580"
+                        },
+                        {
+                          "fill": {
+                            "paint": "transparent"
+                          },
+                          "name": "polyline",
+                          "points": "763,636 763,652 943,652 943,636",
+                          "stroke": {
+                            "paint": "#7D8A8D",
+                            "width": "4"
+                          },
+                          "type": "polyline"
+                        }
+                      ],
+                      "id": "powerplant",
+                      "name": "powerplant",
+                      "type": "group"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "name": "polyline",
+                          "points": "200,140 415,140",
+                          "type": "polyline"
+                        },
+                        {
+                          "name": "polyline",
+                          "points": "64,422 95,422 127,458",
+                          "type": "polyline"
+                        },
+                        {
+                          "name": "polyline",
+                          "points": "572,347 545,347 533,332",
+                          "type": "polyline"
+                        },
+                        {
+                          "name": "polyline",
+                          "points": "948,263 948,236",
+                          "type": "polyline"
+                        },
+                        {
+                          "name": "polyline",
+                          "points": "886,347 857,347 845,378",
+                          "type": "polyline"
+                        },
+                        {
+                          "name": "polyline",
+                          "points": "918,525 918,556",
+                          "type": "polyline"
+                        },
+                        {
+                          "name": "polyline",
+                          "points": "468,675 441,675 411,634",
+                          "type": "polyline"
+                        }
+                      ],
+                      "fill": {
+                        "paint": "transparent"
+                      },
+                      "id": "leaders",
+                      "name": "leaders",
+                      "stroke": {
+                        "paint": "#6B7C80",
+                        "width": "1.5"
+                      },
+                      "type": "group"
+                    }
+                  ],
+                  "name": "verCopter",
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "name": "rect",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "158.6666717529297",
+                      "x": "27.666664123535156",
+                      "y": "122.66667175292969"
+                    },
+                    {
+                      "id": "lblMainRotor",
+                      "name": "lblMainRotor",
+                      "text": "Main rotor system",
+                      "type": "text",
+                      "x": "40",
+                      "y": "144"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "name": "rect",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "130",
+                      "x": "10",
+                      "y": "406"
+                    },
+                    {
+                      "id": "lblFuselage",
+                      "name": "lblFuselage",
+                      "text": "Fuselage",
+                      "type": "text",
+                      "x": "16",
+                      "y": "427"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "name": "rect",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "117",
+                      "x": "575",
+                      "y": "333"
+                    },
+                    {
+                      "id": "lblAirframe",
+                      "name": "lblAirframe",
+                      "text": "Airframe",
+                      "type": "text",
+                      "x": "580",
+                      "y": "356"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "name": "rect",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "205",
+                      "x": "766",
+                      "y": "258"
+                    },
+                    {
+                      "id": "lblTailRotor",
+                      "name": "lblTailRotor",
+                      "text": "Tail rotor system",
+                      "type": "text",
+                      "x": "777",
+                      "y": "281"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "name": "rect",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "139",
+                      "x": "817",
+                      "y": "331"
+                    },
+                    {
+                      "id": "lblTransmission",
+                      "name": "lblTransmission",
+                      "text": "Transmission",
+                      "type": "text",
+                      "x": "824",
+                      "y": "352"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "name": "rect",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "140",
+                      "x": "829",
+                      "y": "493"
+                    },
+                    {
+                      "id": "lblPowerplant",
+                      "name": "lblPowerplant",
+                      "text": "Powerplant",
+                      "type": "text",
+                      "x": "843",
+                      "y": "514"
+                    },
+                    {
+                      "fill": {
+                        "paint": "#F0FBFD"
+                      },
+                      "height": "32",
+                      "name": "rect",
+                      "rx": "4",
+                      "stroke": {
+                        "paint": "#9CC5CC",
+                        "width": "1.5"
+                      },
+                      "type": "rect",
+                      "width": "160",
+                      "x": "447",
+                      "y": "659"
+                    },
+                    {
+                      "id": "lblLandingGear",
+                      "name": "lblLandingGear",
+                      "text": "Landing gear",
+                      "type": "text",
+                      "x": "461",
+                      "y": "680"
+                    }
+                  ],
+                  "fill": {
+                    "paint": "#2B3A40"
+                  },
+                  "id": "labels",
+                  "name": "labels",
+                  "transform": "",
+                  "type": "group"
+                }
+              ]
+            },
+            "type": "ia.shapes.svg"
+          }
+        ],
+        "meta": {
+          "name": "MainPicture"
+        },
+        "position": {
+          "basis": "700px"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "areaClicked": "mainRotor",
+      "mouseClickCoords": {
+        "clientX": 427,
+        "clientY": 166
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.areaClicked": {
+        "binding": {
+          "config": {
+            "path": "this.custom.areaClicked"
+          },
+          "enabled": false,
+          "transforms": [
+            {
+              "code": "\tif value \u003d\u003d \"None\":\n\t\treturn \"-\"\n\telse:\n\t\treturn value",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        },
+        "onChange": {
+          "enabled": false,
+          "script": "\tif currentValue.value:\n\t\tsvgPayload \u003d {\n\t\t\t\u0027areaClicked\u0027: str(currentValue.value)\n\t\t}\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d \u0027VercopterFeaturesPopUp\u0027,\n\t\t\tpayload \u003d svgPayload\n\t\t)"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "VercopterFeaturesPopUp",
+          "pageScope": true,
+          "script": "\t# this will open the different screens when the user clicks on an area\n\tareaClicked \u003d payload.get(\u0027areaClicked\u0027)\n\t#mainRotor compressed Popup\n\tif areaClicked \u003d\u003d \"mainRotor\":\n\t\tsystem.perspective.print(\"testing\")\n\t\tnewAreaClicked \u003d \"Main Rotor\"\n\t\tsystem.perspective.openPopup(\n\t\t\tid\u003d\"mainRotor\",\n\t\t\t#passing in dynamic params for the small popUp\n\t\t\tparams\u003d{\n\t\t\t\t\"areaClicked\": newAreaClicked,\n\t\t\t\t\"tagPath\" : \"[default]VerInc/VerCopter/MainRotor\"},\n\t\t\tview\u003d\"Main/Projects/VerCopter/PopUps/MainRotor/smallPopUp\",\n\t\t\t# added additional configuration\n\t\t\tshowCloseIcon \u003d False,\n\t\t\tmodal \u003d True,\n\t\t\toverlayDismiss \u003d True,\n\t\t\tdraggable \u003d False,\n\t\t\tposition \u003d {\u0027left\u0027: self.custom.mouseClickCoords.clientX, \u0027top\u0027: self.custom.mouseClickCoords.clientY}\n\t\t\t)",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

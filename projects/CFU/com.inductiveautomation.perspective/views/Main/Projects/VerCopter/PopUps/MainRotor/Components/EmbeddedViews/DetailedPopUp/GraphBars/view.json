@@ -18,8 +18,8 @@
   },
   "props": {
     "defaultSize": {
-      "height": 275,
-      "width": 446
+      "height": 249,
+      "width": 411
     }
   },
   "root": {
@@ -555,7 +555,8 @@
           "name": "Updates"
         },
         "position": {
-          "basis": "44px"
+          "basis": "44px",
+          "display": false
         },
         "type": "ia.container.flex"
       }

@@ -179,7 +179,8 @@
                 "determinate": {
                   "color": "#00D900"
                 }
-              }
+              },
+              "max": 1000
             },
             "type": "ia.display.progress"
           }

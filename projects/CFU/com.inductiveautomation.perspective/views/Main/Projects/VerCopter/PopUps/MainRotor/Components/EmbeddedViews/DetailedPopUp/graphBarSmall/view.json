@@ -48,7 +48,7 @@
             },
             "props": {
               "textStyle": {
-                "fontSize": "18px",
+                "fontSize": "17px",
                 "fontWeight": "normal"
               }
             },
@@ -90,7 +90,7 @@
             },
             "props": {
               "textStyle": {
-                "fontSize": "19px",
+                "fontSize": "17px",
                 "fontWeight": "bolder"
               }
             },
@@ -132,7 +132,7 @@
             },
             "props": {
               "textStyle": {
-                "fontSize": "18px",
+                "fontSize": "14px",
                 "fontWeight": "lighter"
               }
             },

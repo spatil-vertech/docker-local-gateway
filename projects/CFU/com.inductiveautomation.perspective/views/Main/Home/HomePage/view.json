@@ -71,7 +71,7 @@
                   }
                 ],
                 "meta": {
-                  "name": "FlexContainer"
+                  "name": "VerSun"
                 },
                 "position": {
                   "basis": "50%",
@@ -110,7 +110,7 @@
                   }
                 ],
                 "meta": {
-                  "name": "FlexContainer_0"
+                  "name": "VerCore"
                 },
                 "position": {
                   "shrink": 0
@@ -258,7 +258,7 @@
       }
     ],
     "custom": {
-      "projectClicked": "value"
+      "projectClicked": "VerCopter"
     },
     "meta": {
       "name": "root"

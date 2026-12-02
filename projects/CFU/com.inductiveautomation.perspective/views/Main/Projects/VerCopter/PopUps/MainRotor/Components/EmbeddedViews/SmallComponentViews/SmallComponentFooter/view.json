@@ -2,7 +2,8 @@
   "custom": {},
   "params": {
     "num": "value",
-    "title": "value"
+    "title": "value",
+    "unit": "value"
   },
   "propConfig": {
     "params.num": {
@@ -10,6 +11,10 @@
       "persistent": true
     },
     "params.title": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.unit": {
       "paramDirection": "input",
       "persistent": true
     }
@@ -48,7 +53,7 @@
           "name": "label"
         },
         "position": {
-          "basis": "275px"
+          "basis": "700px"
         },
         "props": {
           "style": {
@@ -88,7 +93,45 @@
         "props": {
           "style": {
             "overflow": "hidden",
+            "paddingRight": "2px",
             "textAlignLast": "right"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "72px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.unit"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "units"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "overflow": "hidden",
+            "textAlignLast": "left"
           }
         },
         "type": "ia.container.flex"

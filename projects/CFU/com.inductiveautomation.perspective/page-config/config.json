@@ -4,6 +4,10 @@
       "title": "",
       "viewPath": "Main/Home/HomePage"
     },
+    "/testingVercopter": {
+      "title": "",
+      "viewPath": "Main/Projects/VerCopter/HomePage/Main (1)"
+    },
     "/underConstruction": {
       "title": "",
       "viewPath": "Testing/User testing/llaurel/pendingView"
@@ -15,6 +19,10 @@
     "/vercopterDetailed": {
       "title": "",
       "viewPath": "Main/Projects/VerCopter/PopUps/MainRotor/detailedPopUp"
+    },
+    "/vercore": {
+      "title": "",
+      "viewPath": "Main/Projects/VerCore/HomePage/Main"
     }
   },
   "sharedDocks": {

@@ -1339,12 +1339,6 @@
           "enabled": false,
           "script": "\tif currentValue.value:\n\t\tsvgPayload \u003d {\n\t\t\t\u0027areaClicked\u0027: str(currentValue.value)\n\t\t}\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d \u0027VercopterFeaturesPopUp\u0027,\n\t\t\tpayload \u003d svgPayload\n\t\t)"
         }
-      },
-      "custom.model": {
-        "onChange": {
-          "enabled": false,
-          "script": "\t# model changed: close popups showing model-specific data,\n\t# the next click reopens them with the newly selected model\n\tif previousValue is not None and currentValue is not None and currentValue.value !\u003d previousValue.value:\n\t\tsystem.perspective.closePopup(\"\")"
-        }
       }
     },
     "props": {

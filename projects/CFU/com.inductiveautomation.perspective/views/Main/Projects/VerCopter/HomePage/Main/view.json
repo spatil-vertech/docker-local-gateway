@@ -3,7 +3,7 @@
   "params": {},
   "props": {
     "defaultSize": {
-      "height": 750,
+      "height": 700,
       "width": 1000
     },
     "loading": {
@@ -1311,7 +1311,7 @@
     ],
     "custom": {
       "areaClicked": "mainRotor",
-      "model": "VC-500",
+      "model": "value",
       "mouseClickCoords": {
         "clientX": 427,
         "clientY": 166

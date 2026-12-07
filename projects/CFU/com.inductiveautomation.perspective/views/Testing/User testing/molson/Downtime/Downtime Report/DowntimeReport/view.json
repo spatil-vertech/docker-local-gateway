@@ -1,0 +1,1925 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1660
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "title"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Main/Header/WhiteHeaderText Main/Headings/Heading2"
+              },
+              "text": "Downtime Report"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "border"
+                },
+                "position": {
+                  "basis": "20px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lastUpdated"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Last Updated: {}\".format(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/Text/Base/baseFont Main/Text/BodyText/textSize12Gray",
+                    "color": "#EBEBEB",
+                    "fontSize": "10px",
+                    "overflowX": "hidden"
+                  },
+                  "textStyle": {
+                    "textAlign": "right"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "updated"
+            },
+            "position": {
+              "basis": "165px",
+              "display": false,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "marginLeft": "5px",
+                "marginRight": "5px",
+                "overflow": "hidden",
+                "overflowX": "hidden",
+                "overflowY": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "refreshIcon"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "color": "#57584f",
+                  "path": "material/refresh",
+                  "style": {
+                    "borderBottomLeftRadius": 50,
+                    "borderBottomRightRadius": 50,
+                    "borderColor": "#c6c6c6",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 50,
+                    "borderTopRightRadius": 50,
+                    "borderWidth": "1px",
+                    "classes": "Header/RefreshHoverClickable"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "refresh"
+            },
+            "position": {
+              "basis": "30px",
+              "display": false,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "classes": "Main/Header/HeaderAlignment Main/Header/HeaderBackground",
+            "paddingLeft": "15px",
+            "paddingRight": "15px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "DatetimeInput",
+                          "tooltip": {
+                            "style": {
+                              "classes": "Headings/Heading_5 Text/Base/baseFont"
+                            },
+                            "text": "Expanding the time range may cause inability to render the ribbon charts."
+                          }
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.params.dateInputs.endDateTime": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.filters.datetime.endDateTime"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.params.dateInputs.startDateTime": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.filters.datetime.startDateTime"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "dateInputs": {
+                              "currentEvent": false,
+                              "dateInputType": "",
+                              "endDateTimeEnabled": true,
+                              "eventEndTime": "",
+                              "eventStartTime": "",
+                              "screenName": "DowntimeReport",
+                              "startDateTimeEnabled": true
+                            },
+                            "showCurrentShift": false,
+                            "showQuickRange": true
+                          },
+                          "path": "Main/Components/Datetime Input/DateRangeSelector",
+                          "useDefaultViewHeight": true,
+                          "useDefaultViewWidth": true
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "DatetimeInput"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "justify": "center",
+                      "style": {
+                        "paddingTop": "5px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "RequiredFilters"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Main/FilterBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "TotalLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Select Type:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Total"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.label.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "this.props.selected"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\tif value:\n\t\treturn \u0027Summary\u0027\n\telse:\n\t\treturn \u0027Detail\u0027",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    },
+                                    "persistent": true
+                                  },
+                                  "props.selected": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "/root.custom.filters.totalizeData"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "label": {
+                                    "text": "Summary"
+                                  }
+                                },
+                                "type": "ia.input.toggle-switch"
+                              }
+                            ],
+                            "meta": {
+                              "name": "TotalToggle"
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "props": {
+                              "justify": "center"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Totalize"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "marginRight": "1rem",
+                            "overflow": "hidden",
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          },
+                          "wrap": "wrap"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "LineFilter"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Line Filter:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "events": {
+                              "component": {
+                                "onActionPerformed": {
+                                  "config": {
+                                    "script": "\tsystem.perspective.closePopup(\"CaseFormerPopUp\")"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "LineDropdown"
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "props.options": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filterOptions.lines"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.value": {
+                                "binding": {
+                                  "config": {
+                                    "bidirectional": true,
+                                    "path": "/root.custom.filters.lineIdList"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "dropdownOptionStyle": {
+                                "whiteSpace": "pre-wrap",
+                                "wordWrap": "break-word"
+                              },
+                              "multiSelect": true,
+                              "placeholder": {
+                                "text": "All"
+                              },
+                              "showClearIcon": true,
+                              "style": {
+                                "borderBottomLeftRadius": "0.25rem",
+                                "borderBottomRightRadius": "0.25rem",
+                                "borderTopLeftRadius": "0.25rem",
+                                "borderTopRightRadius": "0.25rem",
+                                "classes": "Util/HoverCursor"
+                              }
+                            },
+                            "type": "ia.input.dropdown"
+                          }
+                        ],
+                        "meta": {
+                          "name": "LineSelection"
+                        },
+                        "position": {
+                          "basis": "18%",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "marginRight": "1rem",
+                            "overflow": "hidden",
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          },
+                          "wrap": "wrap"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "EquipmentFilter"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Equipment Type Filter:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "events": {
+                              "component": {
+                                "onActionPerformed": {
+                                  "config": {
+                                    "script": "\tsystem.perspective.closePopup(\"CaseFormerPopUp\")"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "EquipmentDropdown"
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "props.options": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filterOptions.eTypesFiltered"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.value": {
+                                "binding": {
+                                  "config": {
+                                    "bidirectional": true,
+                                    "path": "/root.custom.filters.equipmentTypeList"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "multiSelect": true,
+                              "placeholder": {
+                                "text": "All"
+                              },
+                              "showClearIcon": true,
+                              "style": {
+                                "borderBottomLeftRadius": "0.25rem",
+                                "borderBottomRightRadius": "0.25rem",
+                                "borderTopLeftRadius": "0.25rem",
+                                "borderTopRightRadius": "0.25rem",
+                                "classes": "Util/HoverCursor"
+                              }
+                            },
+                            "type": "ia.input.dropdown"
+                          }
+                        ],
+                        "meta": {
+                          "name": "EquipmentSelection"
+                        },
+                        "position": {
+                          "basis": "18%",
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "marginRight": "1rem",
+                            "overflow": "hidden",
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "EquipFilter"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Equipment Filter:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "events": {
+                              "component": {
+                                "onActionPerformed": {
+                                  "config": {
+                                    "script": "\tsystem.perspective.closePopup(\"CaseFormerPopUp\")"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "EquipDropdown",
+                              "tooltip": {
+                                "style": {
+                                  "fontFamily": "Arial",
+                                  "fontSize": "16px"
+                                },
+                                "text": "Select a Line to see Equipment Choices"
+                              }
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "meta.tooltip.enabled": {
+                                "binding": {
+                                  "config": {
+                                    "path": "this.props.enabled"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\treturn not value",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              },
+                              "props.enabled": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filters.lineIdList"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\tif len(value) \u003d\u003d 1:\n\t\t\treturn True\n\telse:\n\t\treturn False",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              },
+                              "props.options": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filterOptions.equipmentFiltered"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.value": {
+                                "binding": {
+                                  "config": {
+                                    "bidirectional": true,
+                                    "path": "/root.custom.filters.selectedEquip"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "placeholder": {
+                                "text": "Select Equipment..."
+                              },
+                              "showClearIcon": true,
+                              "style": {
+                                "borderBottomLeftRadius": "0.25rem",
+                                "borderBottomRightRadius": "0.25rem",
+                                "borderTopLeftRadius": "0.25rem",
+                                "borderTopRightRadius": "0.25rem",
+                                "classes": "Util/HoverCursor"
+                              }
+                            },
+                            "type": "ia.input.dropdown"
+                          }
+                        ],
+                        "meta": {
+                          "name": "EquipSelection"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "marginRight": "1rem",
+                            "overflow": "hidden",
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          },
+                          "wrap": "wrap"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "DurationFilter"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Duration Filter:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "DurationComparator"
+                                },
+                                "position": {
+                                  "basis": "80px",
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.options": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "/root.custom.filterOptions.comparator"
+                                      },
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.value": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "/root.custom.filters.duration.comparator"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "placeholder": {
+                                    "text": "\u003c \u003e"
+                                  },
+                                  "search": {
+                                    "enabled": false
+                                  },
+                                  "showClearIcon": true,
+                                  "style": {
+                                    "borderBottomLeftRadius": "0.25rem",
+                                    "borderBottomRightRadius": "0.25rem",
+                                    "borderTopLeftRadius": "0.25rem",
+                                    "borderTopRightRadius": "0.25rem",
+                                    "classes": "Util/HoverCursor",
+                                    "fontSize": "18px",
+                                    "marginRight": "10px"
+                                  },
+                                  "textAlign": "center"
+                                },
+                                "type": "ia.input.dropdown"
+                              },
+                              {
+                                "meta": {
+                                  "name": "DurationInput"
+                                },
+                                "position": {
+                                  "basis": "80px",
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.value": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "/root.custom.filters.duration.durationValue"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "align": "center",
+                                  "inputBounds": {
+                                    "minimum": 0
+                                  },
+                                  "placeholder": "Dura.",
+                                  "spinner": {
+                                    "enabled": false
+                                  },
+                                  "style": {
+                                    "marginRight": 10
+                                  }
+                                },
+                                "type": "ia.input.numeric-entry-field"
+                              },
+                              {
+                                "events": {
+                                  "component": {
+                                    "onActionPerformed": {
+                                      "config": {
+                                        "script": "\tsystem.perspective.closePopup(\"CaseFormerPopUp\")"
+                                      },
+                                      "scope": "G",
+                                      "type": "script"
+                                    }
+                                  }
+                                },
+                                "meta": {
+                                  "name": "DurationUnitDropdown"
+                                },
+                                "position": {
+                                  "basis": "70px",
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.options": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "/root.custom.filterOptions.durationUnits"
+                                      },
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.value": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "/root.custom.filters.duration.durationUnit"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "placeholder": {
+                                    "text": "Unit"
+                                  },
+                                  "showClearIcon": true,
+                                  "style": {
+                                    "borderBottomLeftRadius": "0.25rem",
+                                    "borderBottomRightRadius": "0.25rem",
+                                    "borderTopLeftRadius": "0.25rem",
+                                    "borderTopRightRadius": "0.25rem",
+                                    "classes": "Util/HoverCursor"
+                                  }
+                                },
+                                "type": "ia.input.dropdown"
+                              }
+                            ],
+                            "meta": {
+                              "name": "DurationInput"
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "DurationSelection"
+                        },
+                        "position": {
+                          "basis": "240px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Filters"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Main/Cards/Card",
+                        "paddingTop": "5px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "OptionalFilters"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Main/FilterBar/Card",
+                    "marginLeft": 0,
+                    "marginRight": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.getChild(\"root\").custom.display.dataLoading \u003d True\n\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"DowntimeReportGetData\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Generate"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/autorenew"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginRight": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Generate"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"DowntimeReportReset\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Reset"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/refresh"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Reset"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.openPopup(\n\t\t\"downtimeReportHelpPopup\",\n\t\t\"Main/Downtime/Downtime Report/Help/DowntimeReportHelp\",\n\t\tparams \u003d {},\n\t\tresizable \u003d False,\n\t\tdraggable \u003d False,\n\t\tmodal \u003d True,\n\t\tshowCloseIcon \u003d False\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Help"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "height": 40,
+                        "icon": {
+                          "path": "material/help_outline"
+                        },
+                        "width": 50
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginLeft": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Buttons"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FilterBar"
+            },
+            "position": {
+              "basis": "135px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "rowCountLabel"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "style": {
+                            "marginLeft": "5px"
+                          },
+                          "text": "Total Row Count:"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "rowCountValue"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.rowCount"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "marginLeft": "10px"
+                          },
+                          "textStyle": {
+                            "fontWeight": "bolder"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "RowCount"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \u0027DowntimeReportExportCSV\u0027, \n\t\tscope \u003d \u0027page\u0027\n\t)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "ExportCSV"
+                        },
+                        "position": {
+                          "basis": "125px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.filters.exportSetVal"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "confirm": {
+                            "enabled": true,
+                            "text": "Do you want to download a CSV?"
+                          },
+                          "readyState": {
+                            "icon": {
+                              "path": "material/archive",
+                              "style": {
+                                "height": "24px",
+                                "width": "2rem"
+                              }
+                            },
+                            "text": "Export CSV"
+                          },
+                          "setValue": 0,
+                          "writingState": {
+                            "icon": {
+                              "path": "material/save",
+                              "style": {
+                                "height": "24px",
+                                "width": "2rem"
+                              }
+                            },
+                            "text": "Exporting..."
+                          }
+                        },
+                        "type": "ia.input.oneshotbutton"
+                      }
+                    ],
+                    "meta": {
+                      "name": "ExportCSV"
+                    },
+                    "position": {
+                      "grow": 0.1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.display.showTable"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "justify": "flex-end",
+                      "style": {
+                        "marginRight": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ExportPDF"
+                        },
+                        "position": {
+                          "display": false,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "image": {
+                            "height": 40,
+                            "icon": {
+                              "path": "material/picture_as_pdf"
+                            },
+                            "position": "right",
+                            "width": 30
+                          },
+                          "text": "Export"
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "ExportPDF"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.display.showTable"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "justify": "flex-end"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "ExportBar"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.display.showTable"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "marginBottom": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "selectToCont"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#717171",
+                        "textAlign": "center"
+                      },
+                      "text": "Select Filters and Click Generate to Continue"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "SelectToCont"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.display.selectToCont"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/Cards/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "LoadingIcon"
+                    },
+                    "position": {
+                      "basis": "320px"
+                    },
+                    "propConfig": {
+                      "props.params.loadingText": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.display.loadingIconText"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Main/Components/Loading/LoadingIcon"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Loading"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.display.dataLoading"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "alignItems": "center",
+                  "direction": "column",
+                  "justify": "center"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "DowntimeData"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.activePane": {
+                        "binding": {
+                          "config": {
+                            "bidirectional": true,
+                            "path": "/root.custom.filters.activePane"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.views[0].viewParams.data": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.downtimeData.totalizedData"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.views[0].viewParams.endDateTime": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.filters.datetime.endDateTime"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.views[0].viewParams.startDateTime": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.filters.datetime.startDateTime"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.views[1].viewParams.data": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.downtimeData.individualData"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "appearance": {
+                        "arrows": {
+                          "enabled": false
+                        },
+                        "dots": {
+                          "enabled": false
+                        }
+                      },
+                      "behavior": {
+                        "desktopDraggable": false,
+                        "mobileSwipeable": false
+                      },
+                      "views": [
+                        {
+                          "alignItems": "flex-start",
+                          "direction": "row",
+                          "justify": "flex-start",
+                          "viewParams": {},
+                          "viewPath": "Main/Downtime/Downtime Report/DTReportComponents/TotalizedTable"
+                        },
+                        {
+                          "alignItems": "flex-start",
+                          "direction": "row",
+                          "justify": "flex-start",
+                          "viewParams": {},
+                          "viewPath": "Main/Downtime/Downtime Report/DTReportComponents/EventTable"
+                        }
+                      ]
+                    },
+                    "type": "ia.display.carousel"
+                  }
+                ],
+                "meta": {
+                  "name": "Table"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.display.showTable"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Data"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "Main/Body/Card"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "display": {
+        "dataLoading": false,
+        "fileName": null,
+        "lastLoadTime": {
+          "$": [
+            "ts",
+            192,
+            1796414823121
+          ],
+          "$ts": 1796414823120
+        }
+      },
+      "downtimeData": {
+        "individualData": [],
+        "individualRowCount": 0,
+        "totalQueryTime": 0,
+        "totalizedData": [],
+        "totalizedRowCount": 0
+      },
+      "filterOptions": {
+        "bibEquipmentTypes": [
+          {
+            "label": "BIB Lines",
+            "value": "BIB Lines"
+          },
+          {
+            "label": "Box Labelers",
+            "value": "Box Labelers"
+          },
+          {
+            "label": "Conveyers",
+            "value": "Conveyers"
+          },
+          {
+            "label": "Filler Tanks",
+            "value": "Filler Tanks"
+          },
+          {
+            "label": "Fillers",
+            "value": "Fillers"
+          },
+          {
+            "label": "Palletizers",
+            "value": "Palletizers"
+          },
+          {
+            "label": "Scanners",
+            "value": "Scanners"
+          },
+          {
+            "label": "Stretch Wraps",
+            "value": "Stretch Wraps"
+          },
+          {
+            "label": "Top Sealers",
+            "value": "Top Sealers"
+          },
+          {
+            "label": "Vision",
+            "value": "Vision"
+          }
+        ],
+        "boxFormerEquipmentTypes": [
+          {
+            "label": "Box Former",
+            "value": "Box Former"
+          },
+          {
+            "label": "Box Former Lines",
+            "value": "Box Former Lines"
+          },
+          {
+            "label": "Conveyers",
+            "value": "Conveyers"
+          }
+        ],
+        "comparator": [
+          {
+            "label": "\u003c",
+            "value": "\u003c\u003d"
+          },
+          {
+            "label": "\u003e",
+            "value": "\u003e\u003d"
+          }
+        ],
+        "durationUnits": [
+          {
+            "label": "sec",
+            "value": 1
+          },
+          {
+            "label": "min",
+            "value": 60
+          },
+          {
+            "label": "hr",
+            "value": 3600
+          },
+          {
+            "label": "day",
+            "value": 216000
+          }
+        ]
+      },
+      "filters": {
+        "activePane": 0,
+        "datetime": {
+          "endDateTime": {
+            "$": [
+              "ts",
+              192,
+              1781272085705
+            ],
+            "$ts": 1781272085703
+          },
+          "startDateTime": {
+            "$": [
+              "ts",
+              192,
+              1781272085704
+            ],
+            "$ts": 1781185685703
+          }
+        },
+        "duration": {
+          "comparator": null,
+          "durationUnit": null,
+          "durationValue": null
+        },
+        "equipmentTypeList": null,
+        "exportSetVal": 1,
+        "lineIdList": null,
+        "loadTime": {
+          "endDateTime": {
+            "$": [
+              "ts",
+              192,
+              1796414823121
+            ],
+            "$ts": 1796414823120
+          },
+          "startDateTime": {
+            "$": [
+              "ts",
+              192,
+              1796414823121
+            ],
+            "$ts": 1796328423120
+          }
+        },
+        "selectedEquip": null,
+        "tableText": "",
+        "totalizeData": true
+      }
+    },
+    "events": {
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\tsystem.perspective.sendMessage(\n\t\t\tmessageType\u003d\"DowntimeReportStartUp\", \n\t\t\tscope \u003d \"page\"\n\t)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.display.hasData": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.rowCount"
+          },
+          "transforms": [
+            {
+              "code": "\tif value:\n\t\treturn True\n\telse:\n\t\treturn False",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.display.loadingIconText": {
+        "binding": {
+          "config": {
+            "path": "this.custom.filters.activePane"
+          },
+          "transforms": [
+            {
+              "code": "\ttext \u003d \u0027Loading...\u0027\n\tif value:\n\t\ttext \u003d \"Loading Results. This may take up to one minute. Please Wait...\"\n\telse:\n\t\ttext \u003d \"Loading Results... Please wait.\"\n\treturn text",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.display.rowCount": {
+        "binding": {
+          "config": {
+            "struct": {
+              "indCount": "{this.custom.downtimeData.individualRowCount}",
+              "tableType": "{this.custom.display.tableType}",
+              "totalCount": "{this.custom.downtimeData.totalizedRowCount}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\ttableType \u003d value.get(\u0027tableType\u0027)\n\tindCount \u003d value.get(\u0027indCount\u0027)\n\ttotalCount \u003d value.get(\u0027totalCount\u0027)\n\tif tableType:\n\t\tif str(tableType) \u003d\u003d \u0027total\u0027:\n\t\t\treturn totalCount\n\t\telse:\n\t\t\treturn indCount\n\telse:\n\t\treturn 0",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.display.selectToCont": {
+        "binding": {
+          "config": {
+            "struct": {
+              "dataLoading": "{this.custom.display.dataLoading}",
+              "showTable": "{this.custom.display.showTable}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tshowTable \u003d value.get(\u0027showTable\u0027)\n\tdataLoading \u003d value.get(\u0027dataLoading\u0027)\n\tif showTable or dataLoading:\n\t\treturn False\n\telse:\n\t\treturn True",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.display.showTable": {
+        "binding": {
+          "config": {
+            "struct": {
+              "hasData": "{this.custom.display.hasData}",
+              "hasQueryTime": "{this.custom.downtimeData.totalQueryTime}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\thasData \u003d value.get(\u0027hasData\u0027)\n\thasQueryTime \u003d value.get(\u0027hasQueryTime\u0027)\n\tif hasData or hasQueryTime:\n\t\treturn True\n\telse:\n\t\treturn False",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.display.tableType": {
+        "binding": {
+          "config": {
+            "path": "this.custom.filters.activePane"
+          },
+          "transforms": [
+            {
+              "code": "\tif value:\n\t\treturn \u0027individual\u0027\n\telse:\n\t\treturn \u0027total\u0027",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.downtimeData.exportData": {
+        "binding": {
+          "config": {
+            "struct": {
+              "downtimeData": "{this.custom.downtimeData.downtimeData}",
+              "tableData": "{this.custom.downtimeData.tableData}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\ttableData \u003d value.get(\u0027tableData\u0027)\n\tdowntimeData \u003d value.get(\u0027downtimeData\u0027)\n\theaders \u003d [\n\t\t\u0027Line Name\u0027, \n\t\t\u0027Equipment Type\u0027, \n\t\t\u0027Equipment Name\u0027,\n\t\t\u0027Number of Stops\u0027,\n\t\t\u0027Total Duration\u0027,\n\t\t\u0027Downtime Type\u0027,\n\t\t\u0027Downtime Reason\u0027,\n\t\t\u0027Product\u0027,\n\t\t\u0027Total Seconds\u0027\n\t]\n\tkeys \u003d [\n\t\t\"lineName\",\n\t\t\"equipmentType\",\n\t\t\"equipmentName\",\n\t\t\"numberOfStops\",\n\t\t\"duration\",\n\t\t\"downtimeType\",\n\t\t\"downtimeReason\",\n\t\t\"productDescription\",\n\t\t\"totalSeconds\"\n\t]\n\texportData \u003d {\n\t\t\u0027headers\u0027: None,\n\t\t\u0027rows\u0027: None\n\t}\n\tif tableData:\n\t\texportData \u003d {\n\t\t\t\u0027headers\u0027: headers,\n\t\t\t\u0027rows\u0027: tableData\n\t\t}\n\telse:\n\t\tif downtimeData:\n\t\t\tdowntimeEvents \u003d []\n\t\t\tfor idr,event in enumerate(downtimeData):\n\t\t\t\tdowntimeEvents.append([event.get(h, None) for h in keys])\n\t\t\texportData \u003d {\n\t\t\t\t\u0027headers\u0027: headers,\n\t\t\t\t\u0027rows\u0027: downtimeEvents\n\t\t\t}\n\treturn exportData",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.filterOptions.eTypesFiltered": {
+        "binding": {
+          "config": {
+            "struct": {
+              "equipmentTypeChoices": "{this.custom.filterOptions.equipmentTypes}",
+              "lines": "{this.custom.filters.lineIdList}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\teTypeChoices \u003d value.get(\u0027equipmentTypeChoices\u0027)\n\tlines \u003d value.get(\u0027lines\u0027)\n\teTypesFiltered \u003d []\n\tlineNames \u003d []\n\tif eTypeChoices and lines:\n\t\tfor line in lines:\n\t\t\tlineName \u003d str(line.get(\u0027label\u0027))\n\t\t\tlineNames.append(lineName)\n\t\teTypesFiltered \u003d Main.MES.Equipment.EquipmentType.getLinesFilteredOptions(lineNames)\n\telse:\n\t\teTypesFiltered \u003d eTypeChoices\n\treturn eTypesFiltered",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.filterOptions.equipment": {
+        "binding": {
+          "config": {
+            "path": "this.custom.filters.lineIdList"
+          },
+          "transforms": [
+            {
+              "code": "\tchildrenEquipment \u003d []\n\tif value:\n\t\tvalue \u003d list(value)\n\t\tif len(value) \u003d\u003d 1:\n\t\t\tlineId \u003d str(value[0].get(\u0027value\u0027))\n\t\t\tchildrenEquipment \u003d Main.MES.Equipment.Children.getEquipmentConveyorNamesDropdownOptions(lineId)\n\treturn childrenEquipment",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.filterOptions.equipmentFiltered": {
+        "binding": {
+          "config": {
+            "struct": {
+              "equipmentChoices": "{this.custom.filterOptions.equipment}",
+              "equipmentType": "{this.custom.filters.equipmentTypeList}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tequipmentChoices \u003d value.get(\u0027equipmentChoices\u0027)\n\tequipmentTypeList \u003d value.get(\u0027equipmentType\u0027)\n\tequipmentFiltered \u003d []\n\tif equipmentTypeList and equipmentChoices:\n\t\tfor equipment in equipmentChoices:\n\t\t\teType \u003d str(equipment.get(\u0027value\u0027).get(\u0027equipmentType\u0027))\n\t\t\tif eType in equipmentTypeList:\n\t\t\t\tequipmentFiltered.append(equipment)\n\telse:\n\t\tequipmentFiltered \u003d equipmentChoices\n\treturn equipmentFiltered",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.filterOptions.equipmentTypes": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.lastLoadTime"
+          },
+          "transforms": [
+            {
+              "code": "\tchildrenEquipment \u003d []\n\tnotList \u003d [\"Filler Tanks\",\"Scanners\",\"Vision\",\"BIB Lines\",\"Box Former Lines\"]\n\tif value:\n\t\tlineName \u003d None\n\t\tchildrenEquipmentRaw \u003d Main.MES.Equipment.EquipmentType.getEquipmentTypeDropdownOptions()\n\t\tfor equip in childrenEquipmentRaw:\n\t\t\tif str(equip.get(\u0027label\u0027)) not in notList:\n\t\t\t\tchildrenEquipment.append(equip)\n\treturn childrenEquipment",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.filterOptions.lines": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.lastLoadTime"
+          },
+          "transforms": [
+            {
+              "code": "\tlines \u003d []\n\tif value:\n\t\tlines \u003d Main.MES.Equipment.Line.getLineDropdownOptions(includeBoxFormers\u003dTrue)\n\treturn lines",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.filters.activePane": {
+        "binding": {
+          "config": {
+            "path": "this.custom.filters.totalizeData"
+          },
+          "enabled": false,
+          "transforms": [
+            {
+              "code": "\tif value:\n\t\treturn 0\n\telse:\n\t\treturn 1",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.filters.datetime": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tlogger \u003d system.util.getLogger(\u0027Datetime Change Downtime Report\u0027)\n\tif currentValue.value is not None:\n\t\tstartDateTime \u003d currentValue.value.get(\u0027startDateTime\u0027).value\n\t\tendDateTime \u003d currentValue.value.get(\u0027endDateTime\u0027).value\n\t\tloadStartTime \u003d self.custom.filters.loadTime.startDateTime\n\t\tloadEndTime \u003d self.custom.filters.loadTime.endDateTime\n\t\tif startDateTime !\u003d loadStartTime or endDateTime !\u003d loadEndTime:\n\t\t\tself.session.custom.filterSelection.downtime.report.datetime.startDateTime \u003d startDateTime\n\t\t\tself.session.custom.filterSelection.downtime.report.datetime.endDateTime \u003d endDateTime\n\t\telse:\n\t\t\tself.session.custom.filterSelection.downtime.report.datetime.startDateTime \u003d None\n\t\t\tself.session.custom.filterSelection.downtime.report.datetime.endDateTime \u003d None"
+        }
+      },
+      "custom.filters.duration.comparator": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tcomparator \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.report.duration.comparator \u003d comparator"
+        }
+      },
+      "custom.filters.duration.durationUnit": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tdurationUnit \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.report.duration.durationUnit \u003d durationUnit "
+        }
+      },
+      "custom.filters.duration.durationValue": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tdurationValue \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.report.duration.durationValue \u003d durationValue"
+        }
+      },
+      "custom.filters.equipmentTypeList": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tequipmentTypeList \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.report.equipmentTypeList \u003d equipmentTypeList"
+        }
+      },
+      "custom.filters.lineIdList": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tlineIdList \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.report.lineIdList \u003d lineIdList"
+        }
+      },
+      "custom.filters.selectedEquip": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tselectedEquip \u003d currentValue.value\n\tself.session.custom.filterSelection.downtime.report.selectedEquip \u003d selectedEquip"
+        }
+      },
+      "custom.filters.tableText": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\ttableText \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.report.tableText \u003d tableText"
+        }
+      },
+      "custom.filters.totalizeData": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\ttotalizeData \u003d bool(currentValue.value)\n\t\tself.session.custom.filterSelection.downtime.report.totalizeData \u003d totalizeData"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Main/Text/Base/BaseFont"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "DowntimeReportGetData",
+          "pageScope": true,
+          "script": "\t\u0027\u0027\u0027\n\tPurpsoe: Calls a function that gets and filters downtime data from the application data\n\tAuthor: MO\n\tCreation Date: 03/19/2026\n\t\u0027\u0027\u0027\n\t#Reset\n\tself.custom.downtimeData.totalQueryTime \u003d 0.0\n\tself.custom.downtimeData.totalizedData \u003d []\n\tself.custom.downtimeData.individualData \u003d []\n\tself.custom.downtimeData.individualRowCount \u003d 0\n\tself.custom.downtimeData.totalizedRowCount \u003d 0\n\t\n\t#Bring in Filters\n\tstartDateTime \u003d self.custom.filters.datetime.startDateTime\n\tendDateTime \u003d self.custom.filters.datetime.endDateTime\n\ttotalizeData \u003d self.custom.filters.totalizeData\n\tlineIdList \u003d self.custom.filters.lineIdList\n\tif lineIdList:\n\t\tprocessedLineIdList \u003d [i.value for i in lineIdList]\n\telse:\n\t\tprocessedLineIdList \u003d lineIdList\n\tequipmentTypeList \u003d self.custom.filters.equipmentTypeList\n\tif self.custom.filters.selectedEquip:\n\t\tequipmentName \u003d self.custom.filters.selectedEquip.get(\u0027filterName\u0027,None)\n\telse:\n\t\tequipmentName \u003d None\n\tdurationComparator \u003d self.custom.filters.duration.comparator\n\tdurationValue \u003d self.custom.filters.duration.durationValue\n\tdurationUnit \u003d self.custom.filters.duration.durationUnit\n\tif totalizeData:\n\t\t#pane is zero\n\t\tself.custom.filters.activePane \u003d 0\n\telse:\n\t\t#pane is one\n\t\tself.custom.filters.activePane \u003d 1\n\t#Downtime Data Function Call\n\tdowntimePayload \u003d Main.MES.Reports.Downtime.getDowntimeData(\n\t\tstartDateTime, \n\t\tendDateTime,\n\t\ttotalizeData \u003d totalizeData,\n\t\tlineIdList\u003dprocessedLineIdList,\n\t\tequipmentTypeList\u003dequipmentTypeList,\n\t\tequipmentName\u003dequipmentName,\n\t\tdurationComparator\u003ddurationComparator,\n\t\tdurationValue\u003ddurationValue,\n\t\tdurationUnit\u003ddurationUnit\n\t)\t\n\tself.custom.downtimeData \u003d downtimePayload\n\t#Turn off the loading icon\n\tself.custom.display.dataLoading \u003d False",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "DowntimeReportExportCSV",
+          "pageScope": true,
+          "script": "\t\u0027\u0027\u0027\n\tPurpose: Exports a downtime data list of dictionaries to CSV.\n\t\n\tAuthor: MO\n\tCreation Date: 03/19/2026\n\t\u0027\u0027\u0027\n\treportType \u003d \u0027Summary\u0027\n\ttotalizeData \u003d self.custom.filters.totalizeData\n\tif totalizeData:\t\t\n\t\tcolumnsToKeep \u003d [\u0027lineName\u0027,\u0027equipmentName\u0027,\u0027equipmentType\u0027,\u0027numberOfStops\u0027, \u0027totalSeconds\u0027,\u0027duration\u0027]\n\t\trenameMap \u003d {\u0027lineName\u0027:\u0027Line Name\u0027, \u0027equipmentName\u0027: \u0027Equipment Name\u0027,\u0027equipmentType\u0027: \u0027Equipment Type\u0027,\u0027numberOfStops\u0027: \u0027Number of Stops\u0027, \u0027totalSeconds\u0027: \u0027Total Seconds\u0027,\u0027duration\u0027: \u0027Duration\u0027}\n\t\tdataset \u003d self.custom.downtimeData.totalizedData\n\t\tnewDataset \u003d Main.Utilities.Dataset.transformDataset(dataset, columnsToKeep, renameMap)\n\telse:\n\t\treportType \u003d \u0027Detail\u0027\n\t\tcolumnsToKeep \u003d [\u0027startTime\u0027, \u0027endTime\u0027,\u0027lineName\u0027,\u0027equipmentName\u0027,\u0027equipmentType\u0027,\u0027downtimeReason\u0027,\u0027totalSeconds\u0027,\u0027duration\u0027, \u0027product\u0027]\n\t\trenameMap \u003d {\u0027startTime\u0027:\u0027Start Time\u0027, \u0027endTime\u0027:\u0027End Time\u0027,\u0027lineName\u0027:\u0027Line Name\u0027, \u0027equipmentName\u0027: \u0027Equipment Name\u0027,\u0027equipmentType\u0027: \u0027Equipment Type\u0027,\u0027downtimeReason\u0027: \u0027Downtime Reason\u0027, \u0027totalSeconds\u0027: \u0027Total Seconds\u0027,\u0027duration\u0027: \u0027Duration\u0027, \u0027product\u0027:\u0027Product\u0027}\n\t\tdataset \u003d self.custom.downtimeData.individualData\n\t\tnewDataset \u003d Main.Utilities.Dataset.transformDataset(dataset, columnsToKeep, renameMap)\n\tif newDataset:\n\t\t# Convert dataset to CSV string\n\t\tcsvString \u003d system.dataset.toCSV(newDataset)\n\t\tstartDateTime \u003d self.custom.filters.datetime.startDateTime\n\t\tendDateTime \u003d self.custom.filters.datetime.endDateTime\n\t\tstartTimeFormatted \u003d str(system.date.format(startDateTime,\u0027yyyy-MM-dd HHmm_z\u0027))\n\t\tendTimeFormatted \u003d str(system.date.format(endDateTime,\u0027yyyy-MM-dd HHmm_z\u0027))\n\t\tfilename \u003d reportType + \"_DowntimeReport_From_\" +startTimeFormatted+ \"_To_\" + endTimeFormatted +\".csv\"\n\t\tsystem.perspective.download(filename, csvString, \"text/csv\")\n\t\tself.custom.filters.exportSetVal \u003d 1",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "DowntimeReportReset",
+          "pageScope": true,
+          "script": "\t#Reset the display settings\n\tself.custom.display.dataLoading \u003d False\n\tself.custom.display.selectToCont \u003d True\n\tself.custom.display.showTable \u003d False\n\tself.custom.display.fileName \u003d None\n\t\n\t#Reset the downtime data\n\tself.custom.downtimeData.totalQueryTime \u003d 0\n\tself.custom.downtimeData.totalizedData \u003d []\n\tself.custom.downtimeData.individualData \u003d []\n\tself.custom.downtimeData.totalizedRowCount \u003d 0\n\tself.custom.downtimeData.individualRowCount \u003d 0\n\t\n\t#Reset filter inputs\n\tloadTime \u003d system.date.now()\n\tstartDateTime \u003d system.date.addHours(loadTime, -24)\n\tself.custom.filters.datetime.startDateTime \u003d startDateTime\n\tself.custom.filters.datetime.endDateTime \u003d loadTime\n\tself.custom.filters.loadTime.startDateTime \u003d startDateTime\n\tself.custom.filters.loadTime.endDateTime \u003d loadTime\n\tself.custom.filters.duration.durationUnit \u003d None\n\tself.custom.filters.duration.durationValue \u003d None\n\tself.custom.filters.duration.comparator \u003d None\n\tself.custom.filters.equipmentTypeList \u003d None\n\tself.custom.filters.lineIdList \u003d None\n\tself.custom.filters.exportSetVal \u003d 1\n\tself.custom.filters.tableText \u003d \u0027\u0027\n\tself.custom.filters.totalizeData \u003d True\n\tself.custom.filters.selectedEquip \u003d None\n\n\t#Reset the last load time\n\tself.custom.display.lastLoadTime \u003d system.date.now()",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "DowntimeReportTimeUpdate",
+          "pageScope": true,
+          "script": "\tlogger \u003d system.util.getLogger(\"DowntimeReportTimeUpdate\")\n\tlogger.info(str(payload))\n\tstartDateTime \u003d payload.get(\u0027startDateTime\u0027)\n\tendDateTime \u003d payload.get(\u0027endDateTime\u0027)\n\tself.custom.filters.datetime.startDateTime \u003d startDateTime\n\tself.custom.filters.datetime.endDateTime \u003d endDateTime",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "DowntimeReportDrillDownData",
+          "pageScope": true,
+          "script": "\tself.custom.display.showTable \u003d False\n\tself.custom.display.dataLoading \u003d True\n\tunsId \u003d payload.get(\u0027unsId\u0027)\n\tdowntimeReason \u003d payload.get(\u0027downtimeReason\u0027)\n\tstartDateTime \u003d self.custom.filters.datetime.startDateTime\n\tendDateTime \u003d self.custom.filters.datetime.endDateTime\n\tdrillDownData \u003d Main.MES.Reports.Downtime.getDrillDownData(startDateTime, endDateTime, unsId, downtimeReason)\n\tself.custom.downtimeData.drillDownData \u003d drillDownData\n\tself.custom.display.showTable \u003d True\n\tself.custom.display.dataLoading \u003d False",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "DowntimeReportStartUp",
+          "pageScope": true,
+          "script": "\t#Reset the display settings\n\tself.custom.display.dataLoading \u003d False\n\tself.custom.display.selectToCont \u003d True\n\tself.custom.display.showTable \u003d False\n\tself.custom.display.fileName \u003d None\n\t\n\t#Reset the downtime data\n\tself.custom.downtimeData.totalQueryTime \u003d 0\n\tself.custom.downtimeData.totalizedData \u003d []\n\tself.custom.downtimeData.individualData \u003d []\n\tself.custom.downtimeData.totalizedRowCount \u003d 0\n\tself.custom.downtimeData.individualRowCount \u003d 0\n\t\n\t#Default load time\n\tloadTime \u003d system.date.now()\n\tstartDateTime \u003d system.date.addHours(loadTime,-24)\n\tself.custom.display.lastLoadTime \u003d loadTime\n\tself.custom.filters.loadTime.startDateTime \u003d startDateTime\n\tself.custom.filters.loadTime.endDateTime \u003d loadTime\n\t## Persistant Filters Check ##\n\tsavedFilterCount \u003d 0\n\t\t### Datetimes ###\n\tsavedStartTime \u003d self.session.custom.filterSelection.downtime.report.datetime.startDateTime\n\tsavedEndTime \u003d self.session.custom.filterSelection.downtime.report.datetime.endDateTime\n\tif savedStartTime or savedEndTime:\n\t\tself.custom.filters.datetime.startDateTime \u003d savedStartTime\n\t\tself.custom.filters.datetime.endDateTime \u003d savedEndTime\n\telse:\n\t\tself.custom.filters.datetime.startDateTime \u003d startDateTime\n\t\tself.custom.filters.datetime.endDateTime \u003d loadTime\n\t\n\t### Selected Line(s) ### \n\tlineIdList \u003d self.session.custom.filterSelection.downtime.report.lineIdList\n\tif lineIdList:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.lineIdList \u003d lineIdList\n\telse:\n\t\tself.custom.filters.lineIdList \u003d None\n\t\n\t### Totalize ###\n\tsavedTotalizeValue \u003d self.session.custom.filterSelection.downtime.report.totalizeData\n\ttotalizeData \u003d savedTotalizeValue\n\tself.custom.filters.totalizeData \u003d totalizeData\n\n\t#Reset filter inputs\n\tsavedDurationUnit \u003d self.session.custom.filterSelection.downtime.report.duration.durationUnit\n\tif savedDurationUnit:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.duration.durationUnit \u003d savedDurationUnit\n\telse:\n\t\tself.custom.filters.duration.durationUnit \u003d None\n\t\n\tdurationValue \u003d self.session.custom.filterSelection.downtime.report.duration.durationValue\n\tif durationValue:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.duration.durationValue \u003d durationValue\n\telse:\n\t\tself.custom.filters.duration.durationValue \u003d None\n\t\n\tcomparator \u003d self.session.custom.filterSelection.downtime.report.duration.comparator\n\tif comparator:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.duration.comparator \u003d comparator\n\telse:\n\t\tself.custom.filters.duration.comparator \u003d None\n\t\n\tequipmentTypeList \u003d self.session.custom.filterSelection.downtime.report.equipmentTypeList\n\tif equipmentTypeList:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.equipmentTypeList \u003d equipmentTypeList\n\telse:\n\t\tself.custom.filters.equipmentTypeList \u003d None\n\n\tself.custom.filters.exportSetVal \u003d 1\n\ttableText \u003d self.session.custom.filterSelection.downtime.report.tableText\n\tif tableText:\n\t\tsavedFilterCount +\u003d 1\n\t\ttableText \u003d str(tableText)\n\t\tself.custom.filters.tableText \u003d tableText\n\telse:\n\t\tself.custom.filters.tableText \u003d \u0027\u0027\n\n\tselectedEquip \u003d self.session.custom.filterSelection.downtime.report.selectedEquip\n\tif selectedEquip:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.selectedEquip \u003d selectedEquip\n\telse:\n\t\tselectedEquip \u003d None\n\t#Reset the last load time\n\tself.custom.display.lastLoadTime \u003d loadTime\n\t\n\tif savedFilterCount \u003e 0:\n\t\tself.custom.display.dataLoading \u003d True\n\t\tself.custom.display.selectToCont \u003d False\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d \"DowntimeReportGetData\",\n\t\t\tscope \u003d \"page\"\n\t\t)",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

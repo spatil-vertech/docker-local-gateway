@@ -1,0 +1,338 @@
+{
+  "custom": {},
+  "params": {
+    "paretoInputs": {
+      "chartType": "count",
+      "endDateTime": {
+        "$": [
+          "ts",
+          192,
+          1777498366663
+        ],
+        "$ts": 1777498107803
+      },
+      "equipmentId": null,
+      "equipmentTypeList": [
+        "Conveyors"
+      ],
+      "lineId": "9E67F176-E2B6-49EC-BFF9-895103A1CEF8",
+      "lineName": "BIB Line 2",
+      "startDateTime": {
+        "$": [
+          "ts",
+          192,
+          1777498366663
+        ],
+        "$ts": 1777483707803
+      }
+    }
+  },
+  "propConfig": {
+    "params.paretoInputs": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 600,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "apexchart"
+        },
+        "position": {
+          "grow": 0.9
+        },
+        "propConfig": {
+          "custom.chartType": {
+            "binding": {
+              "config": {
+                "path": "view.params.paretoInputs.chartType"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "custom.data": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.pareto.paretoData"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn {\n\t\t\t\"timePercentageSeries\": [],\n\t\t\t\"equipmentTime\": [],\n\t\t\t\"timeSeries\": []\n\t\t\t}",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.pareto.totalTime"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.options.labels": {
+            "binding": {
+              "config": {
+                "path": "this.custom.data.equipmentTime"
+              },
+              "transforms": [
+                {
+                  "code": "\tequipment \u003d []\n\treasons \u003d []\n\tfor machine in value:\n\t\tlength \u003d len(machine[\u0027x\u0027].split())\n\t\tif length\u003e\u003d3:\n\t\t\treason \u003d machine[\u0027x\u0027].split(\" \",2)\n\t\t\treason1 \u003d reason[0]+\" \"+reason[1]\n\t\t\treason2 \u003d reason[2:]\n\t\t\tequipment.append([machine[\u0027y\u0027],\"---\",reason1,reason2])\n\t\telse:\n\t\t\tequipment.append([machine[\u0027y\u0027],\"---\",machine[\u0027x\u0027]])\n\treturn equipment",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.options.stroke.curve": {
+            "binding": {
+              "config": {
+                "path": "this.custom.data.timeSeries"
+              },
+              "transforms": [
+                {
+                  "code": "\tif not value:\n\t\treturn \u0027smooth\u0027\n\telse:\n\t\tlength \u003d len(value)\n\t\tif length\u003c\u003d1:\n\t\t\treturn \"None\"\n\t\telse:\n\t\t\treturn \"smooth\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.series[0].data": {
+            "binding": {
+              "config": {
+                "path": "this.custom.data.timeSeries"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.series[1].data": {
+            "binding": {
+              "config": {
+                "path": "this.custom.data.timePercentageSeries"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "options": {
+            "chart": {
+              "offsetY": 0,
+              "toolbar": {
+                "show": false
+              },
+              "type": "bar"
+            },
+            "dataLabels": {
+              "enabledOnSeries": [
+                0,
+                1
+              ]
+            },
+            "fill": {
+              "opacity": 1
+            },
+            "legend": {
+              "position": "top",
+              "show": true
+            },
+            "markers": {
+              "size": 0
+            },
+            "noData": {
+              "style": {
+                "fontFamily": "Roboto",
+                "fontSize": "18px"
+              },
+              "text": "No Data to Show"
+            },
+            "plotOptions": {
+              "bar": {
+                "columnWidth": "50%"
+              }
+            },
+            "stroke": {
+              "width": 3
+            },
+            "tooltip": {
+              "fixed": {
+                "enabled": false,
+                "offsetX": -5,
+                "offsetY": 0,
+                "position": "\u0027bottomRight\u0027"
+              },
+              "onDatasetHover": {
+                "highlightDataSeries": "True"
+              }
+            },
+            "xaxis": {
+              "axisBorder": {
+                "color": "black",
+                "offsetY": 0,
+                "show": true
+              },
+              "labels": {
+                "hideOverlappingLabels": false,
+                "maxHeight": 70,
+                "minHeight": 50,
+                "rotate": 0,
+                "show": true,
+                "style": {
+                  "fontFamily": "Roboto",
+                  "fontWeight": 500
+                }
+              },
+              "position": "bottom",
+              "tickPlacement": "between",
+              "tooltip": {
+                "enabled": false
+              },
+              "type": "category"
+            },
+            "yaxis": [
+              {
+                "decimalsInFloat": 0,
+                "labels": {
+                  "formatter": "function (value) {return value+\" mins\"};",
+                  "style": {
+                    "fontFamily": "Roboto",
+                    "fontSize": 14,
+                    "fontWeight": 400
+                  }
+                },
+                "opposite": false,
+                "title": {
+                  "style": {
+                    "fontFamily": "Roboto",
+                    "fontSize": 14,
+                    "fontWeight": 700
+                  },
+                  "text": "Downtime"
+                }
+              },
+              {
+                "decimalsInFloat": 0,
+                "labels": {
+                  "formatter": "function (value) {return value + \"%\";}",
+                  "style": {
+                    "fontFamily": "Roboto",
+                    "fontSize": 14,
+                    "fontWeight": 400
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "opposite": true,
+                "stepSize": 20,
+                "tickAmount": 5,
+                "title": {
+                  "style": {
+                    "fontFamily": "Roboto",
+                    "fontSize": 14,
+                    "fontWeight": 700
+                  },
+                  "text": "Percentage"
+                }
+              }
+            ]
+          },
+          "series": [
+            {
+              "color": "#518682",
+              "name": "Downtime",
+              "type": "bar"
+            },
+            {
+              "color": "#2F2F30",
+              "name": "Percentage",
+              "type": "line"
+            }
+          ],
+          "style": {
+            "fontFamily": "Roboto",
+            "overflow": "hidden"
+          },
+          "type": "area"
+        },
+        "type": "kyvislabs.display.apexchart"
+      },
+      {
+        "meta": {
+          "name": "loadingIcon"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.pareto.totalTime"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "loadingText": "Loading Pareto Data. Please Wait..."
+          },
+          "path": "Main/Components/Loading/LoadingIcon"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.pareto": {
+        "binding": {
+          "config": {
+            "path": "view.params.paretoInputs"
+          },
+          "overlayOptOut": true,
+          "transforms": [
+            {
+              "code": "\tpareto \u003d {\n\t\t\u0027totalTime\u0027: 0,\n\t\t\u0027paretoData\u0027: None\n\t}\n\tif value.get(\u0027lineId\u0027):\n\t\tlineId \u003d value.get(\u0027lineId\u0027)\n\t\tlineName \u003d value.get(\u0027lineName\u0027)\n\t\tequipmentId \u003d value.get(\u0027equipmentId\u0027)\n\t\tstartDateTime \u003d value.get(\u0027startDateTime\u0027)\n\t\tendDateTime \u003d value.get(\u0027endDateTime\u0027)\n\t\tequipmentTypeList \u003d value.get(\u0027equipmentTypeList\u0027)\n\t\tif startDateTime and endDateTime:\n\t\t\tpareto \u003d Main.MES.Analysis.generatePareto(\n\t\t\t\tlineId, \n\t\t\t\tlineName, \n\t\t\t\tequipmentId, \n\t\t\t\tstartDateTime, \n\t\t\t\tendDateTime,\n\t\t\t\tparetoType\u003d\u0027time\u0027,\n\t\t\t\tequipmentTypeList\u003dequipmentTypeList\n\t\t\t)\n\treturn pareto",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

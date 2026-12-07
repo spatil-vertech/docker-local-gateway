@@ -1,0 +1,106 @@
+{
+  "custom": {},
+  "params": {
+    "buttonLabel": "",
+    "dayValue": "",
+    "historicalValue": "",
+    "hourValue": "",
+    "screenName": "",
+    "shiftValue": ""
+  },
+  "propConfig": {
+    "params.buttonLabel": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.dayValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.historicalValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.hourValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.screenName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.shiftValue": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 55,
+      "width": 100
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tlogger \u003d system.util.getLogger(\u0027Send Quick Range Time\u0027)\n\tif self.view.params.screenName:\n\t\tscreenName \u003d str(self.view.params.screenName) + \"TimeUpdate\"\n\t\thourValue \u003d None\n\t\tdayValue \u003d None\n\t\thistoricalValue \u003d None\n\t\tshiftValue \u003d None\n\t\tif self.view.params.shiftValue:\n\t\t\tshiftValue \u003d self.view.params.shiftValue\n\t\tif self.view.params.hourValue:\n\t\t\thourValue \u003d self.view.params.hourValue\n\t\tif self.view.params.dayValue:\n\t\t\tdayValue \u003d self.view.params.dayValue\n\t\tif self.view.params.historicalValue:\n\t\t\thistoricalValue \u003d self.view.params.historicalValue\n\t\t\n\t\ttimePayload \u003d Main.Utilities.QuickRangeTime.RangeChoice.getQuickRange(\n\t\t\tshiftValue\u003dshiftValue,\n\t\t\thourValue\u003dhourValue,\n\t\t\tdayValue\u003ddayValue,\n\t\t\thistoricalValue\u003dhistoricalValue\n\t\t)\n\t#Example: DowntimeReportTimeUpdate\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d screenName,\n\t\t\tpayload \u003d timePayload,\n\t\t\tscope \u003d \"page\"\n\t\t)\n\t\tsystem.perspective.closePopup(id\u003d\"zeSzzxFU\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "QuickRangeButton"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.buttonLabel"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "margin": "8px"
+              }
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "QuickRangeButton"
+        },
+        "position": {
+          "basis": "200px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

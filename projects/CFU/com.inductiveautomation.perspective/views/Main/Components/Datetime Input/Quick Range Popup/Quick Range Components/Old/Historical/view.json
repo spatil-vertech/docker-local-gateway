@@ -1,0 +1,78 @@
+{
+  "custom": {},
+  "params": {
+    "screenName": ""
+  },
+  "propConfig": {
+    "params.screenName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 75,
+      "width": 306
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "HistoricalButtons"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "instances": [
+            {
+              "buttonLabel": "Today",
+              "endDateTime": "value",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "startDateTime": "value"
+            },
+            {
+              "buttonLabel": "Yesterday",
+              "endDateTime": "value",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "startDateTime": "value"
+            },
+            {
+              "buttonLabel": "Week to Date",
+              "endDateTime": "value",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "startDateTime": "value"
+            }
+          ],
+          "path": "Main/Components/Datetime Input/Quick Range Popup/Quick Range Components/QuickRangeButton",
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "direction": "column",
+      "style": {
+        "marginTop": "10px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

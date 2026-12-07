@@ -1,0 +1,83 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 280,
+      "width": 601
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ApexCharts"
+        },
+        "position": {
+          "basis": "300px"
+        },
+        "props": {
+          "options": {
+            "chart": {
+              "toolbar": {
+                "show": false
+              }
+            },
+            "labels": [
+              "Apples",
+              "Oranges",
+              "Bananas",
+              "Berries"
+            ],
+            "plotOptions": {
+              "radialBar": {
+                "dataLabels": {
+                  "name": {
+                    "fontSize": "22px"
+                  },
+                  "total": {
+                    "formatter": "(w) \u003d\u003e 249",
+                    "show": true
+                  },
+                  "value": {
+                    "fontSize": "16px"
+                  }
+                },
+                "endAngle": 300,
+                "startAngle": 270
+              }
+            },
+            "title": {
+              "align": "left",
+              "text": ""
+            }
+          },
+          "series": [
+            44,
+            55,
+            67,
+            83
+          ],
+          "type": "radialBar"
+        },
+        "type": "embr.chart.apex-charts"
+      },
+      {
+        "meta": {
+          "name": "SimpleGauge"
+        },
+        "position": {
+          "basis": "175px"
+        },
+        "type": "ia.chart.simple-gauge"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -49,13 +49,15 @@
                 "children": [
                   {
                     "meta": {
-                      "name": "ProjectChoice"
+                      "name": "VerSun"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "params": {
+                        "borderColor": "#F5DEB7",
+                        "highlight": "#F8E7C9",
                         "icon": "material/wb_sunny",
                         "maintone": "#915f20",
                         "projectDescription": "Solar site simulation and operations monitoring",
@@ -87,14 +89,27 @@
               {
                 "children": [
                   {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\t\tself.view.getChild(\"root\").custom.projectClicked \u003d self.props.params.projectTitle"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
                     "meta": {
-                      "name": "ProjectChoice"
+                      "name": "VerCore"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "params": {
+                        "borderColor": "#CBE1F6",
+                        "highlight": "#DCEBF9",
                         "icon": "material/storage",
                         "maintone": "#2064a8",
                         "projectDescription": "Data center process simulation and infrastructure monitoring",
@@ -155,18 +170,20 @@
                       }
                     },
                     "meta": {
-                      "name": "ProjectChoice"
+                      "name": "VerCopter"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "params": {
+                        "borderColor": "#DBD8FD",
+                        "highlight": "#C9C5FC",
                         "icon": "material/airplanemode_active",
                         "maintone": "#5950ba",
                         "projectDescription": "Helicoptor systems monitoring and rotor health dashboard",
                         "projectTitle": "VerCopter",
-                        "target": "value",
+                        "target": "#DBD8FD",
                         "undertone": "#eeedfe"
                       },
                       "path": "Main/Home/ProjectChoice",
@@ -194,13 +211,15 @@
                 "children": [
                   {
                     "meta": {
-                      "name": "ProjectChoice"
+                      "name": "VerDrank"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "params": {
+                        "borderColor": "#D1F0E5",
+                        "highlight": "#C1EBDC",
                         "icon": "material/emoji_food_beverage",
                         "maintone": "#1b765e",
                         "projectDescription": "Food and beverage line OEE, filling, and packaging operations",
@@ -258,7 +277,7 @@
       }
     ],
     "custom": {
-      "projectClicked": "VerCopter"
+      "projectClicked": "VerCore"
     },
     "meta": {
       "name": "root"
@@ -284,7 +303,7 @@
         {
           "messageType": "openProject",
           "pageScope": true,
-          "script": "\t# implement your handler here\n\tprojectClicked \u003d payload.get(\u0027projectClicked\u0027)\n\t\n\tsystem.perspective.print(str(projectClicked))\n\t\n\t#Vercopter popup \n\tif projectClicked \u003d\u003d \"VerCopter\":\n\t\tsystem.perspective.navigate(page\u003d\"/vercopter\")\n\t\t\n\t",
+          "script": "\t# implement your handler here\n\tprojectClicked \u003d payload.get(\u0027projectClicked\u0027)\n\t\n\tsystem.perspective.print(str(projectClicked))\n\t\n\t#Vercopter popup \n\tif projectClicked \u003d\u003d \"VerCopter\":\n\t\treturn system.perspective.navigate(page\u003d\"/vercopter\")\n\t\t\n\t#Vercore popup \n\tif projectClicked \u003d\u003d \"VerCore\":\n\t\t\tsystem.perspective.navigate(page\u003d\"/vercore\")\n\t",
           "sessionScope": false,
           "viewScope": false
         }

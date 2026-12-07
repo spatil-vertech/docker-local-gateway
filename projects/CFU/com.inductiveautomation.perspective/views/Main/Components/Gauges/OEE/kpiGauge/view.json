@@ -1,0 +1,122 @@
+{
+  "custom": {
+    "gaugeStyle": {
+      "classes": []
+    }
+  },
+  "params": {
+    "arcColor": "#77B6D8",
+    "arcWidth": 10,
+    "position": 1,
+    "value": 100
+  },
+  "propConfig": {
+    "custom.gaugeStyle": {
+      "binding": {
+        "config": {
+          "path": "view.params.position"
+        },
+        "transforms": [
+          {
+            "code": "\tif value \u003d\u003d 1:\n\t\treturn {\n\t\t  \"classes\": []\n\t\t}\n\t\t\n\tif value \u003d\u003d 2:\n\t\tpadding \u003d 1\n\t\t\n\tif value \u003d\u003d 3:\n\t\tpadding \u003d 2\n\t\t\n\tif value \u003d\u003d 4:\n\t\tpadding \u003d 3\n\t\t\n\tif value \u003d\u003d 5:\n\t\tpadding \u003d 4\n\t\t\n\tstyle \u003d {\n\t  \"classes\": [],\n\t  \"padding\": \"{}rem\".format(padding)\n\t}\n\t\n\treturn style",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.arcColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arcWidth": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.position": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 210,
+      "width": 204
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "SimpleGauge"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.arc.color": {
+            "binding": {
+              "config": {
+                "path": "view.params.arcColor"
+              },
+              "type": "property"
+            }
+          },
+          "props.arc.width": {
+            "binding": {
+              "config": {
+                "path": "view.params.arcWidth"
+              },
+              "type": "property"
+            }
+          },
+          "props.style": {
+            "binding": {
+              "config": {
+                "path": "view.custom.gaugeStyle"
+              },
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "arc": {},
+          "arcBackground": {
+            "opacity": 0
+          },
+          "endAngle": 720,
+          "label": {
+            "offsetY": 12,
+            "visible": false
+          },
+          "maxValue": 125,
+          "startAngle": 270
+        },
+        "type": "ia.chart.simple-gauge"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

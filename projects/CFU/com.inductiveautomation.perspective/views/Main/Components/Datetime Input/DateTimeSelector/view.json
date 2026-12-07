@@ -1,0 +1,1217 @@
+{
+  "custom": {
+    "height": 245
+  },
+  "params": {
+    "dateInputs": {
+      "currentEvent": false,
+      "dateInputType": "",
+      "endDateTime": {
+        "$": [
+          "ts",
+          192,
+          1774015828167
+        ],
+        "$ts": 1774012497091
+      },
+      "endDateTimeEnabled": true,
+      "eventEndTime": "",
+      "eventStartTime": "",
+      "screenName": "DowntimeReport",
+      "startDateTime": {
+        "$": [
+          "ts",
+          192,
+          1774015828167
+        ],
+        "$ts": 1774008897000
+      },
+      "startDateTimeEnabled": true
+    }
+  },
+  "propConfig": {
+    "custom.height": {
+      "binding": {
+        "config": {
+          "path": "view.params.dateInputs.currentEvent"
+        },
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\treturn 190\n\telse:\n\t\treturn 245",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.dateInputs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "props.defaultSize.height": {
+      "binding": {
+        "config": {
+          "path": "view.custom.height"
+        },
+        "type": "property"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 361
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "custom": {
+              "tzAcronym": "value"
+            },
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "custom.timeZone": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.selectedProjectTimezone"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif not value:\n\t\treturn \"UTC\"\n\telse:\n\t\treturn value",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Time Zone: \"+{this.custom.timeZone}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\ttz_map \u003d {\n    \"America/Los_Angeles\": \"PT\",     # California\n    \"America/Boise\": \"MT\",           # Idaho (Mountain)\n    \"America/Los_Angeles\": \"PT\",     # Idaho (some areas)\n    \"America/Denver\": \"MT\",          # Utah, New Mexico\n    \"America/Phoenix\": \"MT\",             # Arizona (no DST)\n    \"America/Chicago\": \"CT\",         # Texas, Oklahoma, Minnesota, Alabama\n    \"America/New_York\": \"ET\",        # Virginia, New York, Maine\n\t}\n\n\ttz_abbr \u003d tz_map.get(self.custom.timeZone, \"\")\n\tif self.custom.timeZone \u003d\u003d \"UTC\":\n\t\ttimezone_str \u003d \"{}\".format(value)\n\telse:\n\t\ttimezone_str \u003d \"{} ({})\".format(value, tz_abbr)\n\t\n\treturn timezone_str",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "LRE/Cards/graphCard",
+                "margin": "5px"
+              },
+              "textStyle": {
+                "fontSize": 12
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "TimeZone"
+        },
+        "position": {
+          "basis": "40px",
+          "display": false,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FromLabel"
+                    },
+                    "position": {
+                      "basis": "25px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "From"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "fromLabel"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "fromDateInput"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.startInputComponents.enabled"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.inputProps.style": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.startInputComponents.enabled"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif not value:\n\t\tstyle \u003d  {\n  \t\t\t\"color\": \"white\",\n  \t\t\t\"backgroundColor\": \"black\"\n\t\t\t}\n\telse:\n\t\tstyle \u003d {}\n\treturn style",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.startInputComponents.date"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "format": "ll",
+                          "formattedValue": "Mar 20, 2026",
+                          "inputProps": {},
+                          "minDate": {
+                            "$": [
+                              "ts",
+                              0,
+                              1760642574154
+                            ],
+                            "$ts": 1760050800000
+                          },
+                          "pickerType": "date",
+                          "placeholder": "Start Date"
+                        },
+                        "type": "ia.input.date-time-input"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fromDate"
+                    },
+                    "position": {
+                      "basis": "125px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "direction": "column",
+                      "justify": "center"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fromDate"
+                },
+                "position": {
+                  "basis": "60px",
+                  "shrink": 0
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "toLabel"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.dateInputs.currentEvent"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "To"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "toLabel"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.dateInputs.currentEvent"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "toDateInput"
+                        },
+                        "position": {
+                          "basis": "30px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.dateInputs.currentEvent"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.endInputComponents.enabled"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.inputProps.style": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.endInputComponents.enabled"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif not value:\n\t\tstyle \u003d  {\n  \t\t\t\"color\": \"white\",\n  \t\t\t\"backgroundColor\": \"black\"\n\t\t\t}\n\telse:\n\t\tstyle \u003d {}\n\treturn style",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.endInputComponents.date"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "format": "ll",
+                          "formattedValue": "Mar 20, 2026",
+                          "inputProps": {},
+                          "minDate": {
+                            "$": [
+                              "ts",
+                              0,
+                              1760642590850
+                            ],
+                            "$ts": 1760050800000
+                          },
+                          "pickerType": "date",
+                          "placeholder": "End Date"
+                        },
+                        "type": "ia.input.date-time-input"
+                      }
+                    ],
+                    "meta": {
+                      "name": "toDate"
+                    },
+                    "position": {
+                      "basis": "125px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "direction": "column",
+                      "justify": "center"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "toDate"
+                },
+                "position": {
+                  "basis": "60px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.dateInputs.currentEvent"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Dates"
+            },
+            "position": {
+              "basis": "135px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "atFromLabel"
+                    },
+                    "position": {
+                      "basis": "25px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "At"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "atFromLabel"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "fromTimeHr"
+                        },
+                        "position": {
+                          "basis": "70px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "custom.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.position.grow"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tvals \u003d range(0,24)\n\toptions \u003d []\n\tfor val in vals:\n\t\togVal \u003d int(val)\n\t\tif val \u003c 10:\n\t\t\tval \u003d str(0)+str(val)\n\t\telse:\n\t\t\tval\u003dstr(val)\n\t\tdic \u003d {\"label\":val,\"value\":ogVal}\n\t\toptions.append(dic)\n\treturn options",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.dateInputs.startDateTimeEnabled"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.options"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.dateInputs.startDateTimeEnabled"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif not value:\n\t\tstyle \u003d  {\n  \t\t\t\"color\": \"white\",\n  \t\t\t\"margin-left\":\u002710px\u0027,\n  \t\t\t\"background-color\":\"black\"\n\t\t\t}\n\telse:\n\t\tstyle \u003d {\"margin-left\":\u002710px\u0027}\n\treturn style",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.startInputComponents.hours"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": {
+                            "text": "Hrs"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "colon"
+                        },
+                        "position": {
+                          "basis": "10px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": ":",
+                          "textStyle": {
+                            "fontFamily": "Roboto",
+                            "fontSize": 16,
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "fromTimeMin"
+                        },
+                        "position": {
+                          "basis": "70px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "custom.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.position.grow"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tvals \u003d range(0,60)\n\toptions \u003d []\n\tfor val in vals:\n\t\togVal \u003d val\n\t\tif val \u003c 10:\n\t\t\tval \u003d str(0)+str(val)\n\t\tdic \u003d {\"label\":val,\"value\":ogVal}\n\t\toptions.append(dic)\n\treturn options",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.startInputComponents.enabled"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.options"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.startInputComponents.enabled"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif not value:\n\t\tstyle \u003d  {\n  \t\t\t\"color\": \"white\",\n  \t\t\t\"background-color\":\"black\"\n\t\t\t}\n\telse:\n\t\tstyle \u003d {}\n\treturn style",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.startInputComponents.mins"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": {
+                            "text": "Mins"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "fromTime"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "justify": "center"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "fromTime"
+                },
+                "position": {
+                  "basis": "60px",
+                  "shrink": 0
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "32px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.dateInputs.currentEvent"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "alignVertical": "bottom",
+                      "text": "At"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "atToLabel"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "toTimeHr"
+                        },
+                        "position": {
+                          "basis": "70px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "custom.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.position.grow"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tvals \u003d range(0,24)\n\toptions \u003d []\n\tfor val in vals:\n\t\togVal \u003d int(val)\n\t\tif val \u003c 10:\n\t\t\tval \u003d str(0)+str(val)\n\t\telse:\n\t\t\tval\u003dstr(val)\n\t\tdic \u003d {\"label\":val,\"value\":ogVal}\n\t\toptions.append(dic)\n\treturn options",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.dateInputs.currentEvent"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.endInputComponents.enabled"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.options"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.dateInputs.endDateTimeEnabled"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif not value:\n\t\tstyle \u003d  {\n  \t\t\t\"color\": \"white\",\n  \t\t\t\"margin-left\":\u002710px\u0027,\n  \t\t\t\"background-color\":\"black\"\n\t\t\t}\n\telse:\n\t\tstyle \u003d {\"margin-left\":\u002710px\u0027}\n\treturn style",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.endInputComponents.hours"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": {
+                            "text": "Hrs"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      },
+                      {
+                        "meta": {
+                          "name": "colon2"
+                        },
+                        "position": {
+                          "basis": "10px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.dateInputs.currentEvent"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "text": ":",
+                          "textStyle": {
+                            "fontFamily": "Roboto",
+                            "fontSize": 16,
+                            "textAlign": "center"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "toTimeMin"
+                        },
+                        "position": {
+                          "basis": "70px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "custom.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.position.grow"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tvals \u003d range(0,60)\n\toptions \u003d []\n\tfor val in vals:\n\t\togVal \u003d val\n\t\tif val \u003c 10:\n\t\t\tval \u003d str(0)+str(val)\n\t\tdic \u003d {\"label\":val,\"value\":ogVal}\n\t\toptions.append(dic)\n\treturn options",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.dateInputs.currentEvent"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.enabled": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.endInputComponents.enabled"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.options": {
+                            "binding": {
+                              "config": {
+                                "path": "this.custom.options"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.style": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.endInputComponents.enabled"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif not value:\n\t\tstyle \u003d  {\n  \t\t\t\"color\": \"white\",\n  \t\t\t\"background-color\":\"black\"\n\t\t\t}\n\telse:\n\t\tstyle \u003d {}\n\treturn style",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.endInputComponents.mins"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "placeholder": {
+                            "text": "Mins"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "toTimeInput"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "justify": "center"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "toTimeInput"
+                },
+                "position": {
+                  "basis": "60px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.dateInputs.currentEvent"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Times"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Inputs"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.basis": {
+            "binding": {
+              "config": {
+                "path": "view.params.dateInputs.currentEvent"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value:\n\t\treturn \u002790px\u0027\n\telse:\n\t\treturn \u0027180px\u0027",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "marginLeft": "10px",
+            "marginTop": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \u0027clearDateTimeSelectorInputs\u0027,\n\t\tscope \u003d \"page\"\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "clear"
+                },
+                "position": {
+                  "basis": "70px",
+                  "shrink": 0
+                },
+                "props": {
+                  "image": {
+                    "height": 20,
+                    "width": 15
+                  },
+                  "primary": false,
+                  "style": {
+                    "backgroundColor": "--cc-grey",
+                    "borderStyle": "solid",
+                    "borderWidth": 2,
+                    "marginRight": 30
+                  },
+                  "text": "Reset",
+                  "textStyle": {
+                    "color": "",
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType\u003d\"SendUpdatedTime\",\n\t\tscope \u003d \"page\"\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "apply"
+                },
+                "position": {
+                  "basis": "125px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginTop": 0
+                  },
+                  "text": "Apply"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "clearApply"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "center",
+              "justify": "center"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "clearApply"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginTop": "15px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.endInputComponents": {
+        "binding": {
+          "config": {
+            "struct": {
+              "endTimeEnabled": "{view.params.dateInputs.endDateTimeEnabled}",
+              "endTimeInput": "{view.params.dateInputs.endDateTime}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tendTime \u003d value.get(\u0027endTimeInput\u0027,None)\n\tendTimeEnabled \u003d value.get(\u0027endTimeEnabled\u0027,True)\n\tif endTime:\n\t\tdate \u003d endTime\n\t\thours \u003d system.date.getHour24(endTime)\n\t\tmins \u003d system.date.getMinute(endTime)\n\t\ttimestampComponents \u003d {\n\t\t\t\u0027date\u0027:date,\n\t\t\t\u0027hours\u0027:hours,\n\t\t\t\u0027mins\u0027:mins,\n\t\t\t\u0027enabled\u0027:endTimeEnabled\n\t\t}\n\telse:\n\t\ttimestampComponents \u003d {\u0027date\u0027:None,\u0027hours\u0027:None,\u0027mins\u0027:None,\u0027enabled\u0027:False}\n\treturn timestampComponents",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.endOutput": {
+        "binding": {
+          "config": {
+            "struct": {
+              "endComponents": "{this.custom.endInputComponents}",
+              "endTimeInput": "{view.params.dateInputs.endDateTime}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tendTimeEnabled \u003d value[\u0027endComponents\u0027].get(\u0027enabled\u0027,True)\n\thours \u003d value[\u0027endComponents\u0027].get(\u0027hours\u0027,None)\n\tmins \u003d value[\u0027endComponents\u0027].get(\u0027mins\u0027,None)\n\tdate \u003d value[\u0027endComponents\u0027].get(\u0027date\u0027,None)\n\tseconds \u003d 0\n\tif endTimeEnabled:\n\t\tendOutput \u003d system.date.setTime(date, hours, mins, seconds)\n\telse:\n\t\tendOutput \u003d self.view.params.dateInputs.endDateTime\n\treturn endOutput",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.serverTimezone": {
+        "binding": {
+          "config": {
+            "expression": "getTimezone()"
+          },
+          "type": "expr"
+        }
+      },
+      "custom.startInputComponents": {
+        "binding": {
+          "config": {
+            "struct": {
+              "startTimeEnabled": "{view.params.dateInputs.startDateTimeEnabled}",
+              "startTimeInput": "{view.params.dateInputs.startDateTime}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tstartTime \u003d value.get(\u0027startTimeInput\u0027,None)\n\tstartTimeEnabled \u003d value.get(\u0027startTimeEnabled\u0027,True)\n\tif startTime:\n\t\tdate \u003d startTime\n\t\thours \u003d system.date.getHour24(startTime)\n\t\tmins \u003d system.date.getMinute(startTime)\n\t\ttimestampComponents \u003d {\n\t\t\t\u0027date\u0027:date,\n\t\t\t\u0027hours\u0027:hours,\n\t\t\t\u0027mins\u0027:mins,\n\t\t\t\u0027enabled\u0027:startTimeEnabled\n\t\t}\n\telse:\n\t\ttimestampComponents \u003d {\u0027date\u0027:None,\u0027hours\u0027:None,\u0027mins\u0027:None,\u0027enabled\u0027:False}\n\treturn timestampComponents",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.startOutput": {
+        "binding": {
+          "config": {
+            "struct": {
+              "startComponents": "{this.custom.startInputComponents}",
+              "startTimeInput": "{view.params.dateInputs.startDateTime}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tstartTimeEnabled \u003d value[\u0027startComponents\u0027].get(\u0027enabled\u0027,True)\n\thours \u003d value[\u0027startComponents\u0027].get(\u0027hours\u0027,None)\n\tmins \u003d value[\u0027startComponents\u0027].get(\u0027mins\u0027,None)\n\tdate \u003d value[\u0027startComponents\u0027].get(\u0027date\u0027,None)\n\tseconds \u003d 0\n\tif startTimeEnabled:\n\t\tstartOutput \u003d system.date.setTime(date, hours, mins, seconds)\n\telse:\n\t\tstartOutput \u003d self.view.params.dateInputs.startDateTime\n\treturn startOutput",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Text/Base/BaseFont"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "clearDateTimeSelectorInputs",
+          "pageScope": true,
+          "script": "\tself.refreshBinding(\"custom.startInputComponents\")\n\tself.refreshBinding(\"custom.endInputComponents\")",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "SendUpdatedTime",
+          "pageScope": true,
+          "script": "\tlogger \u003d system.util.getLogger(\u0027Send Updated Time\u0027)\n\tstartDateTime \u003d self.custom.startOutput\n\tendDateTime \u003d self.custom.endOutput\n\tscreenName \u003d str(self.view.params.dateInputs.screenName)\n\ttimePayload \u003d {\n\t\t\"startDateTime\": startDateTime,\n\t\t\"endDateTime\": endDateTime\n\t}\n\t#Example: DowntimeReportTimeUpdate\n\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d screenName + \"TimeUpdate\",\n\t\tpayload \u003d timePayload,\n\t\tscope \u003d \"page\"\n\t)\n\tsystem.perspective.closePopup(id\u003d\"YVOSwWb3\")",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

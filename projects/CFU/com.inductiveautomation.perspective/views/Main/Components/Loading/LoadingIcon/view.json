@@ -1,0 +1,103 @@
+{
+  "custom": {},
+  "params": {
+    "loadingText": "Loading Results. Please Wait."
+  },
+  "propConfig": {
+    "params.loadingText": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 154,
+      "width": 288
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.loadingText"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontWeight": "500",
+            "marginBottom": "0.5rem",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress"
+        },
+        "position": {
+          "basis": "20px",
+          "display": false
+        },
+        "props": {
+          "mode": "indeterminate"
+        },
+        "type": "ia.display.progress"
+      },
+      {
+        "meta": {
+          "name": "IFrame"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.src": {
+            "binding": {
+              "config": {
+                "path": "session.props.gateway.address"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn \"{}/system/webdev/Application/loadingIcon\".format(value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden"
+          }
+        },
+        "type": "ia.display.iframe"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "1rem"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

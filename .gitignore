@@ -2,3 +2,4 @@ projects/*
 !projects/CFU/
 .env
 *.gwbk
+flint.config.json

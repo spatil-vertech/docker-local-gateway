@@ -1,0 +1,13 @@
+{
+  "base": {
+    "style": {
+      "fontFamily": "Roboto"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {}
+    }
+  ]
+}

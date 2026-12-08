@@ -1,0 +1,20 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-00)",
+      "borderColor": "var(--neutral-30)",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderTopLeftRadius": "0.25rem",
+      "borderTopRightRadius": "0.25rem",
+      "borderBottomLeftRadius": "0.25rem",
+      "borderBottomRightRadius": "0.25rem",
+      "boxShadow": "0px 2px 4px rgba(0, 0, 40, 0.15)",
+      "fontFamily": "Roboto",
+      "marginBottom": "8px",
+      "marginLeft": "8px",
+      "marginRight": "8px",
+      "padding": "12px"
+    }
+  }
+}

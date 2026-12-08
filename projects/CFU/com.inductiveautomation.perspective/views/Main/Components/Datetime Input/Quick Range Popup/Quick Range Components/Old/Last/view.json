@@ -1,0 +1,125 @@
+{
+  "custom": {},
+  "params": {
+    "screenName": ""
+  },
+  "propConfig": {
+    "params.screenName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 120,
+      "width": 330
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "LastButtons"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "instances": [
+            {
+              "buttonLabel": "Hour",
+              "dayValue": "",
+              "endDateTime": "value",
+              "hourValue": -1,
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "",
+              "startDateTime": "value"
+            },
+            {
+              "buttonLabel": "2 Hours",
+              "dayValue": -2,
+              "endDateTime": "value",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "",
+              "startDateTime": "value"
+            },
+            {
+              "buttonLabel": "4 Hours",
+              "dayValue": "",
+              "endDateTime": "value",
+              "hourValue": -4,
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "",
+              "startDateTime": "value"
+            },
+            {
+              "buttonLabel": "12 Hours",
+              "dayValue": "",
+              "endDateTime": "value",
+              "hourValue": -12,
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "",
+              "startDateTime": "value"
+            },
+            {
+              "buttonLabel": "24 Hours",
+              "dayValue": -1,
+              "endDateTime": "value",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "",
+              "startDateTime": "value"
+            },
+            {
+              "buttonLabel": "7 Days",
+              "dayValue": -7,
+              "endDateTime": "value",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "",
+              "startDateTime": "value"
+            }
+          ],
+          "path": "Main/Components/Datetime Input/Quick Range Popup/Quick Range Components/QuickRangeButton",
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "center",
+      "alignItems": "center",
+      "direction": "column",
+      "style": {
+        "paddingTop": "10px"
+      },
+      "wrap": "wrap"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "custom": {},
+  "params": {
+    "paretoInputs": {
+      "chartType": "",
+      "endDateTime": {
+        "$": [
+          "ts",
+          192,
+          1777567216929
+        ],
+        "$ts": 1777566957531
+      },
+      "equipmentId": "",
+      "equipmentTypeList": "",
+      "lineId": "",
+      "lineName": "",
+      "startDateTime": {
+        "$": [
+          "ts",
+          192,
+          1777567216929
+        ],
+        "$ts": 1777552557531
+      }
+    }
+  },
+  "propConfig": {
+    "params.paretoInputs": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 600,
+      "width": 700
+    },
+    "inputBehavior": "merge"
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Carousel"
+        },
+        "position": {
+          "grow": 0.9
+        },
+        "propConfig": {
+          "props.views[0].viewParams.paretoInputs": {
+            "binding": {
+              "config": {
+                "path": "view.params.paretoInputs"
+              },
+              "type": "property"
+            }
+          },
+          "props.views[1].viewParams.paretoInputs": {
+            "binding": {
+              "config": {
+                "path": "view.params.paretoInputs"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "appearance": {
+            "arrows": {
+              "next": {
+                "fillColor": "--cc-red"
+              },
+              "previous": {
+                "fillColor": "--cc-red"
+              }
+            },
+            "dots": {
+              "styles": {
+                "active": {
+                  "fillColor": "--cc-red"
+                }
+              }
+            },
+            "slidePadding": 0
+          },
+          "behavior": {
+            "fade": true
+          },
+          "style": {
+            "overflow": "hidden"
+          },
+          "views": [
+            {
+              "alignItems": "flex-end",
+              "direction": "column",
+              "justify": "flex-end",
+              "viewParams": {},
+              "viewPath": "Main/Components/Charts/Pareto/ParetoCount"
+            },
+            {
+              "alignItems": "flex-start",
+              "direction": "column",
+              "justify": "center",
+              "viewParams": {},
+              "viewPath": "Main/Components/Charts/Pareto/ParetoDowntime"
+            }
+          ]
+        },
+        "type": "ia.display.carousel"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "custom": {},
+  "params": {
+    "screenName": ""
+  },
+  "propConfig": {
+    "params.screenName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 125,
+      "width": 330
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "HistoricalButtons"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances[0].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[1].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[2].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "instances": [
+            {
+              "buttonLabel": "Yesterday",
+              "dayValue": "",
+              "historicalValue": "yesterday",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": ""
+            },
+            {
+              "buttonLabel": "Today",
+              "dayValue": "",
+              "historicalValue": "today",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": ""
+            },
+            {
+              "buttonLabel": "Week to Date",
+              "dayValue": "",
+              "historicalValue": "week",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": ""
+            }
+          ],
+          "justify": "center",
+          "path": "Main/Components/Datetime Input/Quick Range Popup/Quick Range Components/QuickRangeButton",
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "direction": "column",
+      "style": {
+        "paddingTop": "10px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

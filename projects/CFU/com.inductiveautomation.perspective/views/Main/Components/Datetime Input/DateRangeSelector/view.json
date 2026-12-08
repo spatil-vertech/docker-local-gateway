@@ -1,0 +1,391 @@
+{
+  "custom": {},
+  "params": {
+    "dateInputs": {
+      "currentEvent": false,
+      "dateInputType": "",
+      "endDateTime": null,
+      "endDateTimeEnabled": true,
+      "eventEndTime": "",
+      "eventStartTime": "",
+      "screenName": "DowntimeReport",
+      "startDateTime": null,
+      "startDateTimeEnabled": true
+    },
+    "showCurrentShift": true,
+    "showQuickRange": true
+  },
+  "propConfig": {
+    "params.dateInputs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.showCurrentShift": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.showQuickRange": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "props.defaultSize.width": {
+      "binding": {
+        "config": {
+          "path": "view.params.showCurrentShift"
+        },
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\treturn 380\n\telse:\n\t\treturn 300",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 70
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "StartLabel"
+                },
+                "position": {
+                  "basis": "35px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "fontStyle": "normal",
+                    "marginLeft": "5px",
+                    "marginRight": "10px",
+                    "textAlign": "right"
+                  },
+                  "text": "Start:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "StartTimeValue"
+                },
+                "position": {
+                  "basis": "180px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.dateInputs.startDateTime"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value:\n\t\tdate \u003d system.date.format(value,\"MMM dd, yyyy HH:mm\")\n\telse:\n\t\tdate \u003d \"-\"\n\treturn date",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": 4,
+                    "borderBottomRightRadius": 4,
+                    "borderColor": "#bebeb6",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 4,
+                    "borderTopRightRadius": 4,
+                    "borderWidth": 1
+                  },
+                  "textStyle": {
+                    "fontSize": 14,
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "StartTime"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EndLabel"
+                },
+                "position": {
+                  "basis": "35px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginLeft": "5px",
+                    "marginRight": "10px",
+                    "textAlign": "right"
+                  },
+                  "text": "End:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "EndTimeValue"
+                },
+                "position": {
+                  "basis": "180px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.dateInputs.endDateTime"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value:\n\t\tdate \u003d system.date.format(value,\"MMM dd, yyyy HH:mm\")\n\telse:\n\t\tdate \u003d \"-\"\n\treturn date",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderBottomLeftRadius": 4,
+                    "borderBottomRightRadius": 4,
+                    "borderColor": "#bebeb6",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 4,
+                    "borderTopRightRadius": 4,
+                    "borderWidth": 1
+                  },
+                  "textStyle": {
+                    "fontSize": 14,
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "EndTime"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "props": {
+              "style": {
+                "marginTop": "0.5rem",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "YVOSwWb3",
+                "modal": true,
+                "overlayDismiss": true,
+                "position": {
+                  "relativeLocation": "bottom"
+                },
+                "positionType": "relative",
+                "resizable": false,
+                "showCloseIcon": true,
+                "title": "Date Range Selection",
+                "type": "open",
+                "viewParams": {
+                  "dateInputs": "{view.params.dateInputs}"
+                },
+                "viewPath": "Main/Components/Datetime Input/DateTimeSelector",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            }
+          }
+        },
+        "meta": {
+          "name": "StartEnd"
+        },
+        "position": {
+          "basis": "230px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginRight": "5px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "draggable": false,
+                    "id": "zeSzzxFU",
+                    "modal": true,
+                    "overlayDismiss": true,
+                    "position": {
+                      "relativeLocation": "bottom"
+                    },
+                    "positionType": "relative",
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "title": "Quick Range Selection",
+                    "type": "open",
+                    "viewParams": {
+                      "screenName": "{view.params.dateInputs.screenName}"
+                    },
+                    "viewPath": "Main/Components/Datetime Input/Quick Range Popup/QuickRangePopUp",
+                    "viewportBound": false
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "QuickRange"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "backgroundColor": ""
+              },
+              "text": "Quick Range"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "QuickRange"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.showQuickRange"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "direction": "column",
+          "style": {
+            "paddingLeft": "0.25rem",
+            "paddingRight": "0.25rem"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tcurrentTime \u003d system.date.now()\n\tequipmentId \u003d 1\n\tthisShiftData \u003d Main.MES.Schedule.getCurrentShift(equipmentId, currentTime)\n\tstartDateTime \u003d thisShiftData.get(\u0027startTime\u0027)\n\tendDateTime \u003d thisShiftData.get(\u0027endTime\u0027)\n\tscreenName \u003d str(self.view.params.dateInputs.screenName)+ \"TimeUpdate\"\n\tif startDateTime and endDateTime:\n\t\ttimePayload \u003d {\n\t\t\t\u0027startDateTime\u0027: startDateTime,\n\t\t\t\u0027endDateTime\u0027: endDateTime\n\t\t}\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d screenName,\n\t\t\tpayload \u003d timePayload,\n\t\t\tscope \u003d \"page\"\n\t\t)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "CurrentShit"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "backgroundColor": ""
+              },
+              "text": "Current Shift"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "CurrentShift"
+        },
+        "position": {
+          "basis": "80px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.showCurrentShift"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "direction": "column",
+          "style": {
+            "paddingLeft": "0.25rem",
+            "paddingRight": "0.25rem"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "Text/Base/BaseFont",
+        "overflow": "hidden",
+        "paddingBottom": "0.5rem",
+        "paddingTop": "0.5rem"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

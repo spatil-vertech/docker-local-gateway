@@ -1,0 +1,168 @@
+{
+  "custom": {},
+  "params": {
+    "screenName": ""
+  },
+  "propConfig": {
+    "params.screenName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 125,
+      "width": 330
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ShiftsButtons"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances[0].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[1].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[2].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[3].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[4].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[5].screenName": {
+            "binding": {
+              "config": {
+                "path": "view.params.screenName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "instances": [
+            {
+              "buttonLabel": "Last Shift",
+              "dayValue": "",
+              "historicalValue": "",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "previous"
+            },
+            {
+              "buttonLabel": "Current Shift",
+              "dayValue": "",
+              "historicalValue": "",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "current"
+            },
+            {
+              "buttonLabel": "Next Shift",
+              "dayValue": "",
+              "historicalValue": "",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": "next"
+            },
+            {
+              "buttonLabel": "3rd Shift",
+              "dayValue": "",
+              "historicalValue": "",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": 3
+            },
+            {
+              "buttonLabel": "1st Shift",
+              "dayValue": "",
+              "historicalValue": "",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": 1
+            },
+            {
+              "buttonLabel": "2nd Shift",
+              "dayValue": "",
+              "historicalValue": "",
+              "hourValue": "",
+              "instancePosition": {},
+              "instanceStyle": {
+                "classes": ""
+              },
+              "shiftValue": 2
+            }
+          ],
+          "justify": "center",
+          "path": "Main/Components/Datetime Input/Quick Range Popup/Quick Range Components/QuickRangeButton",
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "direction": "column",
+      "style": {
+        "paddingTop": "10px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

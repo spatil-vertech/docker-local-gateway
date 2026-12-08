@@ -1,0 +1,990 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "title"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Main/Header/WhiteHeaderText Main/Headings/Heading2"
+              },
+              "text": "VerCopter Report"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "border"
+                },
+                "position": {
+                  "basis": "20px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lastUpdated"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Last Updated: {}\".format(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/Text/Base/baseFont Main/Text/BodyText/textSize12Gray",
+                    "color": "#EBEBEB",
+                    "fontSize": "10px",
+                    "overflowX": "hidden"
+                  },
+                  "textStyle": {
+                    "textAlign": "right"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "updated"
+            },
+            "position": {
+              "basis": "165px",
+              "display": false,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "marginLeft": "5px",
+                "marginRight": "5px",
+                "overflow": "hidden",
+                "overflowX": "hidden",
+                "overflowY": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "refreshIcon"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "color": "#57584f",
+                  "path": "material/refresh",
+                  "style": {
+                    "borderBottomLeftRadius": 50,
+                    "borderBottomRightRadius": 50,
+                    "borderColor": "#c6c6c6",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 50,
+                    "borderTopRightRadius": 50,
+                    "borderWidth": "1px",
+                    "classes": "Header/RefreshHoverClickable"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "refresh"
+            },
+            "position": {
+              "basis": "30px",
+              "display": false,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "classes": "Main/Header/HeaderAlignment Main/Header/HeaderBackground",
+            "paddingLeft": "15px",
+            "paddingRight": "15px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Date and Time:"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "DateRangeSelector"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "params": {
+                                "dateInputs": {
+                                  "currentEvent": false,
+                                  "dateInputType": "",
+                                  "endDateTime": null,
+                                  "endDateTimeEnabled": true,
+                                  "eventEndTime": "",
+                                  "eventStartTime": "",
+                                  "screenName": "DowntimeReport",
+                                  "startDateTime": null,
+                                  "startDateTimeEnabled": true
+                                },
+                                "showCurrentShift": false,
+                                "showQuickRange": false
+                              },
+                              "path": "Main/Components/Datetime Input/DateRangeSelector"
+                            },
+                            "type": "ia.display.view"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer_0"
+                        },
+                        "position": {
+                          "basis": "200px"
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center",
+                          "style": {
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "DateTime"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginRight": "20px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Helicopter:"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "title"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "marginBottom": 10
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Dropdown"
+                            },
+                            "position": {
+                              "basis": "36px"
+                            },
+                            "type": "ia.input.dropdown"
+                          }
+                        ],
+                        "meta": {
+                          "name": "dropdown"
+                        },
+                        "position": {
+                          "basis": "200px"
+                        },
+                        "props": {
+                          "direction": "column"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Helicopter"
+                    },
+                    "position": {
+                      "basis": "200px"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Filters"
+                },
+                "position": {
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card",
+                    "marginRight": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.getChild(\"root\").custom.display.dataLoading \u003d True\n\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"DowntimeReportGetData\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Generate"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/autorenew"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginRight": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Generate"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"DowntimeReportReset\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Reset"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/refresh"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Reset"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Buttons"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FilterReset"
+            },
+            "position": {
+              "basis": "120px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexRepeater"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "elementStyle": {
+                        "marginRight": 0
+                      },
+                      "instances": [
+                        {
+                          "cardClass": "Main/KpiBar/Card",
+                          "cardTitle": "Health Index",
+                          "cardValue": 85,
+                          "careUnits": "/100",
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          }
+                        },
+                        {
+                          "cardClass": "Main/KpiBar/Card",
+                          "cardTitle": "Availability",
+                          "cardValue": 94,
+                          "careUnits": "%",
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          }
+                        },
+                        {
+                          "cardClass": "Main/KpiBar/Card",
+                          "cardTitle": "Flight Hours",
+                          "cardValue": 86.4,
+                          "careUnits": "hr",
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          }
+                        },
+                        {
+                          "cardClass": "Main/KpiBar/Card",
+                          "cardTitle": "Fuel Burn",
+                          "cardValue": 410,
+                          "careUnits": "lb/hr",
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          }
+                        }
+                      ],
+                      "justify": "space-between",
+                      "path": "Main/Projects/VerCopter/Components/HealthCard"
+                    },
+                    "type": "ia.display.flex-repeater"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "32px"
+                            },
+                            "props": {
+                              "text": "Alarms"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "25px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "textTransform": "uppercase"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginRight": "5px"
+                              },
+                              "text": 6,
+                              "textStyle": {
+                                "fontSize": "42px",
+                                "fontWeight": "bold"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label_0"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "total",
+                              "textStyle": {
+                                "fontWeight": 400
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer_0"
+                        },
+                        "position": {
+                          "basis": "25px",
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "alignItems": "center",
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexRepeater"
+                            },
+                            "position": {
+                              "basis": "320px",
+                              "grow": 1
+                            },
+                            "props": {
+                              "instances": [
+                                {
+                                  "alarmColor": "yellow",
+                                  "alarmCount": 0,
+                                  "alarmPriority": "Critical",
+                                  "icon": "material/warning",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  },
+                                  "priorityColor": "orange",
+                                  "showBar": true
+                                },
+                                {
+                                  "alarmColor": "value",
+                                  "alarmCount": 0,
+                                  "alarmPriority": "High",
+                                  "icon": "material/fiber_manual_record",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  },
+                                  "priorityColor": "#c7371A",
+                                  "showBar": true
+                                },
+                                {
+                                  "alarmColor": "value",
+                                  "alarmCount": 1,
+                                  "alarmPriority": "Med",
+                                  "icon": "material/fiber_manual_record",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  },
+                                  "priorityColor": "#E3D52D",
+                                  "showBar": true
+                                },
+                                {
+                                  "alarmColor": "value",
+                                  "alarmCount": 1,
+                                  "alarmPriority": "Low",
+                                  "icon": "material/fiber_manual_record",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  },
+                                  "priorityColor": "green",
+                                  "showBar": true
+                                },
+                                {
+                                  "alarmColor": "value",
+                                  "alarmCount": 4,
+                                  "alarmPriority": "Diag",
+                                  "icon": "material/info",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  },
+                                  "showBar": false
+                                }
+                              ],
+                              "path": "Main/Projects/VerCopter/Components/AlarmIndicator",
+                              "useDefaultViewHeight": false,
+                              "useDefaultViewWidth": false
+                            },
+                            "type": "ia.display.flex-repeater"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer_1"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "classes": "Main/KpiBar/Card"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ApexCharts"
+                        },
+                        "position": {
+                          "basis": "400px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "options": {
+                            "chart": {
+                              "animations": {
+                                "enabled": false
+                              },
+                              "toolbar": {
+                                "show": false
+                              },
+                              "zoom": {
+                                "allowMouseWheelZoom": false,
+                                "enabled": false
+                              }
+                            },
+                            "title": {
+                              "align": "left",
+                              "text": ""
+                            },
+                            "xaxis": {
+                              "categories": [
+                                "January",
+                                "February",
+                                "March",
+                                "April",
+                                "May",
+                                "June"
+                              ]
+                            },
+                            "yaxis": {
+                              "stepSize": 20
+                            }
+                          },
+                          "series": [
+                            {
+                              "data": [
+                                80,
+                                50,
+                                30,
+                                40,
+                                100,
+                                20
+                              ],
+                              "name": "Series 1"
+                            }
+                          ],
+                          "type": "radar"
+                        },
+                        "type": "embr.chart.apex-charts"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "45%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "direction": "column",
+                      "justify": "center",
+                      "style": {
+                        "classes": "Main/KpiBar/Card"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ApexCharts"
+                        },
+                        "position": {
+                          "basis": "429px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "options": {
+                            "chart": {
+                              "animations": {
+                                "enabled": false
+                              },
+                              "toolbar": {
+                                "show": false
+                              },
+                              "zoom": {
+                                "allowMouseWheelZoom": false,
+                                "enabled": false
+                              }
+                            },
+                            "dataLabels": {
+                              "enabled": false
+                            },
+                            "fill": {
+                              "opacity": 1
+                            },
+                            "legend": {
+                              "horizontalAlign": "left",
+                              "offsetX": 40,
+                              "position": "top",
+                              "show": false
+                            },
+                            "plotOptions": {
+                              "bar": {
+                                "dataLabels": {
+                                  "total": {
+                                    "enabled": true,
+                                    "style": {
+                                      "fontSize": "13px",
+                                      "fontWeight": 900
+                                    }
+                                  }
+                                },
+                                "horizontal": true
+                              }
+                            },
+                            "stroke": {
+                              "colors": [
+                                "#fff"
+                              ],
+                              "width": 1
+                            },
+                            "title": {
+                              "align": "left",
+                              "text": ""
+                            },
+                            "tooltip": {
+                              "y": {
+                                "formatter": "(val) \u003d\u003e val + \u0027K\u0027"
+                              }
+                            },
+                            "xaxis": {
+                              "labels": {
+                                "formatter": "(val) \u003d\u003e val + \u0027K\u0027"
+                              },
+                              "position": "bottom"
+                            }
+                          },
+                          "series": [
+                            {
+                              "data": [
+                                {
+                                  "x": "2012",
+                                  "y": 22
+                                },
+                                {
+                                  "x": "2013",
+                                  "y": 43
+                                },
+                                {
+                                  "x": "2014",
+                                  "y": 21
+                                }
+                              ],
+                              "name": "Marine Sprite"
+                            },
+                            {
+                              "data": [
+                                {
+                                  "x": "2012",
+                                  "y": 13
+                                },
+                                {
+                                  "x": "2013",
+                                  "y": 43
+                                },
+                                {
+                                  "x": "2014",
+                                  "y": 32
+                                }
+                              ],
+                              "name": "Striking Calf"
+                            },
+                            {
+                              "data": [
+                                {
+                                  "x": "2012",
+                                  "y": 15
+                                },
+                                {
+                                  "x": "2013",
+                                  "y": 11
+                                },
+                                {
+                                  "x": "2014",
+                                  "y": 20
+                                }
+                              ],
+                              "name": "Tank Picture"
+                            },
+                            {
+                              "data": [
+                                {
+                                  "x": "2012",
+                                  "y": 6
+                                },
+                                {
+                                  "x": "2013",
+                                  "y": 9
+                                },
+                                {
+                                  "x": "2014",
+                                  "y": 4
+                                }
+                              ],
+                              "name": "Bucket Slope"
+                            },
+                            {
+                              "data": [
+                                {
+                                  "x": "2012",
+                                  "y": 25
+                                },
+                                {
+                                  "x": "2013",
+                                  "y": 24
+                                },
+                                {
+                                  "x": "2014",
+                                  "y": 10
+                                }
+                              ],
+                              "name": "Reborn Kid"
+                            }
+                          ],
+                          "type": "bar"
+                        },
+                        "type": "embr.chart.apex-charts"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "45%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "classes": "Main/KpiBar/Card"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "35%",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "marginTop": 4
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginTop": 3
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "60px",
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

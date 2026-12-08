@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--neutral-10)",
+      "paddingBottom": "15px",
+      "paddingLeft": "15px",
+      "paddingRight": "15px",
+      "paddingTop": "15px"
+    }
+  }
+}

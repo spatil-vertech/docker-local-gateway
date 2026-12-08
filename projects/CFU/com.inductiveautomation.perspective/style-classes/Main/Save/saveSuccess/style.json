@@ -1,0 +1,16 @@
+{
+  "base": {
+    "animation": {
+      "duration": "3s",
+      "direction": "normal",
+      "iterationCount": "1",
+      "fillMode": "backwards",
+      "keyframes": {
+        "0%": {
+          "backgroundColor": "green"
+        },
+        "100%": {}
+      }
+    }
+  }
+}

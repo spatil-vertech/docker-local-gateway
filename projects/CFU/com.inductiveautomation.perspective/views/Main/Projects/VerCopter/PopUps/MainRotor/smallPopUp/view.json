@@ -1,20 +1,25 @@
 {
   "custom": {},
   "params": {
-    "areaClicked": "value",
-    "state": "Normal",
-    "tagPath": "[default]VerInc/VerCopter/MainRotor"
+    "areaClicked": "Main Rotor",
+    "basePath": "[default]VerInc/VerCopter/Fleet",
+    "model": "VC-500",
+    "state": "Normal"
   },
   "propConfig": {
     "params.areaClicked": {
       "paramDirection": "input",
       "persistent": true
     },
-    "params.state": {
+    "params.basePath": {
       "paramDirection": "input",
       "persistent": true
     },
-    "params.tagPath": {
+    "params.model": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.state": {
       "paramDirection": "input",
       "persistent": true
     }
@@ -89,9 +94,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/RotorRPM.value"
+                        "tagPath": "{mainRotorPath}/RotorRPM.value"
                       },
                       "type": "tag"
                     }
@@ -102,9 +107,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/RotorRPM.name"
+                        "tagPath": "{mainRotorPath}/RotorRPM.name"
                       },
                       "type": "tag"
                     }
@@ -115,9 +120,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/RotorRPM.engunit"
+                        "tagPath": "{mainRotorPath}/RotorRPM.engunit"
                       },
                       "type": "tag"
                     }
@@ -146,9 +151,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/RPM.value"
+                        "tagPath": "{mainRotorPath}/RPM.value"
                       },
                       "type": "tag"
                     }
@@ -159,9 +164,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/RPM.name"
+                        "tagPath": "{mainRotorPath}/RPM.name"
                       },
                       "type": "tag"
                     }
@@ -172,9 +177,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/RPM.engunit"
+                        "tagPath": "{mainRotorPath}/RPM.engunit"
                       },
                       "type": "tag"
                     }
@@ -220,9 +225,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/Torque.value"
+                        "tagPath": "{mainRotorPath}/Torque.value"
                       },
                       "type": "tag"
                     }
@@ -233,9 +238,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/Torque.Name"
+                        "tagPath": "{mainRotorPath}/Torque.Name"
                       },
                       "type": "tag"
                     }
@@ -246,9 +251,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/Torque.engunit"
+                        "tagPath": "{mainRotorPath}/Torque.engunit"
                       },
                       "type": "tag"
                     }
@@ -276,9 +281,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/VibrationX.value"
+                        "tagPath": "{mainRotorPath}/VibrationX.value"
                       },
                       "type": "tag"
                     }
@@ -289,9 +294,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/VibrationX.name"
+                        "tagPath": "{mainRotorPath}/VibrationX.name"
                       },
                       "type": "tag"
                     }
@@ -302,9 +307,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/VibrationX.engunit"
+                        "tagPath": "{mainRotorPath}/VibrationX.engunit"
                       },
                       "type": "tag"
                     }
@@ -366,9 +371,9 @@
                     "fallbackDelay": 2.5,
                     "mode": "indirect",
                     "references": {
-                      "tagPath": "{/root.custom.tagPath}"
+                      "mainRotorPath": "{/root.custom.mainRotorPath}"
                     },
-                    "tagPath": "{tagPath}/Gearbox/Oil Temp.value"
+                    "tagPath": "{mainRotorPath}/Gearbox/Oil Temp.value"
                   },
                   "type": "tag"
                 }
@@ -379,9 +384,9 @@
                     "fallbackDelay": 2.5,
                     "mode": "indirect",
                     "references": {
-                      "tagPath": "{/root.custom.tagPath}"
+                      "mainRotorPath": "{/root.custom.mainRotorPath}"
                     },
-                    "tagPath": "{tagPath}/Gearbox/Oil Temp.name"
+                    "tagPath": "{mainRotorPath}/Gearbox/Oil Temp.name"
                   },
                   "type": "tag"
                 }
@@ -392,9 +397,9 @@
                     "fallbackDelay": 2.5,
                     "mode": "indirect",
                     "references": {
-                      "tagPath": "{/root.custom.tagPath}"
+                      "mainRotorPath": "{/root.custom.mainRotorPath}"
                     },
-                    "tagPath": "{tagPath}/Gearbox/Oil Temp.engunit"
+                    "tagPath": "{mainRotorPath}/Gearbox/Oil Temp.engunit"
                   },
                   "type": "tag"
                 }
@@ -419,9 +424,9 @@
                     "fallbackDelay": 2.5,
                     "mode": "indirect",
                     "references": {
-                      "tagPath": "{/root.custom.tagPath}"
+                      "mainRotorPath": "{/root.custom.mainRotorPath}"
                     },
-                    "tagPath": "{tagPath}/Gearbox/Oil Pressure.value"
+                    "tagPath": "{mainRotorPath}/Gearbox/Oil Pressure.value"
                   },
                   "type": "tag"
                 }
@@ -432,9 +437,9 @@
                     "fallbackDelay": 2.5,
                     "mode": "indirect",
                     "references": {
-                      "tagPath": "{/root.custom.tagPath}"
+                      "mainRotorPath": "{/root.custom.mainRotorPath}"
                     },
-                    "tagPath": "{tagPath}/Gearbox/Oil Pressure.name"
+                    "tagPath": "{mainRotorPath}/Gearbox/Oil Pressure.name"
                   },
                   "type": "tag"
                 }
@@ -445,9 +450,9 @@
                     "fallbackDelay": 2.5,
                     "mode": "indirect",
                     "references": {
-                      "tagPath": "{/root.custom.tagPath}"
+                      "mainRotorPath": "{/root.custom.mainRotorPath}"
                     },
-                    "tagPath": "{tagPath}/Gearbox/Oil Pressure.engunit"
+                    "tagPath": "{mainRotorPath}/Gearbox/Oil Pressure.engunit"
                   },
                   "type": "tag"
                 }
@@ -474,9 +479,9 @@
                         "fallbackDelay": 2.5,
                         "mode": "indirect",
                         "references": {
-                          "tagPath": "{/root.custom.tagPath}"
+                          "mainRotorPath": "{/root.custom.mainRotorPath}"
                         },
-                        "tagPath": "{tagPath}/Gearbox/Chip Detector.name"
+                        "tagPath": "{mainRotorPath}/Gearbox/Chip Detector.name"
                       },
                       "type": "tag"
                     }
@@ -557,24 +562,23 @@
       "custom.areaClicked": {
         "binding": {
           "config": {
-            "bidirectional": true,
             "path": "view.params.areaClicked"
           },
           "type": "property"
+        }
+      },
+      "custom.mainRotorPath": {
+        "binding": {
+          "config": {
+            "expression": "{view.params.basePath} + \"/\" + {view.params.model} + \"/MainRotor\""
+          },
+          "type": "expr"
         }
       },
       "custom.state": {
         "binding": {
           "config": {
             "path": "view.params.state"
-          },
-          "type": "property"
-        }
-      },
-      "custom.tagPath": {
-        "binding": {
-          "config": {
-            "path": "view.params.tagPath"
           },
           "type": "property"
         }

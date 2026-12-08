@@ -1,0 +1,161 @@
+{
+  "custom": {},
+  "params": {
+    "availability": {
+      "color": "#A3BE8C",
+      "textColor": "#A3BE8C",
+      "value": 89
+    }
+  },
+  "propConfig": {
+    "params.availability": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ViewCanvas"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.instances[0].viewParams.arcColor": {
+            "binding": {
+              "config": {
+                "path": "view.params.availability.color"
+              },
+              "type": "property"
+            }
+          },
+          "props.instances[0].viewParams.value": {
+            "binding": {
+              "config": {
+                "path": "view.params.availability.value"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "instances": [
+            {
+              "bottom": "auto",
+              "height": "auto",
+              "left": "auto",
+              "position": "absolute",
+              "right": "auto",
+              "style": {
+                "classes": ""
+              },
+              "top": "auto",
+              "viewParams": {
+                "arcWidth": 10,
+                "position": 1
+              },
+              "viewPath": "Main/Components/Gauges/OEE/kpiGauge",
+              "width": "auto",
+              "zIndex": 4
+            }
+          ],
+          "style": {
+            "overflow": "hidden"
+          },
+          "transitionSettings": {
+            "duration": "1s",
+            "timingFunction": "linear"
+          },
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.viewcanvas"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "grow": 2
+            },
+            "propConfig": {
+              "props.instances[0].color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.availability.color"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.instances[0].value": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.availability.value"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "space-between",
+              "alignItems": "center",
+              "direction": "column",
+              "instances": [
+                {
+                  "instancePosition": {},
+                  "instanceStyle": {
+                    "classes": ""
+                  },
+                  "label": "Availability",
+                  "units": "%"
+                }
+              ],
+              "path": "Main/Components/Gauges/OEE/oeeLegendValue",
+              "style": {
+                "overflow": "hidden"
+              },
+              "useDefaultViewWidth": false
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "Legend"
+        },
+        "position": {
+          "basis": "100px",
+          "grow": 0.2,
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.showLegend"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

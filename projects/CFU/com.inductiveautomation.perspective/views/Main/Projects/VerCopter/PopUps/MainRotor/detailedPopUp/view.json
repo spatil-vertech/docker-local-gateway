@@ -1,13 +1,22 @@
 {
   "custom": {},
   "params": {
+    "basePath": "[default]VerInc/VerCopter/Fleet",
     "icon": "material/airplanemode_active",
+    "model": "VC-500",
     "projectTitle": "VerCopter",
-    "state": "value",
-    "tagPath": "[default]VerInc/VerCopter/MainRotor"
+    "state": "value"
   },
   "propConfig": {
+    "params.basePath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
     "params.icon": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.model": {
       "paramDirection": "input",
       "persistent": true
     },
@@ -16,10 +25,6 @@
       "persistent": true
     },
     "params.state": {
-      "paramDirection": "input",
-      "persistent": true
-    },
-    "params.tagPath": {
       "paramDirection": "input",
       "persistent": true
     }
@@ -257,33 +262,53 @@
                       "props.params.number": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box3.num"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/TipSpeed.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.progressBar": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box3.progressBar"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/TipSpeed.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.title": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box3.label"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/TipSpeed.name"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.units": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box3.units"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/TipSpeed.engunit"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       }
                     },
@@ -307,25 +332,40 @@
                       "props.params.number": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box4.num"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/LoadFactor.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.progressBar": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box4.progressBar"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/LoadFactor.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.title": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row1.box4.label"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/LoadFactor.name"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.units": {
@@ -336,7 +376,7 @@
                             "references": {
                               "tagPath": "{/root.custom.tagPath}"
                             },
-                            "tagPath": "{tagPath}/TipSpeed.engunit"
+                            "tagPath": "{tagPath}/LoadFactor.engunit"
                           },
                           "type": "tag"
                         }
@@ -386,58 +426,53 @@
                       "grow": 1
                     },
                     "propConfig": {
-                      "props.params.graphBars.limit": {
-                        "binding": {
-                          "config": {
-                            "path": "/root.custom.row2.box1.limit"
-                          },
-                          "type": "property"
-                        }
-                      },
-                      "props.params.graphBars.title": {
-                        "binding": {
-                          "config": {
-                            "path": "/root.custom.row2.box1.title"
-                          },
-                          "type": "property"
-                        }
-                      },
-                      "props.params.graphBars.units": {
-                        "binding": {
-                          "config": {
-                            "path": "/root.custom.row2.box1.units"
-                          },
-                          "type": "property"
-                        }
-                      },
                       "props.params.graphBars.xAxisNum": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row2.box1.xAxisNum"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/VibrationX.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.graphBars.yAxisNum": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row2.box1.yAxisNum"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/VibrationY.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       },
                       "props.params.graphBars.zAxisNum": {
                         "binding": {
                           "config": {
-                            "path": "/root.custom.row2.box1.zAxisNum"
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/VibrationZ.value"
                           },
-                          "type": "property"
+                          "type": "tag"
                         }
                       }
                     },
                     "props": {
                       "params": {
-                        "graphBars": {}
+                        "graphBars": {
+                          "limit": 1,
+                          "title": "Vibration monitoring",
+                          "units": "IPS"
+                        }
                       },
                       "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/GraphBars"
                     },
@@ -467,6 +502,97 @@
                     "position": {
                       "grow": 1
                     },
+                    "propConfig": {
+                      "props.params.Nums.Num1": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Gearbox/Oil Temp.value"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0.#\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num2": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Gearbox/Oil Pressure.value"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0.#\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num3": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Gearbox/Input Shaft RPM.value"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0.#\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num4": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Gearbox/Drive Shaft Torque.value"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0.#\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num5": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Gearbox/Chip Detector.value"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
                     "props": {
                       "params": {
                         "Labels": {
@@ -476,13 +602,7 @@
                           "Label4": "Drive shaft torque",
                           "Label5": "Chip detector"
                         },
-                        "Nums": {
-                          "Num1": 82,
-                          "Num2": "48 PSI",
-                          "Num3": "6,340 rpm",
-                          "Num4": "1,840 ft-lb",
-                          "Num5": "Clear"
-                        },
+                        "Nums": {},
                         "title": "Gearbox and drivetrain"
                       },
                       "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/TextBoxesEmbedded",
@@ -557,6 +677,91 @@
                     "position": {
                       "basis": "500px"
                     },
+                    "propConfig": {
+                      "props.params.Nums.Num1": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Alerts/OverspeedWarning.value"
+                          },
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num2": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Alerts/LowRPMWarning.value"
+                          },
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num3": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Alerts/HoursSinceInspection.value"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0.#\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num4": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Alerts/FatigueLifeRemaining.value"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0.#\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      },
+                      "props.params.Nums.Num5": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{/root.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Alerts/BearingTemp.value"
+                          },
+                          "transforms": [
+                            {
+                              "expression": "numberFormat({value}, \"#,##0.#\")",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
                     "props": {
                       "params": {
                         "Labels": {
@@ -566,13 +771,7 @@
                           "Label4": "Fatigue life remaining",
                           "Label5": "Bearing temperature "
                         },
-                        "Nums": {
-                          "Num1": "None",
-                          "Num2": "None",
-                          "Num3": "186 hrs of 300",
-                          "Num4": "74%",
-                          "Num5": 61
-                        },
+                        "Nums": {},
                         "title": "Alerts and service life"
                       },
                       "path": "Main/Projects/VerCopter/PopUps/MainRotor/Components/EmbeddedViews/DetailedPopUp/TextBoxesEmbedded",
@@ -627,9 +826,9 @@
       "custom.tagPath": {
         "binding": {
           "config": {
-            "path": "view.params.tagPath"
+            "expression": "{view.params.basePath} + \"/\" + {view.params.model} + \"/MainRotor\""
           },
-          "type": "property"
+          "type": "expr"
         }
       }
     },

@@ -91,3 +91,14 @@
 /*.ia_dateRangePicker__calendar__dayTile:hover:not(.ia_dateRangePicker__calendar__dayTile--fillerTile):not(.ia_dateRangePicker__calendar__dayTile--node):not(.ia_dateRangePicker__calendar__dayTile--rangeNode):not(.ia_dateRangePicker__calendar__dayTile--outOfRange):not(.hasTouch) {*/
 /*	background-color: var(--callToAction--hover);*/
 /*}*/
+
+/* VerCopter Main: flag the Model dropdown when a part is clicked with no model selected */
+@keyframes modelShakeA { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+@keyframes modelShakeB { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+.psc-modelRequired {
+	border: 2px solid red !important;
+	border-radius: 2px;
+}
+.psc-modelShake0 { animation: modelShakeA 0.4s ease-in-out; }
+.psc-modelShake1 { animation: modelShakeB 0.4s ease-in-out; }

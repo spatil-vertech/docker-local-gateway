@@ -1,0 +1,2588 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ScreenName"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Main/Header/WhiteHeaderText Main/Headings/Heading2"
+              },
+              "text": "Screen Name"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "DateTime"
+                },
+                "position": {
+                  "basis": "20px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lastUpdated"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Last Updated: {}\".format(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/Text/Base/baseFont Main/Text/BodyText/textSize12Gray",
+                    "color": "#EBEBEB",
+                    "fontSize": "10px",
+                    "overflowX": "hidden"
+                  },
+                  "textStyle": {
+                    "textAlign": "right"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "LastUpdated"
+            },
+            "position": {
+              "basis": "165px",
+              "display": false,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "marginLeft": "5px",
+                "marginRight": "5px",
+                "overflow": "hidden",
+                "overflowX": "hidden",
+                "overflowY": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "RefreshIcon"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "color": "#57584f",
+                  "path": "material/refresh",
+                  "style": {
+                    "borderBottomLeftRadius": 50,
+                    "borderBottomRightRadius": 50,
+                    "borderColor": "#c6c6c6",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 50,
+                    "borderTopRightRadius": 50,
+                    "borderWidth": "1px",
+                    "classes": "Header/RefreshHoverClickable"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "RefreshData"
+            },
+            "position": {
+              "basis": "30px",
+              "display": false,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "classes": "Main/Header/HeaderAlignment Main/Header/HeaderBackground",
+            "paddingLeft": "15px",
+            "paddingRight": "15px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "DateTimeLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Date \u0026 Time:",
+                              "textStyle": {
+                                "fontWeight": "500"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "DateTimeLabel"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "DatetimeInput",
+                          "tooltip": {
+                            "style": {
+                              "classes": "Headings/Heading_5 Text/Base/baseFont"
+                            },
+                            "text": "Expanding the time range may cause inability to render the ribbon charts."
+                          }
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "params": {
+                            "dateInputs": {
+                              "currentEvent": false,
+                              "dateInputType": "",
+                              "endDateTime": "",
+                              "endDateTimeEnabled": true,
+                              "eventEndTime": "",
+                              "eventStartTime": "",
+                              "screenName": "LineLoss",
+                              "startDateTime": "",
+                              "startDateTimeEnabled": true
+                            },
+                            "showCurrentShift": false,
+                            "showQuickRange": false
+                          },
+                          "path": "Main/Components/Datetime Input/DateRangeSelector"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "DateTime"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "flex-start",
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "SelectionLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Type Selection:",
+                              "textStyle": {
+                                "fontWeight": "500"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "SelectionLabel"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Dropdown"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "placeholder": {
+                                "text": "Select option..."
+                              }
+                            },
+                            "type": "ia.input.dropdown"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Dropdown"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "DropDown"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "15px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "ToggleLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Toggle Mode:",
+                              "textStyle": {
+                                "fontWeight": "500"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "SelectionLabel"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "ToggleSwitch"
+                            },
+                            "position": {
+                              "basis": "36px"
+                            },
+                            "propConfig": {
+                              "props.label.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "this.props.selected"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\tif not value:\n\t\treturn \u0027Basic Mode\u0027\n\telse:\n\t\treturn \u0027Advanced Mode\u0027",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "label": {
+                                "position": "left"
+                              }
+                            },
+                            "type": "ia.input.toggle-switch"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Toggle"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Toggle"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "15px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "CheckboxLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Options:",
+                              "textStyle": {
+                                "fontWeight": "500"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "SelectionLabel"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Checkbox"
+                            },
+                            "position": {
+                              "basis": "36px"
+                            },
+                            "props": {
+                              "text": "Aggregate Data"
+                            },
+                            "type": "ia.input.checkbox"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Checkbox"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Checkbox"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "15px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "RadioLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Type Choice:",
+                              "textStyle": {
+                                "fontWeight": "500"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "SelectionLabel"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "RadioGroup"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "radios": [
+                                {
+                                  "enabled": true,
+                                  "selected": true,
+                                  "style": {
+                                    "classes": ""
+                                  },
+                                  "text": "Type 1",
+                                  "value": "Radio button"
+                                },
+                                {
+                                  "selected": false,
+                                  "text": "Type 2",
+                                  "value": "Radio button"
+                                }
+                              ]
+                            },
+                            "type": "ia.input.radio-group"
+                          }
+                        ],
+                        "meta": {
+                          "name": "RadioButtons"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "RadioButton"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "15px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "RequiredFilters"
+                },
+                "position": {
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"LineLossGetData\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Generate"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.enabled": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.filters.selectedLine.value"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/autorenew"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginRight": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Generate"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"LineLossReset\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Reset"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/refresh"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Reset"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Buttons"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card",
+                    "marginLeft": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FilterBar"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "SimpleCards"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "elementPosition": {
+                        "shrink": 0
+                      },
+                      "instances": [
+                        {
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          },
+                          "label": "Unplanned DT",
+                          "units": "mins",
+                          "unitsFontSize": "1rem",
+                          "value": 25.6,
+                          "valueFontSize": "2rem"
+                        },
+                        {
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          },
+                          "label": "Planned DT",
+                          "units": "mins",
+                          "unitsFontSize": "1rem",
+                          "value": 14.8,
+                          "valueFontSize": "2rem"
+                        },
+                        {
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          },
+                          "label": "Event Count",
+                          "labelFontSize": "18px",
+                          "units": "occurances",
+                          "unitsFontSize": "1rem",
+                          "value": 18,
+                          "valueFontSize": "2rem"
+                        },
+                        {
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          },
+                          "label": "MMTR",
+                          "units": "mins",
+                          "unitsFontSize": "1rem",
+                          "value": 16.9,
+                          "valueFontSize": "2rem"
+                        }
+                      ],
+                      "justify": "space-evenly",
+                      "path": "Main/Components/KPIs/kpiValue",
+                      "useDefaultViewWidth": false
+                    },
+                    "type": "ia.display.flex-repeater"
+                  }
+                ],
+                "meta": {
+                  "name": "SimpleCards"
+                },
+                "position": {
+                  "basis": "48%",
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/KpiBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "ComplexCards"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "instances": [
+                        {
+                          "cardTitle": "Temperature",
+                          "cardUnits": "°F",
+                          "cardValue": 80,
+                          "healthIndicator": {
+                            "actual": 80,
+                            "badRange": 60,
+                            "displayTarget": "\u003e69",
+                            "displayTitle": "Target",
+                            "flipBar": false,
+                            "goodRange": 50,
+                            "okayRange": 50,
+                            "target": 69
+                          },
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          }
+                        },
+                        {
+                          "cardTitle": "Health Index",
+                          "cardUnits": "/100",
+                          "cardValue": 85,
+                          "healthIndicator": {
+                            "actual": 85,
+                            "badRange": 40,
+                            "displayTarget": "",
+                            "displayTitle": "",
+                            "flipBar": false,
+                            "goodRange": 20,
+                            "okayRange": 40,
+                            "target": 80
+                          },
+                          "instancePosition": {},
+                          "instanceStyle": {
+                            "classes": ""
+                          }
+                        }
+                      ],
+                      "path": "Main/Templates/CardWithIndicator"
+                    },
+                    "type": "ia.display.flex-repeater"
+                  }
+                ],
+                "meta": {
+                  "name": "ComplexCards"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/KpiBar/Card",
+                    "marginLeft": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "KPIs"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "flex-start"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "border"
+                                    },
+                                    "position": {
+                                      "basis": "1px",
+                                      "shrink": 0
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "borderBottomColor": "#BEBEBE",
+                                        "borderBottomStyle": "solid",
+                                        "borderBottomWidth": 1,
+                                        "overflowX": "hidden"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "underline"
+                                },
+                                "position": {
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column",
+                                  "justify": "center",
+                                  "style": {
+                                    "marginLeft": "0.5rem",
+                                    "marginRight": "0.5rem",
+                                    "overflow": "hidden",
+                                    "overflowX": "hidden",
+                                    "overflowY": "hidden"
+                                  }
+                                },
+                                "type": "ia.container.flex"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "props": {
+                                  "style": {
+                                    "color": "#4A4A4A",
+                                    "fontWeight": "600"
+                                  },
+                                  "text": "Example Pie"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "border"
+                                    },
+                                    "position": {
+                                      "basis": "1px",
+                                      "shrink": 0
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "borderBottomColor": "#BEBEBE",
+                                        "borderBottomStyle": "solid",
+                                        "borderBottomWidth": 1,
+                                        "overflowX": "hidden"
+                                      }
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "underline2"
+                                },
+                                "position": {
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column",
+                                  "justify": "center",
+                                  "style": {
+                                    "marginLeft": "0.5rem",
+                                    "marginRight": "0.5rem",
+                                    "overflow": "hidden",
+                                    "overflowX": "hidden",
+                                    "overflowY": "hidden"
+                                  }
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "Title"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "ApexCharts"
+                                },
+                                "propConfig": {
+                                  "props.options.labels": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "/root.custom.exampleData.donutChart.equipmentData"
+                                      },
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.series": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "/root.custom.exampleData.donutChart.timeData"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "options": {
+                                    "chart": {
+                                      "angleX": -90,
+                                      "offsetX": 0,
+                                      "offsetY": 10,
+                                      "type": "donut",
+                                      "width": "auto"
+                                    },
+                                    "colors": [
+                                      "#518682",
+                                      "#2F2F30",
+                                      "#D28240"
+                                    ],
+                                    "dataLabels": {
+                                      "background": {
+                                        "enabled": true,
+                                        "opacity": 0.5
+                                      },
+                                      "distributed": true,
+                                      "dropShadow": {
+                                        "blur": 1,
+                                        "color": "#000",
+                                        "enabled": true,
+                                        "left": 1,
+                                        "opacity": 1,
+                                        "right": 1,
+                                        "top": 1
+                                      },
+                                      "offsetX": 10,
+                                      "style": {
+                                        "colors": [
+                                          "#518682",
+                                          "#2F2F30",
+                                          "#D28240"
+                                        ],
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "8px"
+                                      }
+                                    },
+                                    "legend": {
+                                      "fontFamily": "Roboto",
+                                      "fontSize": "14px",
+                                      "offsetX": -15,
+                                      "offsetY": 20,
+                                      "show": false
+                                    },
+                                    "noData": {
+                                      "align": "center",
+                                      "style": {
+                                        "color": "grey",
+                                        "fontFamily": "Roboto",
+                                        "fontSize": "16px"
+                                      },
+                                      "text": "No Data To Show"
+                                    },
+                                    "plotOptions": {
+                                      "pie": {
+                                        "customScale": 1.5,
+                                        "endAngle": 90,
+                                        "offsetX": 5,
+                                        "offsetY": 20,
+                                        "startAngle": -90
+                                      }
+                                    },
+                                    "tooltip": {
+                                      "enabled": true,
+                                      "y": {
+                                        "formatter": "function(value) { return value + \" mins\"; }"
+                                      }
+                                    },
+                                    "tooltipFormat": "{category}: {value} mins"
+                                  },
+                                  "redraw": true,
+                                  "type": "donut"
+                                },
+                                "type": "embr.chart.apex-charts"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer"
+                            },
+                            "props": {
+                              "style": {
+                                "overflow": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "50%",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center",
+                          "style": {
+                            "classes": "Main/KpiBar/Card"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "equipmentChart"
+                            },
+                            "position": {
+                              "basis": "200px",
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "props.options.colors": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.display.colors"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.options.dataLabels.style.colors": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.display.colors"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.options.labels": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.exampleData.equipmentPie.equipmentData"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn []",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              },
+                              "props.series": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.exampleData.equipmentPie.timeData"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn []",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "options": {
+                                "chart": {
+                                  "angleX": -90,
+                                  "events": {
+                                    "animationEnd": false,
+                                    "beforeMount": false,
+                                    "beforeResetZoom": false,
+                                    "beforeZoom": false,
+                                    "brushScrolled": false,
+                                    "click": false,
+                                    "dataPointMouseEnter": false,
+                                    "dataPointMouseLeave": false,
+                                    "dataPointSelection": false,
+                                    "legendClick": false,
+                                    "markerClick": false,
+                                    "mounted": false,
+                                    "mouseLeave": false,
+                                    "mouseMove": false,
+                                    "scrolled": false,
+                                    "selection": false,
+                                    "updated": false,
+                                    "zoomed": false
+                                  },
+                                  "offsetX": 0,
+                                  "offsetY": 10,
+                                  "type": "donut",
+                                  "width": "auto"
+                                },
+                                "dataLabels": {
+                                  "background": {
+                                    "enabled": true,
+                                    "opacity": 0.5
+                                  },
+                                  "distributed": true,
+                                  "dropShadow": {
+                                    "blur": 1,
+                                    "color": "#000",
+                                    "enabled": true,
+                                    "left": 1,
+                                    "opacity": 1,
+                                    "right": 1,
+                                    "top": 1
+                                  },
+                                  "offsetX": "",
+                                  "style": {
+                                    "fontFamily": "Roboto",
+                                    "fontSize": "10px"
+                                  }
+                                },
+                                "legend": {
+                                  "fontFamily": "Roboto",
+                                  "fontSize": 14,
+                                  "offsetX": -15,
+                                  "offsetY": 20,
+                                  "show": false
+                                },
+                                "noData": {
+                                  "align": "center",
+                                  "style": {
+                                    "color": "grey",
+                                    "fontFamily": "Roboto",
+                                    "fontSize": 16
+                                  },
+                                  "text": "No Data To Show"
+                                },
+                                "plotOptions": {
+                                  "pie": {
+                                    "customScale": 1.5,
+                                    "endAngle": 90,
+                                    "offsetX": 5,
+                                    "offsetY": 40,
+                                    "startAngle": -90
+                                  }
+                                },
+                                "responsive": [
+                                  {
+                                    "breakpoint": 480,
+                                    "options": {
+                                      "chart": {
+                                        "width": 200
+                                      },
+                                      "legend": {
+                                        "position": "bottom"
+                                      }
+                                    }
+                                  }
+                                ],
+                                "tooltip": {
+                                  "enabled": true,
+                                  "onDatasetHover": {
+                                    "highlightDataSeries": true
+                                  },
+                                  "style": {
+                                    "fontFamily": "Roboto"
+                                  },
+                                  "y": {
+                                    "formatter": "function(value) {return value + \" mins\";}"
+                                  }
+                                }
+                              },
+                              "type": "donut"
+                            },
+                            "type": "kyvislabs.display.apexchart"
+                          }
+                        ],
+                        "meta": {
+                          "name": "EquipmentPie"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "struct": {
+                                  "hasData": "{/root.custom.display.hasData}",
+                                  "selectedEquip": "{/root.custom.filters.selectedEquip.unsId}"
+                                },
+                                "waitOnAll": true
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\thasData \u003d bool(value.get(\u0027hasData\u0027,False))\n\tequipment \u003d value.get(\u0027selectedEquip\u0027,None)\n\tdisplay \u003d False\n\tif hasData:\n\t\tif not equipment:\n\t\t\tdisplay \u003d True\n\treturn display",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "expr-struct"
+                            }
+                          },
+                          "props.style.borderRightStyle": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.filters"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tselectedLine \u003d value.get(\u0027selectedLine\u0027)\n\tselectedEquipment \u003d value.get(\u0027selectedEquip\u0027)\n\tselectedEType \u003d value.get(\u0027selectedEquipType\u0027)\n\tif selectedLine or selectedEType:\n\t\tif selectedEType:\n\t\t\tif \u0027Box\u0027 in str(selectedEType):\n\t\t\t\treturn False\n\t\tif selectedLine:\n\t\t\tlineName \u003d str(selectedLine.get(\u0027label\u0027))\n\t\t\tif not \u0027Box\u0027 in lineName:\n\t\t\t\treturn \u0027solid\u0027\n\t\t\telse:\n\t\t\t\treturn None\n\t\telse:\n\t\t\treturn \u0027solid\u0027\n\telse:\n\t\treturn \u0027solid\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "alignContent": "center",
+                          "justify": "center",
+                          "style": {
+                            "borderRightColor": "#C6C6C6",
+                            "borderRightWidth": 3,
+                            "classes": "Main/KpiBar/Card",
+                            "marginTop": 5,
+                            "overflow": "hidden",
+                            "overflowX": "hidden",
+                            "overflowY": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "150px",
+                      "shrink": 0
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "border"
+                                },
+                                "position": {
+                                  "basis": "1px",
+                                  "shrink": 0
+                                },
+                                "props": {
+                                  "style": {
+                                    "borderBottomColor": "#BEBEBE",
+                                    "borderBottomStyle": "solid",
+                                    "borderBottomWidth": 1,
+                                    "overflowX": "hidden"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "underline"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "justify": "center",
+                              "style": {
+                                "marginLeft": "0.5rem",
+                                "marginRight": "0.5rem",
+                                "overflow": "hidden",
+                                "overflowX": "hidden",
+                                "overflowY": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "color": "#4A4A4A",
+                                "fontWeight": "600"
+                              },
+                              "text": "Example Pareto"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "border"
+                                },
+                                "position": {
+                                  "basis": "1px",
+                                  "shrink": 0
+                                },
+                                "props": {
+                                  "style": {
+                                    "borderBottomColor": "#BEBEBE",
+                                    "borderBottomStyle": "solid",
+                                    "borderBottomWidth": 1,
+                                    "overflowX": "hidden"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "underline2"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "justify": "center",
+                              "style": {
+                                "marginLeft": "0.5rem",
+                                "marginRight": "0.5rem",
+                                "overflow": "hidden",
+                                "overflowX": "hidden",
+                                "overflowY": "hidden"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Title"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "ApexCharts"
+                        },
+                        "position": {
+                          "grow": 0.8,
+                          "shrink": 0.8
+                        },
+                        "props": {
+                          "options": {
+                            "chart": {
+                              "animations": {
+                                "enabled": false
+                              },
+                              "height": {
+                                "chart": {
+                                  "height": 100,
+                                  "margin": "0px",
+                                  "max-width": "500px",
+                                  "offsetY": -5,
+                                  "toolbar": {
+                                    "show": false
+                                  },
+                                  "type": "bar"
+                                },
+                                "dataLabels": {
+                                  "enabledOnSeries": [
+                                    0
+                                  ]
+                                },
+                                "fill": {
+                                  "opacity": 1
+                                },
+                                "legend": {
+                                  "show": false
+                                },
+                                "markers": {
+                                  "size": 0
+                                },
+                                "noData": {
+                                  "style": {
+                                    "color": "gray",
+                                    "fontFamily": "Roboto",
+                                    "fontSize": "18px"
+                                  },
+                                  "text": "No Data to Show"
+                                },
+                                "stroke": {
+                                  "width": 3
+                                },
+                                "tooltip": {
+                                  "fixed": {
+                                    "enabled": true,
+                                    "offsetX": -5,
+                                    "offsetY": 5,
+                                    "position": "\u0027topRight\u0027"
+                                  },
+                                  "shared": true
+                                },
+                                "xaxis": {
+                                  "labels": {
+                                    "show": false
+                                  },
+                                  "tooltip": {
+                                    "enabled": false
+                                  },
+                                  "type": "category"
+                                },
+                                "yaxis": [
+                                  {
+                                    "decimalsInFloat": 0,
+                                    "labels": {
+                                      "formatter": "function (value) {return value + \" mins\";}"
+                                    },
+                                    "opposite": false
+                                  },
+                                  {
+                                    "decimalsInFloat": 0,
+                                    "labels": {
+                                      "formatter": "function (value) {return value + \"%\";}"
+                                    },
+                                    "max": 100,
+                                    "min": 0,
+                                    "opposite": true,
+                                    "stepSize": 20,
+                                    "tickAmount": 5
+                                  },
+                                  {
+                                    "labels": {
+                                      "formatter": "function (value) {return value}"
+                                    },
+                                    "show": false
+                                  }
+                                ]
+                              },
+                              "margin": "0px",
+                              "max-width": "500px",
+                              "offsetY": -5,
+                              "toolbar": {
+                                "show": false
+                              },
+                              "type": "bar"
+                            },
+                            "dataLabels": {
+                              "enabledOnSeries": [
+                                0
+                              ]
+                            },
+                            "fill": {
+                              "opacity": 1
+                            },
+                            "legend": {
+                              "show": false
+                            },
+                            "markers": {
+                              "size": 0
+                            },
+                            "noData": {
+                              "style": {
+                                "color": "gray",
+                                "fontFamily": "Roboto",
+                                "fontSize": "18px"
+                              },
+                              "text": "No Data to Show"
+                            },
+                            "stroke": {
+                              "width": 3
+                            },
+                            "tooltip": {
+                              "fixed": {
+                                "enabled": true,
+                                "offsetX": -5,
+                                "offsetY": 5,
+                                "position": "\u0027topRight\u0027"
+                              },
+                              "shared": true
+                            },
+                            "xaxis": {
+                              "labels": {
+                                "show": false
+                              },
+                              "tooltip": {
+                                "enabled": false
+                              },
+                              "type": "category"
+                            },
+                            "yaxis": {}
+                          },
+                          "redraw": true,
+                          "series": [
+                            {
+                              "color": "#518682",
+                              "data": [
+                                {
+                                  "x": "Labeler Not Ready",
+                                  "y": 482
+                                },
+                                {
+                                  "x": "Syrup Too Low",
+                                  "y": 342
+                                },
+                                {
+                                  "x": "EP Elevator Safety",
+                                  "y": 227
+                                }
+                              ],
+                              "name": "Downtime (mins)",
+                              "type": "bar"
+                            },
+                            {
+                              "color": "#2F2F30",
+                              "data": [
+                                {
+                                  "x": "Labeler Not Ready",
+                                  "y": 45.9
+                                },
+                                {
+                                  "x": "Syrup Too Low",
+                                  "y": 78.4
+                                },
+                                {
+                                  "x": "EP Elevator Safety",
+                                  "y": 100
+                                }
+                              ],
+                              "name": "Percentage",
+                              "type": "line"
+                            },
+                            {
+                              "color": "#D28240",
+                              "data": [
+                                {
+                                  "x": "Labeler Not Ready",
+                                  "y": 4
+                                },
+                                {
+                                  "x": "Syrup Too Low",
+                                  "y": 64
+                                },
+                                {
+                                  "x": "EP Elevator Safety",
+                                  "y": 2
+                                }
+                              ],
+                              "name": "Occurances",
+                              "type": "value"
+                            }
+                          ],
+                          "type": "area"
+                        },
+                        "type": "embr.chart.apex-charts"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "classes": "Main/Body/Card"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Charts"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "border"
+                            },
+                            "position": {
+                              "basis": "1px",
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "borderBottomColor": "#BEBEBE",
+                                "borderBottomStyle": "solid",
+                                "borderBottomWidth": 1,
+                                "overflowX": "hidden"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "underline"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center",
+                          "style": {
+                            "marginLeft": "0.5rem",
+                            "marginRight": "0.5rem",
+                            "overflow": "hidden",
+                            "overflowX": "hidden",
+                            "overflowY": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#4A4A4A",
+                            "fontSize": "1.3rem",
+                            "fontWeight": "600"
+                          },
+                          "text": "Example Table"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "border"
+                            },
+                            "position": {
+                              "basis": "1px",
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "borderBottomColor": "#BEBEBE",
+                                "borderBottomStyle": "solid",
+                                "borderBottomWidth": 1,
+                                "overflowX": "hidden"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "underline2"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center",
+                          "style": {
+                            "marginLeft": "0.5rem",
+                            "marginRight": "0.5rem",
+                            "overflow": "hidden",
+                            "overflowX": "hidden",
+                            "overflowY": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Title"
+                    },
+                    "position": {
+                      "basis": "50px",
+                      "shrink": 0
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "Table"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.data": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.productionSchedule"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.emptyMessage.noData.text": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.filters.selectedLine.value"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif not value:\n\t\treturn \"Please select a line to continue\"\n\telse:\n\t\treturn \"No Production Orders Found for Time Range\"",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "columns": [
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "status",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Status"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "productionOrder",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Production Order"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "productDescription",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Material"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "expectedQuantity",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Target"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "outputCount",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Cases"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        },
+                        {
+                          "align": "center",
+                          "boolean": "checkbox",
+                          "dateFormat": "MM/DD/YYYY",
+                          "editable": false,
+                          "field": "isBreakOff",
+                          "filter": {
+                            "boolean": {
+                              "condition": ""
+                            },
+                            "date": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "enabled": false,
+                            "number": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "string": {
+                              "condition": "",
+                              "value": ""
+                            },
+                            "visible": "on-hover"
+                          },
+                          "footer": {
+                            "align": "center",
+                            "justify": "left",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": ""
+                          },
+                          "header": {
+                            "align": "center",
+                            "justify": "center",
+                            "style": {
+                              "classes": ""
+                            },
+                            "title": "Multiple Runs"
+                          },
+                          "justify": "center",
+                          "nullFormat": {
+                            "includeNullStrings": false,
+                            "nullFormatValue": "",
+                            "strict": false
+                          },
+                          "number": "value",
+                          "numberFormat": "0,0.##",
+                          "progressBar": {
+                            "bar": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "max": 100,
+                            "min": 0,
+                            "track": {
+                              "color": "",
+                              "style": {
+                                "classes": ""
+                              }
+                            },
+                            "value": {
+                              "enabled": true,
+                              "format": "0,0.##",
+                              "justify": "center",
+                              "style": {
+                                "classes": ""
+                              }
+                            }
+                          },
+                          "render": "auto",
+                          "resizable": true,
+                          "sort": "none",
+                          "sortable": true,
+                          "strictWidth": false,
+                          "style": {
+                            "classes": ""
+                          },
+                          "toggleSwitch": {
+                            "color": {
+                              "selected": "",
+                              "unselected": ""
+                            }
+                          },
+                          "viewParams": {},
+                          "viewPath": "",
+                          "visible": true,
+                          "width": ""
+                        }
+                      ],
+                      "emptyMessage": {
+                        "noData": {}
+                      },
+                      "filter": {
+                        "enabled": true
+                      },
+                      "pager": {
+                        "activeOption": 50,
+                        "initialOption": 50
+                      },
+                      "rows": {
+                        "subview": {
+                          "enabled": true,
+                          "viewParams": {
+                            "value": {
+                              "endTime": {
+                                "$": [
+                                  "ts",
+                                  0,
+                                  1742332382516
+                                ],
+                                "$ts": 1742325239190
+                              },
+                              "startTime": {
+                                "$": [
+                                  "ts",
+                                  0,
+                                  1742332382516
+                                ],
+                                "$ts": 1742320589947
+                              },
+                              "unsId": "9E67F176-E2B6-49EC-BFF9-895103A1CEF8"
+                            }
+                          },
+                          "viewPath": "Main/Production/Production Metrics/Components/OrderSubTable"
+                        }
+                      }
+                    },
+                    "type": "ia.display.table"
+                  }
+                ],
+                "meta": {
+                  "name": "Table"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.filters.selectedLine"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value:\n\t\tlineName \u003d str(value.get(\u0027label\u0027))\n\t\tif \u0027BIB\u0027 in lineName:\n\t\t\treturn True\n\t\telif \u0027Box\u0027 in lineName:\n\t\t\treturn False\n\telse:\n\t\treturn True",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Main/KpiBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "ChartsTable"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "display": {
+        "advancedToggle": true,
+        "colors": [
+          "#518682",
+          "#2F2F30",
+          "#D28240"
+        ],
+        "dataLoading": false,
+        "displayMTs": true,
+        "equipmentFilter": "",
+        "hasData": true,
+        "lastLoadDisplay": "2026-12-09 13:16:24",
+        "lastLoadTime": {
+          "$": [
+            "ts",
+            192,
+            1796853323189
+          ],
+          "$ts": 1796840184288
+        },
+        "loadingIconText": "Loading Downtime History Data. Please Wait...",
+        "selectToCont": false
+      },
+      "exampleData": {
+        "basicMetrics": {
+          "avgDuration": 9.9,
+          "unplannedHours": 32.1
+        },
+        "detailMetrics": {},
+        "donutChart": {
+          "colors": {},
+          "equipmentData": [
+            "BIB Line 4/Box Labeler A",
+            "BIB Line 3/Box Labeler B",
+            "Box Former Line 3/Box Former 1"
+          ],
+          "timeData": [
+            240,
+            240,
+            227
+          ],
+          "units": "mins"
+        },
+        "paretoTimeData": {
+          "countSeries": [
+            {
+              "x": "Labeler Not Ready",
+              "y": 4
+            },
+            {
+              "x": "Syrup Too Low",
+              "y": 64
+            },
+            {
+              "x": "EP Elevator Safety",
+              "y": 2
+            }
+          ],
+          "percentSeries": [
+            {
+              "x": "Labeler Not Ready",
+              "y": 45.9
+            },
+            {
+              "x": "Syrup Too Low",
+              "y": 78.4
+            },
+            {
+              "x": "EP Elevator Safety",
+              "y": 100
+            }
+          ],
+          "timeSeries": [
+            {
+              "x": "Labeler Not Ready",
+              "y": 482
+            },
+            {
+              "x": "Syrup Too Low",
+              "y": 342
+            },
+            {
+              "x": "EP Elevator Safety",
+              "y": 227
+            }
+          ]
+        },
+        "productPie": {
+          "productData": [
+            "CHERRY COKE  (5+1)5GA(18.9L)CDBB 1LS",
+            "UNBRAND SWEETENER FLV SHOT 5GA CDBB 1LS",
+            "COKE (5+1) 5GA(18.9LT)CDBB 1LS"
+          ],
+          "timeData": [
+            293,
+            272,
+            256
+          ]
+        }
+      },
+      "filterOptions": {},
+      "filters": {
+        "datetime": {
+          "endDateTime": {
+            "$": [
+              "ts",
+              192,
+              1796753135112
+            ],
+            "$ts": 1791581841127
+          },
+          "startDateTime": {
+            "$": [
+              "ts",
+              192,
+              1796753135112
+            ],
+            "$ts": 1791567441127
+          }
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

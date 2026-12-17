@@ -47,8 +47,8 @@
   },
   "props": {
     "defaultSize": {
-      "height": 199,
-      "width": 310
+      "height": 223,
+      "width": 288
     },
     "loading": {
       "mode": "blocking"
@@ -211,7 +211,8 @@
           "transitionSettings": {
             "duration": "1s",
             "timingFunction": "linear"
-          }
+          },
+          "useDefaultViewWidth": false
         },
         "type": "ia.display.viewcanvas"
       },
@@ -332,7 +333,6 @@
               "style": {
                 "overflow": "hidden"
               },
-              "useDefaultViewHeight": false,
               "useDefaultViewWidth": false
             },
             "type": "ia.display.flex-repeater"

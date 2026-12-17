@@ -1,0 +1,95 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ApexCharts"
+        },
+        "position": {
+          "basis": "100px",
+          "grow": 0.9,
+          "shrink": 0
+        },
+        "props": {
+          "options": {
+            "chart": {
+              "animations": {
+                "enabled": false
+              },
+              "fontFamily": "Arial",
+              "toolbar": {
+                "show": false
+              },
+              "zoom": {
+                "enabled": false
+              }
+            },
+            "dataLabels": {
+              "enabled": true,
+              "enabledOnSeries": [],
+              "style": {
+                "colors": []
+              }
+            },
+            "labels": [
+              "CDU Capacity",
+              "Flow vs. Design",
+              "UPS Load"
+            ],
+            "legend": {
+              "customLegendItems": [],
+              "labels": {
+                "colors": []
+              },
+              "offsetX": 35,
+              "offsetY": 15,
+              "position": "right",
+              "show": true
+            },
+            "plotOptions": {
+              "radialBar": {
+                "barLabels": {
+                  "enabled": true
+                },
+                "dataLabels": {
+                  "name": {
+                    "show": false
+                  },
+                  "show": false,
+                  "value": {
+                    "show": false
+                  }
+                },
+                "endAngle": 270,
+                "hollow": {
+                  "size": "15px"
+                },
+                "track": {
+                  "background": "#8080803D"
+                }
+              }
+            }
+          },
+          "redraw": true,
+          "series": [
+            44,
+            55,
+            67
+          ],
+          "type": "radialBar"
+        },
+        "type": "embr.chart.apex-charts"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

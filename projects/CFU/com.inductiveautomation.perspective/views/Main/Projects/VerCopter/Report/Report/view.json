@@ -1,0 +1,2055 @@
+{
+  "custom": {},
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"VerCopterReportStartUp\"\n\t)"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ScreenName"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Main/Header/WhiteHeaderText Main/Headings/Heading2"
+              },
+              "text": "VerCopter Report"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "DateTime"
+                },
+                "position": {
+                  "basis": "20px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lastUpdated"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Last Updated: {}\".format(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/Text/Base/baseFont Main/Text/BodyText/textSize12Gray",
+                    "color": "#EBEBEB",
+                    "fontSize": "10px",
+                    "overflowX": "hidden"
+                  },
+                  "textStyle": {
+                    "textAlign": "right"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "LastUpdated"
+            },
+            "position": {
+              "basis": "165px",
+              "display": false,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "marginLeft": "5px",
+                "marginRight": "5px",
+                "overflow": "hidden",
+                "overflowX": "hidden",
+                "overflowY": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "RefreshIcon"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "color": "#57584f",
+                  "path": "material/refresh",
+                  "style": {
+                    "borderBottomLeftRadius": 50,
+                    "borderBottomRightRadius": 50,
+                    "borderColor": "#c6c6c6",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 50,
+                    "borderTopRightRadius": 50,
+                    "borderWidth": "1px",
+                    "classes": "Header/RefreshHoverClickable"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "RefreshData"
+            },
+            "position": {
+              "basis": "30px",
+              "display": false,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "classes": "Main/Header/HeaderAlignment Main/Header/HeaderBackground",
+            "paddingLeft": "15px",
+            "paddingRight": "15px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "DateTimeLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Date \u0026 Time:",
+                              "textStyle": {
+                                "fontWeight": "400"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "DateTimeLabel"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "DatetimeInput",
+                          "tooltip": {
+                            "style": {
+                              "classes": "Headings/Heading_5 Text/Base/baseFont"
+                            },
+                            "text": "Expanding the time range may cause inability to render the ribbon charts."
+                          }
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.params.dateInputs.endDateTime": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.filters.datetime.endDateTime"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.params.dateInputs.startDateTime": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.filters.datetime.startDateTime"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "dateInputs": {
+                              "currentEvent": false,
+                              "dateInputType": "",
+                              "endDateTimeEnabled": true,
+                              "eventEndTime": "",
+                              "eventStartTime": "",
+                              "screenName": "VerCopterReport",
+                              "startDateTimeEnabled": true
+                            },
+                            "showCurrentShift": false,
+                            "showQuickRange": false
+                          },
+                          "path": "Main/Components/Datetime Input/DateRangeSelector"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "DateTime"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "flex-start",
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "SelectionLabel"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "text": "Helicopter:",
+                              "textStyle": {
+                                "fontWeight": "400"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "SelectionLabel"
+                        },
+                        "position": {
+                          "basis": "20px",
+                          "shrink": 0
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Dropdown"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "placeholder": {
+                                "text": "Select option..."
+                              }
+                            },
+                            "type": "ia.input.dropdown"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Dropdown"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "center"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "DropDown"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "20px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Filters"
+                },
+                "position": {
+                  "grow": 1,
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"VerCopterReportGetData\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Generate"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.enabled": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.filters.selectedLine.value"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/autorenew"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginRight": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Generate"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"VerCopterReportReset\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Reset"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/refresh"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Reset"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Buttons"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card",
+                    "marginLeft": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FilterBar"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "CardsWithIndicator"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.instances[0].cardTitle": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.healthIndex.cardTitle"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[0].cardUnits": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.healthIndex.cardUnits"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[0].cardValue": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.healthIndex.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[0].healthIndicator.actual": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.healthIndex.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[0].healthIndicator.target": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.healthIndex.target"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[1].cardTitle": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.availability.cardTitle"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[1].cardUnits": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.availability.cardUnits"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[1].cardValue": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.availability.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[1].healthIndicator.actual": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.availability.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[1].healthIndicator.target": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.availability.target"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[2].cardTitle": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.flightHours.cardTitle"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[2].cardUnits": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.flightHours.cardUnits"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[2].cardValue": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.flightHours.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[2].healthIndicator.actual": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.flightHours.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[2].healthIndicator.target": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.flightHours.target"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[3].cardTitle": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.fuelBurn.cardTitle"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[3].cardUnits": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.fuelBurn.cardUnits"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[3].cardValue": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.fuelBurn.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[3].healthIndicator.actual": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.fuelBurn.cardValue"
+                          },
+                          "type": "property"
+                        }
+                      },
+                      "props.instances[3].healthIndicator.target": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.KPIs.fuelBurn.target"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "elementPosition": {
+                        "basis": 200
+                      },
+                      "instances": [
+                        {
+                          "healthIndicator": {
+                            "badRange": 20,
+                            "displayTarget": "",
+                            "displayTitle": "",
+                            "flipBar": false,
+                            "goodRange": 10,
+                            "normalizeData": false,
+                            "okayRange": 20
+                          },
+                          "instancePosition": {
+                            "grow": 1
+                          },
+                          "instanceStyle": {
+                            "classes": "Main/Body/Card"
+                          },
+                          "rightBorder": false
+                        },
+                        {
+                          "healthIndicator": {
+                            "badRange": 45,
+                            "displayTarget": "",
+                            "displayTitle": "",
+                            "flipBar": false,
+                            "goodRange": 10,
+                            "normalizeData": false,
+                            "okayRange": 45
+                          },
+                          "instancePosition": {
+                            "grow": 1
+                          },
+                          "instanceStyle": {
+                            "classes": "Main/KpiBar/CardEnd"
+                          },
+                          "rightBorder": false
+                        },
+                        {
+                          "healthIndicator": {
+                            "badRange": 90,
+                            "displayTarget": 90,
+                            "displayTitle": "Max",
+                            "flipBar": true,
+                            "goodRange": 90,
+                            "normalizeData": true,
+                            "okayRange": 90
+                          },
+                          "instancePosition": {
+                            "grow": 1
+                          },
+                          "instanceStyle": {
+                            "classes": "Main/KpiBar/CardEnd"
+                          },
+                          "rightBorder": false
+                        },
+                        {
+                          "healthIndicator": {
+                            "badRange": 300,
+                            "displayTarget": "",
+                            "displayTitle": "",
+                            "flipBar": true,
+                            "goodRange": 400,
+                            "normalizeData": true,
+                            "okayRange": 300
+                          },
+                          "instancePosition": {
+                            "grow": 1
+                          },
+                          "instanceStyle": {
+                            "classes": "Main/KpiBar/CardEnd"
+                          },
+                          "rightBorder": false
+                        }
+                      ],
+                      "path": "Main/Templates/CardWithIndicator",
+                      "useDefaultViewHeight": false,
+                      "useDefaultViewWidth": false
+                    },
+                    "type": "ia.display.flex-repeater"
+                  }
+                ],
+                "meta": {
+                  "name": "Cards"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "TitleText"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "style": {
+                            "marginLeft": "10px"
+                          },
+                          "text": "Alarms",
+                          "textStyle": {
+                            "textDecoration": "underline"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CardTitle"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "textTransform": "uppercase"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Value"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.alarms.total"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn \"-\"",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "alignVertical": "top",
+                              "style": {
+                                "marginRight": "5px"
+                              },
+                              "textStyle": {
+                                "fontSize": "45px",
+                                "fontWeight": "bold"
+                              }
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "AlarmValue"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "justify": "flex-end"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Units"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "alignVertical": "bottom",
+                              "text": "total"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "AlarmUnits"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "paddingBottom": 5
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "ValueUnits"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "justify": "center",
+                      "style": {
+                        "marginTop": 0,
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexRepeater"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.instances[1].priorityColor": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.healthColors.red"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.instances[2].priorityColor": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.healthColors.yellow"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.instances[3].priorityColor": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.healthColors.green"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "instances": [
+                            {
+                              "alarmColor": "orange",
+                              "alarmCount": 0,
+                              "alarmPriority": "Crit",
+                              "icon": "material/warning",
+                              "instancePosition": {},
+                              "instanceStyle": {
+                                "classes": ""
+                              },
+                              "priorityColor": "orange",
+                              "showBar": true
+                            },
+                            {
+                              "alarmColor": "",
+                              "alarmCount": 0,
+                              "alarmPriority": "High",
+                              "icon": "material/lens",
+                              "instancePosition": {},
+                              "instanceStyle": {
+                                "classes": ""
+                              },
+                              "showBar": true
+                            },
+                            {
+                              "alarmColor": "",
+                              "alarmCount": 1,
+                              "alarmPriority": "Med",
+                              "icon": "material/lens",
+                              "instancePosition": {},
+                              "instanceStyle": {
+                                "classes": ""
+                              },
+                              "showBar": true
+                            },
+                            {
+                              "alarmColor": "",
+                              "alarmCount": 1,
+                              "alarmPriority": "Low",
+                              "icon": "material/lens",
+                              "instancePosition": {},
+                              "instanceStyle": {
+                                "classes": ""
+                              },
+                              "showBar": true
+                            },
+                            {
+                              "alarmColor": "",
+                              "alarmCount": 4,
+                              "alarmPriority": "Diag",
+                              "icon": "material/info",
+                              "instancePosition": {},
+                              "instanceStyle": {
+                                "classes": ""
+                              },
+                              "priorityColor": "",
+                              "showBar": false
+                            }
+                          ],
+                          "path": "Main/Templates/AlarmIndicator",
+                          "useDefaultViewWidth": false
+                        },
+                        "type": "ia.display.flex-repeater"
+                      }
+                    ],
+                    "meta": {
+                      "name": "AlarmPriorities"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "AlarmInfos"
+                },
+                "position": {
+                  "basis": "420px",
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "classes": "Main/KpiBar/CardEnd",
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "KPIs"
+            },
+            "position": {
+              "basis": "130px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ChartTitle"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Component Health Index",
+                          "textStyle": {
+                            "fontWeight": "bolder"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "ChartSubTitle"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "0-100, higher is better",
+                          "textStyle": {
+                            "color": "grey",
+                            "fontSize": "14px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Title"
+                    },
+                    "position": {
+                      "basis": "20px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "justify": "flex-end"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ComponentHealth"
+                        },
+                        "position": {
+                          "grow": 0.9,
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.options.xaxis.categories": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.radarChart.componentNames"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.series[0]": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.radarChart.selectedCopter"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.series[1]": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.radarChart.entireFleet"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "options": {
+                            "chart": {
+                              "animations": {
+                                "enabled": false
+                              },
+                              "fontFamily": "Arial",
+                              "toolbar": {
+                                "show": false
+                              },
+                              "zoom": {
+                                "enabled": false
+                              }
+                            },
+                            "legend": {
+                              "customLegendItems": [],
+                              "fontFamily": "Arial",
+                              "fontSize": "14px",
+                              "fontWeight": 500,
+                              "labels": {
+                                "colors": []
+                              },
+                              "offsetY": 5,
+                              "show": true
+                            },
+                            "plotOptions": {
+                              "radar": {
+                                "offsetY": 10,
+                                "polygons": {
+                                  "connectorColors": "#cbd5e1",
+                                  "strokeColors": "#cbd5e1"
+                                }
+                              }
+                            },
+                            "xaxis": {
+                              "labels": {
+                                "style": {
+                                  "colors": [
+                                    "#2E3155",
+                                    "#2E3155",
+                                    "#2E3155",
+                                    "#2E3155",
+                                    "#2E3155",
+                                    "#2E3155",
+                                    "#2E3155"
+                                  ],
+                                  "fontFamily": "Arial",
+                                  "fontSize": "14px",
+                                  "fontWeight": 500
+                                }
+                              }
+                            },
+                            "yaxis": {
+                              "labels": {
+                                "style": {
+                                  "colors": "#000000",
+                                  "fontFamily": "Arial",
+                                  "fontSize": "12px"
+                                }
+                              },
+                              "max": 100,
+                              "min": 50,
+                              "stepSize": 10
+                            }
+                          },
+                          "redraw": true,
+                          "series": [
+                            null,
+                            null
+                          ],
+                          "style": {
+                            "overflow": "hidden"
+                          },
+                          "type": "radar"
+                        },
+                        "type": "embr.chart.apex-charts"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Chart"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "RadarChart"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Main/Body/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ChartTitle"
+                        },
+                        "position": {
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Efficiency vs. Target",
+                          "textStyle": {
+                            "fontWeight": "bolder"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "ChartSubTitle"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "per component",
+                          "textStyle": {
+                            "color": "grey",
+                            "fontSize": "14px"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Title"
+                    },
+                    "position": {
+                      "basis": "20px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "justify": "flex-end"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "key": "Component Health Index"
+                        },
+                        "meta": {
+                          "name": "ComponentHealth"
+                        },
+                        "position": {
+                          "grow": 0.9,
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.options.legend.markers.fillColors[0]": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.targetSettings.strokeColor"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.options.legend.markers.fillColors[1]": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.healthColors.green"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.options.legend.markers.fillColors[2]": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.healthColors.yellow"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.series[0].data": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.efficiencyChart.componentData"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "options": {
+                            "chart": {
+                              "animations": {
+                                "enabled": false
+                              },
+                              "fontFamily": "Arial",
+                              "toolbar": {
+                                "show": false
+                              }
+                            },
+                            "dataLabels": {
+                              "background": {
+                                "borderColor": "grey",
+                                "enabled": true
+                              },
+                              "distributed": false,
+                              "enabled": true,
+                              "formatter": "(val) \u003d\u003e {       return val + \u0027%\u0027     }",
+                              "offsetX": -50,
+                              "style": {
+                                "colors": []
+                              },
+                              "textAnchor": "middle"
+                            },
+                            "grid": {
+                              "borderColor": "#cbd5e1",
+                              "column": {
+                                "colors": []
+                              },
+                              "row": {
+                                "colors": []
+                              }
+                            },
+                            "legend": {
+                              "customLegendItems": [
+                                "Target",
+                                "On Target",
+                                "Off Target"
+                              ],
+                              "markers": {
+                                "fillColors": [
+                                  null,
+                                  null,
+                                  null
+                                ],
+                                "shape": [
+                                  "line",
+                                  "dot"
+                                ],
+                                "strokeWidth": 2.5
+                              },
+                              "position": "bottom",
+                              "show": true,
+                              "showForSingleSeries": true
+                            },
+                            "plotOptions": {
+                              "bar": {
+                                "barHeight": "50%",
+                                "columnWidth": "50%",
+                                "horizontal": true
+                              }
+                            },
+                            "xaxis": {
+                              "max": 100,
+                              "min": 0
+                            },
+                            "yaxis": {
+                              "stepSize": 20
+                            }
+                          },
+                          "redraw": true,
+                          "series": [
+                            {
+                              "name": "Efficiency"
+                            }
+                          ],
+                          "style": {
+                            "overflow": "hidden"
+                          },
+                          "type": "bar"
+                        },
+                        "type": "embr.chart.apex-charts"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Chart"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "BarChart"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Main/Body/Card",
+                    "marginLeft": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Charts"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "KPIs": {
+        "availability": {
+          "cardTitle": "Availability",
+          "cardUnits": "%",
+          "cardValue": 94,
+          "target": 90
+        },
+        "flightHours": {
+          "cardTitle": "Flight Hours",
+          "cardUnits": "hrs",
+          "cardValue": 86.4,
+          "target": 90
+        },
+        "fuelBurn": {
+          "cardTitle": "Fuel Burn",
+          "cardUnits": "lb/hr",
+          "cardValue": 410,
+          "target": 400
+        },
+        "healthIndex": {
+          "cardTitle": "Health Index",
+          "cardUnits": "/100",
+          "cardValue": 85,
+          "target": 80
+        }
+      },
+      "alarms": {
+        "critical": 0,
+        "diagnostic": 4,
+        "high": 0,
+        "low": 1,
+        "medium": 1,
+        "total": 6
+      },
+      "display": {
+        "healthColors": {
+          "green": "#419C2F",
+          "red": "#EA343A",
+          "yellow": "#d9ac10"
+        },
+        "lastLoadTime": {
+          "$": [
+            "ts",
+            192,
+            1797264674449
+          ],
+          "$ts": 1797264674449
+        },
+        "targetSettings": {
+          "strokeColor": "#323232",
+          "strokeDashArray": 2
+        }
+      },
+      "efficiencyChart": {
+        "componentData": [
+          {
+            "goals": [
+              {
+                "name": "Target",
+                "strokeWidth": 2
+              }
+            ]
+          },
+          {
+            "goals": [
+              {
+                "name": "Target",
+                "strokeWidth": 2
+              }
+            ]
+          },
+          {
+            "goals": [
+              {
+                "name": "Target",
+                "strokeWidth": 2
+              }
+            ]
+          },
+          {
+            "goals": [
+              {
+                "name": "Target",
+                "strokeWidth": 2
+              }
+            ]
+          },
+          {
+            "goals": [
+              {
+                "name": "Target",
+                "strokeWidth": 2
+              }
+            ]
+          },
+          {
+            "goals": [
+              {
+                "name": "Target",
+                "strokeWidth": 2
+              }
+            ]
+          },
+          {
+            "goals": [
+              {
+                "name": "Target",
+                "strokeWidth": 2
+              }
+            ]
+          }
+        ],
+        "componentValues": {
+          "Airframe": {
+            "actual": 71,
+            "index": 5,
+            "name": "Airframe",
+            "target": 65
+          },
+          "Fuselage": {
+            "actual": 89,
+            "index": 4,
+            "name": "Fueslage",
+            "target": 85
+          },
+          "LandingGear": {
+            "actual": 92,
+            "index": 6,
+            "name": "Landing Gear",
+            "target": 90
+          },
+          "MainRotor": {
+            "actual": 75,
+            "index": 0,
+            "name": "Main Rotor",
+            "target": 80
+          },
+          "Powerplant": {
+            "actual": 84,
+            "index": 3,
+            "name": "Power Plant",
+            "target": 85
+          },
+          "TailRotor": {
+            "actual": 80,
+            "index": 1,
+            "name": "Tail Rotor",
+            "target": 85
+          },
+          "Transmission": {
+            "actual": 99,
+            "index": 2,
+            "name": "Transmission",
+            "target": 98
+          }
+        }
+      },
+      "filterOptions": {},
+      "filters": {
+        "datetime": {
+          "endDateTime": {
+            "$": [
+              "ts",
+              192,
+              1797264674449
+            ],
+            "$ts": 1797264674449
+          },
+          "startDateTime": {
+            "$": [
+              "ts",
+              192,
+              1797264674449
+            ],
+            "$ts": 1794672674449
+          }
+        }
+      },
+      "radarChart": {
+        "componentNames": [
+          "Main Rotor",
+          "Tail Rotor",
+          "Transmission",
+          "Powerplant",
+          "Fuselage",
+          "Airframe",
+          "Landing Gear"
+        ],
+        "entireFleet": {
+          "color": "grey",
+          "data": [
+            97,
+            88,
+            80,
+            98,
+            99,
+            90,
+            79
+          ],
+          "name": "Fleet Average"
+        },
+        "selectedCopter": {
+          "data": [
+            99,
+            87,
+            82,
+            97,
+            100,
+            88,
+            60
+          ],
+          "name": "Health"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.efficiencyChart.componentData[0].fillColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.MainRotor"
+          },
+          "transforms": [
+            {
+              "code": "\tif value.get(\u0027actual\u0027):\n\t\tactual \u003d float(value.get(\u0027actual\u0027))\n\t\ttarget \u003d float(value.get(\u0027target\u0027))\n\t\tif actual \u003e\u003d target:\n\t\t\treturn self.custom.display.healthColors.green\n\t\telif actual \u003c target:\n\t\t\treturn self.custom.display.healthColors.yellow\n\t\telse:\n\t\t\treturn \u0027#e0e0e0\u0027\n\t\t",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[0].goals[0].strokeColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeColor"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[0].goals[0].strokeDashArray": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeDashArray"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[0].goals[0].value": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.MainRotor.target"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[0].x": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.MainRotor.name"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[0].y": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.MainRotor.actual"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[1].fillColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.TailRotor"
+          },
+          "transforms": [
+            {
+              "code": "\tif value.get(\u0027actual\u0027):\n\t\tactual \u003d float(value.get(\u0027actual\u0027))\n\t\ttarget \u003d float(value.get(\u0027target\u0027))\n\t\tif actual \u003e\u003d target:\n\t\t\treturn self.custom.display.healthColors.green\n\t\telif actual \u003c target:\n\t\t\treturn self.custom.display.healthColors.yellow\n\t\telse:\n\t\t\treturn \u0027#e0e0e0\u0027\n\t\t",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[1].goals[0].strokeColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeColor"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[1].goals[0].strokeDashArray": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeDashArray"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[1].goals[0].value": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.TailRotor.target"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[1].x": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.TailRotor.name"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[1].y": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.TailRotor.actual"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[2].fillColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Transmission"
+          },
+          "transforms": [
+            {
+              "code": "\tif value.get(\u0027actual\u0027):\n\t\tactual \u003d float(value.get(\u0027actual\u0027))\n\t\ttarget \u003d float(value.get(\u0027target\u0027))\n\t\tif actual \u003e\u003d target:\n\t\t\treturn self.custom.display.healthColors.green\n\t\telif actual \u003c target:\n\t\t\treturn self.custom.display.healthColors.yellow\n\t\telse:\n\t\t\treturn \u0027#e0e0e0\u0027\n\t\t",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[2].goals[0].strokeColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeColor"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[2].goals[0].strokeDashArray": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeDashArray"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[2].goals[0].value": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Transmission.target"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[2].x": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Transmission.name"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[2].y": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Transmission.actual"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[3].fillColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Powerplant"
+          },
+          "transforms": [
+            {
+              "code": "\tif value.get(\u0027actual\u0027):\n\t\tactual \u003d float(value.get(\u0027actual\u0027))\n\t\ttarget \u003d float(value.get(\u0027target\u0027))\n\t\tif actual \u003e\u003d target:\n\t\t\treturn self.custom.display.healthColors.green\n\t\telif actual \u003c target:\n\t\t\treturn self.custom.display.healthColors.yellow\n\t\telse:\n\t\t\treturn \u0027#e0e0e0\u0027\n\t\t",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[3].goals[0].strokeColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeColor"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[3].goals[0].strokeDashArray": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeDashArray"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[3].goals[0].value": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Powerplant.target"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[3].x": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Powerplant.name"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[3].y": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Powerplant.actual"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[4].fillColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Fuselage"
+          },
+          "transforms": [
+            {
+              "code": "\tif value.get(\u0027actual\u0027):\n\t\tactual \u003d float(value.get(\u0027actual\u0027))\n\t\ttarget \u003d float(value.get(\u0027target\u0027))\n\t\tif actual \u003e\u003d target:\n\t\t\treturn self.custom.display.healthColors.green\n\t\telif actual \u003c target:\n\t\t\treturn self.custom.display.healthColors.yellow\n\t\telse:\n\t\t\treturn \u0027#e0e0e0\u0027",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[4].goals[0].strokeColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeColor"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[4].goals[0].strokeDashArray": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeDashArray"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[4].goals[0].value": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Fuselage.target"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[4].x": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Fuselage.name"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[4].y": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Fuselage.actual"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[5].fillColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Airframe"
+          },
+          "transforms": [
+            {
+              "code": "\tif value.get(\u0027actual\u0027):\n\t\tactual \u003d float(value.get(\u0027actual\u0027))\n\t\ttarget \u003d float(value.get(\u0027target\u0027))\n\t\tif actual \u003e\u003d target:\n\t\t\treturn self.custom.display.healthColors.green\n\t\telif actual \u003c target:\n\t\t\treturn self.custom.display.healthColors.yellow\n\t\telse:\n\t\t\treturn \u0027#e0e0e0\u0027",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[5].goals[0].strokeColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeColor"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[5].goals[0].strokeDashArray": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeDashArray"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[5].goals[0].value": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Airframe.target"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[5].x": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Airframe.name"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[5].y": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.Airframe.actual"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[6].fillColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.LandingGear"
+          },
+          "transforms": [
+            {
+              "code": "\tif value.get(\u0027actual\u0027):\n\t\tactual \u003d float(value.get(\u0027actual\u0027))\n\t\ttarget \u003d float(value.get(\u0027target\u0027))\n\t\tif actual \u003e\u003d target:\n\t\t\treturn self.custom.display.healthColors.green\n\t\telif actual \u003c target:\n\t\t\treturn self.custom.display.healthColors.yellow\n\t\telse:\n\t\t\treturn \u0027#e0e0e0\u0027",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[6].goals[0].strokeColor": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeColor"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[6].goals[0].strokeDashArray": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.targetSettings.strokeDashArray"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[6].goals[0].value": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.LandingGear.target"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[6].x": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.LandingGear.name"
+          },
+          "type": "property"
+        }
+      },
+      "custom.efficiencyChart.componentData[6].y": {
+        "binding": {
+          "config": {
+            "path": "this.custom.efficiencyChart.componentValues.LandingGear.actual"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "VerCopterReportStartUp",
+          "pageScope": true,
+          "script": "\t\u0027\u0027\u0027\n\tPurpose: This script runs when the screen starts up\n\tAuthor: MO\n\tDate Created: 12/11/2026\n\t\u0027\u0027\u0027\n\t#Loading the last month time as a sample start and end time for data\n\tendDateTime \u003d system.date.now()\n\tstartDateTime \u003d system.date.addMonths(endDateTime, -1)\n\t#Passing these times to the root filter dict items\n\tself.custom.filters.datetime.startDateTime \u003d startDateTime\n\tself.custom.filters.datetime.endDateTime \u003d endDateTime\n\tself.custom.display.lastLoadTime \u003d endDateTime",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "VerCopterReportGetData",
+          "pageScope": true,
+          "script": "\t# implement your handler here\n\tpass",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "VerCopterReportReset",
+          "pageScope": true,
+          "script": "\t# implement your handler here\n\tpass",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

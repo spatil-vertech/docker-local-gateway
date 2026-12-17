@@ -1,0 +1,175 @@
+{
+  "custom": {
+    "chartColors": [
+      "#518682",
+      "#2F2F30",
+      "#D28240",
+      "#d1d646",
+      "#8A6F77"
+    ]
+  },
+  "params": {
+    "gaugeColor": "#518682",
+    "gaugeTitle": "CPU",
+    "gaugeValue": 55
+  },
+  "propConfig": {
+    "custom.chartColors": {
+      "persistent": true
+    },
+    "params.gaugeColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.gaugeTitle": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.gaugeValue": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 133,
+      "width": 140
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "radialBar"
+            },
+            "position": {
+              "basis": "140px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.options.colors[0]": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.gaugeColor"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.options.labels[0]": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.gaugeTitle"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.series[0]": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.gaugeValue"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": {
+                "chart": {
+                  "animations": {
+                    "enabled": false
+                  },
+                  "fontFamily": "Arial",
+                  "offsetY": -10,
+                  "toolbar": {
+                    "show": false
+                  },
+                  "type": "radialBar",
+                  "zoom": {
+                    "enabled": false
+                  }
+                },
+                "colors": [
+                  null
+                ],
+                "fill": {
+                  "gradient": {
+                    "inverseColors": false,
+                    "opacityFrom": 1,
+                    "opacityTo": 1,
+                    "shade": "dark",
+                    "shadeIntensity": 0.15,
+                    "stops": [
+                      0,
+                      50,
+                      65,
+                      91
+                    ]
+                  },
+                  "type": "gradient"
+                },
+                "labels": [
+                  null
+                ],
+                "plotOptions": {
+                  "radialBar": {
+                    "dataLabels": {
+                      "name": {
+                        "color": "#000000",
+                        "fontFamily": "Arial",
+                        "fontSize": "14px",
+                        "offsetY": 60
+                      },
+                      "value": {
+                        "fontSize": "18px",
+                        "formatter": "(value) \u003d\u003e value + \u0027%\u0027",
+                        "offsetY": -10
+                      }
+                    },
+                    "endAngle": 135,
+                    "offsetY": 5,
+                    "startAngle": -135,
+                    "track": {
+                      "background": "#80808038"
+                    }
+                  }
+                },
+                "stroke": {
+                  "dashArray": 3
+                }
+              },
+              "redraw": true,
+              "series": [
+                null
+              ],
+              "type": "radialBar"
+            },
+            "type": "embr.chart.apex-charts"
+          }
+        ],
+        "meta": {
+          "name": "Gauge"
+        },
+        "position": {
+          "basis": "150px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

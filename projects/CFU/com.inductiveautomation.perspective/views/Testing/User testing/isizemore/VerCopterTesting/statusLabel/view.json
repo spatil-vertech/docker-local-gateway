@@ -1,0 +1,170 @@
+{
+  "custom": {},
+  "params": {
+    "state": "Normal"
+  },
+  "propConfig": {
+    "params.state": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 74
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "MoreLetters_0"
+        },
+        "position": {
+          "basis": "77px"
+        },
+        "propConfig": {
+          "props.elements[2].text": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.state"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [],
+              "name": "group",
+              "type": "group"
+            },
+            {
+              "fill": {
+                "paint": "#00D900"
+              },
+              "height": "29.399999618530273",
+              "name": "rect",
+              "rx": 10,
+              "stroke": {
+                "opacity": 0.27000001072883606,
+                "paint": "#000000",
+                "width": "1px"
+              },
+              "type": "rect",
+              "width": "65.19999694824219",
+              "x": "0",
+              "y": "0"
+            },
+            {
+              "fill": {
+                "opacity": "",
+                "paint": "#223631"
+              },
+              "fontSize": "12px",
+              "name": "Normal",
+              "type": "text",
+              "x": "10.859999656677246",
+              "y": "18"
+            }
+          ]
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "meta": {
+          "name": "Drawing"
+        },
+        "position": {
+          "align": "flex-start",
+          "basis": "35px",
+          "display": false
+        },
+        "propConfig": {
+          "props.elements[1].elements[0].text": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.state"
+              },
+              "type": "property"
+            }
+          },
+          "props.elements[1].elements[1].text": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.state"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "fill": {
+                "paint": "#00D900"
+              },
+              "height": "29.399999618530273",
+              "name": "rect",
+              "rx": 10,
+              "stroke": {
+                "opacity": 0.27000001072883606,
+                "paint": "#000000",
+                "width": "1px"
+              },
+              "type": "rect",
+              "width": "68.19999694824219",
+              "x": "0",
+              "y": "1"
+            },
+            {
+              "elements": [
+                {
+                  "fill": {
+                    "opacity": "",
+                    "paint": "#223631"
+                  },
+                  "fontSize": "12px",
+                  "name": "Clear",
+                  "type": "text",
+                  "x": "19.46210289001465",
+                  "y": "19.850006103515625"
+                }
+              ],
+              "name": "group",
+              "type": "group"
+            }
+          ]
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.state": {
+        "binding": {
+          "config": {
+            "path": "view.params.state"
+          },
+          "type": "property"
+        },
+        "onChange": {
+          "enabled": null,
+          "script": "\t#script for if the word is 6+ letters \n\t#normal or warning\n\tif currentValue.value \u003d\u003d \"Normal\" or currentValue.value \u003d\u003d \"Warning\":\n\t\tself.getChild(\"Drawing\").position.display \u003d False\n\t\tself.getChild(\"MoreLetters_0\").position.display \u003d True\n\telse:\n\t\tself.getChild(\"Drawing\").position.display \u003d True\n\t\tself.getChild(\"MoreLetters_0\").position.display \u003d False"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 796,
+      "width": 1220
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "TabContainer"
+        },
+        "position": {
+          "basis": "796px"
+        },
+        "props": {
+          "tabs": [
+            "testing"
+          ]
+        },
+        "type": "ia.container.tab"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

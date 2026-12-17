@@ -1,0 +1,174 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 720,
+      "width": 1000
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Card/header",
+                "fontWeight": "600",
+                "textAlign": "center"
+              },
+              "text": "Dashboard Help"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "border-bottom": "1px solid #D4D4D4",
+            "classes": "card/header",
+            "marginBottom": "0.5rem"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.openPopup(\n\t\t\"videoPopup\",\n\t\t\"Dashboards/Popups/videoPopup\",\n\t\tparams\u003d{\n\t\t\t\"title\": \"Downtime Dashboard\",\n\t\t\t\"videoLink\": \"{}/system/webdev/Application/line_loss_dashboard.mp4\".format(self.session.props.gateway.address)\n\t\t}\n\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "text": "Show Video"
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "videoButton"
+            },
+            "position": {
+              "basis": "45px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "flex-end",
+              "direction": "column",
+              "style": {
+                "marginBottom": "0.5rem"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Markdown"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "source": "The **Line Loss Dashboard** provides insights into production performance and losses, including OEE (Overall Equipment Effectiveness), downtime, and specific loss events. Here\u0027s a quick guide to using the dashboard.\n\n## Filters and Date Range\n- **Start/End Date**: Set the time range for the data.\n- **Line**: Select the production line.\n- **Minor Stops/Sec \u0026 Slow Cycles**: Adjust parameters for minor stops and slow cycles.\n- **Submit**: Apply the filters to refresh the data.\n\n## Key Metrics\n- **Unplanned DT** - Unplanned Downtime (Minutes)\n- **Planned DT** - Planned Downtime (Minutes)\n- **OEE** - Overall Equipment Effectiveness\n- **Availability** - The percentage of time that the equipment is available to run during the scheduled production time.\n- **Performance** - The percentage of time that the equipment is running at the standard rate during the scheduled production time.\n- **Quality** - The percentage of good parts to total parts produced by the equipment during the scheduled production time.\n- **USLE (Unconstrained System Loss Efficiency)**: A comparison of actual number of cases produced to the theoretical number of cases that could have been produced without any constraints\n\n## Calculations\n- **Planned Production Time** \u003d  Summation of Production Order Minutes  - Planned Downtime\n- **Actual Production Time** \u003d Summation of Minutes Spent in Production Mode\n- **Expected Count** \u003d Actual Production Time * Standard Rate\n- **Planned Count** \u003d Planned Production Time * Standard Rate\n- **Good Count** \u003d Total Count - Defective Count\n- **Availability** \u003d (Actual Production Time / Planned Production Time) * 100\n- **Performance** \u003d (Good Count / Expected Count) * 100\n- **Quality** \u003d (Good Count / Total Count) * 100\n- **OEE** \u003d Availability * * Performance * * Quality\n- **USLE**: (Good Count / Planned Count) * 100\n- **Uptime**: Planned Production Time - Unplanned Downtime\n- **Downtime**: Summation of Unplanned Downtime\n- **Slow Cycle Minutes**: Summation of Minutes Producing Less than the Line\u0027s Standard Rate\n- **Regular Cycle Minutes**: Summation of Minutes Producing At or Above the Line\u0027s Standard Rate\n\n## Key Sections\n\n### Summary\n- **Cases**: Shows cases produced and cases behind.\n- **Downtime**: Visual breakdown of uptime vs downtime.\n- **Speed**: Displays slow cycle time.\n\n### OEE\n- **OEE**: Overall Equipment Effectiveness.\n- **Availability, Performance, Quality**: Breakdown of key metrics.\n\n### Machine Centers\n- **Downtime Bar Chart**: Shows downtime per machine and its percentage impact.\n\n### Loss Events Table\n- Lists events with details such as **Loss Type**, **Product Order**, **Cases Lost**, **Time Lost**, and **Loss Reason**.\n- **Filter and Sort**: Use the search bar or sort columns to narrow down results.\n\n## Actions\n- **Download**: Export data for analysis.\n- **Last Updated**: Timestamp shows the most recent data refresh.\n\n### Quick Tips:\n1. **Set Filters**: Select date range, line, and adjust stop/cycle parameters.\n2. **Analyze**: Review **OEE**, **Downtime**, and **Machine Center** charts for performance insights.\n3. **Investigate**: Use the **Loss Events Table** to explore detailed loss events.\n4. **Export**: Download data for external review.",
+              "style": {
+                "paddingBottom": "20px"
+              }
+            },
+            "type": "ia.display.markdown"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginBottom": "0.5rem"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup(\"\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Close"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "--cc-red"
+              },
+              "text": "Close"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Cards/Card Text/Base/baseFont"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

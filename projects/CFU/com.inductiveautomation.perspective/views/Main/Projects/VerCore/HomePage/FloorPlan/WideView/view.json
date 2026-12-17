@@ -1,0 +1,71 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 700,
+      "width": 1000
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "DataHall1Kpis"
+        },
+        "position": {
+          "basis": "350px",
+          "display": false
+        },
+        "props": {
+          "params": {
+            "dataHallPath": "[DataCenterDemo]Exchange/DataCenterDemo/Site1/DataHall1/DataHall"
+          },
+          "path": "Exchange/DataCenter/Floor Plan/EmbeddedViews/KpiDataHall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "FloorPlanSvg"
+        },
+        "position": {
+          "basis": "800px",
+          "grow": 8
+        },
+        "props": {
+          "path": "Main/Projects/VerCore/HomePage/FloorPlan/EmbeddedViews/FloorPlanColumn"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "DataHall2Kpis"
+        },
+        "position": {
+          "basis": "350px",
+          "display": false
+        },
+        "props": {
+          "params": {
+            "dataHallPath": "[DataCenterDemo]Exchange/DataCenterDemo/Site1/DataHall2/DataHall"
+          },
+          "path": "Exchange/DataCenter/Floor Plan/EmbeddedViews/KpiDataHall"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "center",
+      "style": {
+        "classes": "exchange/datacenter/floor-plan/root-container",
+        "gap": "20px"
+      },
+      "wrap": "wrap"
+    },
+    "type": "ia.container.flex"
+  }
+}

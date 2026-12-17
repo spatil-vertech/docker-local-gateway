@@ -1,7 +1,7 @@
 {
   "custom": {},
   "params": {
-    "number": "value",
+    "number": 29.07576,
     "title": "value",
     "units": "value"
   },
@@ -84,6 +84,13 @@
                   "config": {
                     "path": "view.params.number"
                   },
+                  "transforms": [
+                    {
+                      "formatType": "numeric",
+                      "formatValue": "#.00",
+                      "type": "format"
+                    }
+                  ],
                   "type": "property"
                 }
               }

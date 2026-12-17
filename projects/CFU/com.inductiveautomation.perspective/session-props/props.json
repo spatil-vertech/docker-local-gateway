@@ -1,14 +1,6 @@
 {
-  "custom": {
-    "lastActivity": "value"
-  },
+  "custom": {},
   "propConfig": {
-    "custom.lastActivity": {
-      "onChange": {
-        "enabled": null,
-        "script": "\tua.sessionProbe.recordActivity(self.props.id, currentValue.value)"
-      }
-    },
     "props.auth": {
       "access": "PRIVATE",
       "persistent": false
@@ -71,7 +63,7 @@
     }
   },
   "props": {
-    "address": "172.18.0.1",
+    "address": "172.20.254.20",
     "device": {},
     "geolocation": {},
     "locale": "en-US",

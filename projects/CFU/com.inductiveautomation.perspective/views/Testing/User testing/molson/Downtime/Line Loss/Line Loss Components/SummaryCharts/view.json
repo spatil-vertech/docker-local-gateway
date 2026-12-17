@@ -1,0 +1,178 @@
+{
+  "custom": {},
+  "params": {
+    "cases": {
+      "ChartTitle": "Cases",
+      "colors": [],
+      "noData": {
+        "text": "No Cases Produced for this time range"
+      },
+      "series": [],
+      "units": "value"
+    },
+    "downtime": {
+      "ChartTitle": "Downtime",
+      "colors": [],
+      "noData": {
+        "text": "No recorded time for this time range"
+      },
+      "series": [],
+      "units": "value"
+    },
+    "speed": {
+      "ChartTitle": "Speed",
+      "colors": [],
+      "noData": {
+        "text": "No Cases Produced for this time range"
+      },
+      "series": [],
+      "units": "value"
+    }
+  },
+  "propConfig": {
+    "params.cases": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.downtime": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.speed": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 380,
+      "width": 550
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "SummaryBar"
+            },
+            "position": {
+              "basis": "320px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.cases"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Main/Downtime/Line Loss/Line Loss Components/SummaryBar"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Quality"
+        },
+        "position": {
+          "basis": "33.33%",
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "SummaryBar"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.downtime"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Main/Downtime/Line Loss/Line Loss Components/SummaryBar"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Availability"
+        },
+        "position": {
+          "basis": "33.33%",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "SummaryBar"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.speed"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Main/Downtime/Line Loss/Line Loss Components/SummaryBar"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Performance"
+        },
+        "position": {
+          "basis": "33.33%",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

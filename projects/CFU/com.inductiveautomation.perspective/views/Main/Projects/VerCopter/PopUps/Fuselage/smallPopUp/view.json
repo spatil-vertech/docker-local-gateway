@@ -21,8 +21,8 @@
   },
   "props": {
     "defaultSize": {
-      "height": 455,
-      "width": 350
+      "height": 464,
+      "width": 382
     }
   },
   "root": {
@@ -67,7 +67,10 @@
           "basis": "44px"
         },
         "props": {
-          "justify": "space-evenly"
+          "justify": "space-evenly",
+          "style": {
+            "overflow": "hidden"
+          }
         },
         "type": "ia.container.flex"
       },
@@ -328,7 +331,10 @@
               "basis": "125px"
             },
             "props": {
-              "justify": "space-between"
+              "justify": "space-between",
+              "style": {
+                "overflow": "hidden"
+              }
             },
             "type": "ia.container.flex"
           }
@@ -337,7 +343,7 @@
           "name": "Containers"
         },
         "position": {
-          "basis": "259px"
+          "basis": "316.5px"
         },
         "props": {
           "direction": "column",

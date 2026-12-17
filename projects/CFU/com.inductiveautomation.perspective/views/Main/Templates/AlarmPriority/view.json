@@ -1,0 +1,151 @@
+{
+  "custom": {},
+  "params": {
+    "rowData": {
+      "alarmInfo": "value",
+      "alarmPriority": "Diagnostic",
+      "timestamp": "value"
+    }
+  },
+  "propConfig": {
+    "params.rowData": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 92
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmPriority"
+            },
+            "position": {
+              "basis": "29px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "/root.custom.alarmBackgroundColor"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.rowData.alarmPriority"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.textStyle.color": {
+                "binding": {
+                  "config": {
+                    "path": "/root.custom.alarmTextColor"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": "25px",
+                "borderBottomRightRadius": "25px",
+                "borderTopLeftRadius": "25px",
+                "borderTopRightRadius": "25px"
+              },
+              "textStyle": {
+                "fontFamily": "Arial",
+                "fontSize": "14px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "AlarmPriority"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.alarmBackgroundColor": {
+        "binding": {
+          "config": {
+            "path": "view.params.rowData.alarmPriority"
+          },
+          "transforms": [
+            {
+              "fallback": "#FFFFFF",
+              "inputType": "scalar",
+              "mappings": [
+                {
+                  "input": "Critical",
+                  "output": "#D9030D66"
+                },
+                {
+                  "input": "High",
+                  "output": "#D2824080"
+                },
+                {
+                  "input": "Medium",
+                  "output": "#D9D14B66"
+                },
+                {
+                  "input": "Low",
+                  "output": "#83EF0066"
+                },
+                {
+                  "input": "Diagnostic",
+                  "output": "#51868280"
+                }
+              ],
+              "outputType": "color",
+              "type": "map"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.alarmTextColor": {
+        "binding": {
+          "config": {
+            "path": "view.params.rowData.alarmPriority"
+          },
+          "transforms": [
+            {
+              "code": "\treturn \u0027#000000\u0027",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

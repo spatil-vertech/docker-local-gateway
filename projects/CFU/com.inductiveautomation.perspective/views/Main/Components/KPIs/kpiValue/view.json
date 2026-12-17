@@ -2,7 +2,6 @@
   "custom": {},
   "params": {
     "label": "Planned Downtime",
-    "labelFontSize": "1.2rem",
     "units": "mins",
     "unitsFontSize": "1rem",
     "value": 25.6,
@@ -10,10 +9,6 @@
   },
   "propConfig": {
     "params.label": {
-      "paramDirection": "input",
-      "persistent": true
-    },
-    "params.labelFontSize": {
       "paramDirection": "input",
       "persistent": true
     },
@@ -36,8 +31,8 @@
   },
   "props": {
     "defaultSize": {
-      "height": 107,
-      "width": 272
+      "height": 100,
+      "width": 200
     },
     "loading": {
       "mode": "blocking"
@@ -50,17 +45,10 @@
           "name": "Label"
         },
         "position": {
-          "basis": "32px"
+          "basis": "30px",
+          "shrink": 0
         },
         "propConfig": {
-          "props.style.fontSize": {
-            "binding": {
-              "config": {
-                "path": "view.params.labelFontSize"
-              },
-              "type": "property"
-            }
-          },
           "props.text": {
             "binding": {
               "config": {
@@ -72,9 +60,12 @@
         },
         "props": {
           "style": {
-            "fontWeight": "600",
+            "fontWeight": 400,
             "textAlign": "center",
             "textDecoration": "underline"
+          },
+          "textStyle": {
+            "textTransform": "uppercase"
           }
         },
         "type": "ia.display.label"

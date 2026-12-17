@@ -483,7 +483,7 @@
                   "name": "Vibration Monitoring"
                 },
                 "position": {
-                  "basis": "483px"
+                  "basis": "500px"
                 },
                 "props": {
                   "direction": "column",
@@ -655,7 +655,7 @@
                   }
                 ],
                 "meta": {
-                  "name": "Vibration Monitoring"
+                  "name": "Blade Pitch"
                 },
                 "position": {
                   "basis": "500px"
@@ -787,11 +787,6 @@
                 },
                 "position": {
                   "basis": "500px"
-                },
-                "props": {
-                  "style": {
-                    "paddingLeft": "5px"
-                  }
                 },
                 "type": "ia.container.flex"
               }

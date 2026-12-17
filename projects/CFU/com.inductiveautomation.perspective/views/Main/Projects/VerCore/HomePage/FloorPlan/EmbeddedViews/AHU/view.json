@@ -1,0 +1,100 @@
+{
+  "custom": {
+    "popupTitle": "Site 1 - Data Hall 1 - Section 1 - AHU 1"
+  },
+  "params": {
+    "tagPath": "[default]Exchange/DataCenterDemo/Site1/DataHall1/Section1/AHU/AHU1"
+  },
+  "propConfig": {
+    "custom.popupTitle": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          },
+          "tagPath": "{tagPath}/Info/PopupTitle"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 183,
+      "width": 302.67
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Rect"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "elements": [
+            {
+              "height": 183,
+              "stroke": {
+                "dasharray": "none",
+                "opacity": 1
+              },
+              "type": "rect",
+              "width": 302.67,
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "preserveAspectRatio": "none",
+          "style": {
+            "classes": "Main/Devices/ahu"
+          },
+          "viewBox": "0 0 304.67 185"
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tviewPath \u003d \"Main/Projects/VerCore/PopUps/Devices/AhuFp\"\n\ttagPath \u003d self.view.params.tagPath\n\tpopupTitle \u003d self.view.custom.popupTitle\n\tisMobile \u003d self.page.props.dimensions.viewport.width \u003c 1200\n\tviewParams \u003d {\"tagPath\": tagPath, \"mobile\": isMobile}\n\tsystem.perspective.openPopup(\u0027ahuPopup-{tagPath}\u0027.format(tagPath \u003d tagPath), viewPath, params\u003dviewParams, title\u003dpopupTitle, showCloseIcon\u003dFalse, resizable\u003dTrue, overlayDismiss \u003d True, draggable\u003dFalse, modal\u003dTrue, viewportBound\u003dFalse)\n\t\n\t"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "enabled": true,
+        "location": "top"
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "path": "view.custom.popupTitle"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

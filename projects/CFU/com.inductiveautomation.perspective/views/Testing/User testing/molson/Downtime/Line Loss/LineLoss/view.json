@@ -1,0 +1,2975 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1660
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "title"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Main/Header/WhiteHeaderText Main/Headings/Heading2"
+              },
+              "text": "Line Loss Dashboard"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "border"
+                },
+                "position": {
+                  "basis": "20px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.lastUpdated"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn \"Last Updated: {}\".format(value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/Text/Base/baseFont Main/Text/BodyText/textSize12Gray",
+                    "color": "#EBEBEB",
+                    "fontSize": "10px",
+                    "overflowX": "hidden"
+                  },
+                  "textStyle": {
+                    "textAlign": "right"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "updated"
+            },
+            "position": {
+              "basis": "165px",
+              "display": false,
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "marginLeft": "5px",
+                "marginRight": "5px",
+                "overflow": "hidden",
+                "overflowX": "hidden",
+                "overflowY": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "refreshIcon"
+                },
+                "position": {
+                  "basis": "30px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "color": "#57584f",
+                  "path": "material/refresh",
+                  "style": {
+                    "borderBottomLeftRadius": 50,
+                    "borderBottomRightRadius": 50,
+                    "borderColor": "#c6c6c6",
+                    "borderStyle": "solid",
+                    "borderTopLeftRadius": 50,
+                    "borderTopRightRadius": 50,
+                    "borderWidth": "1px",
+                    "classes": "Header/RefreshHoverClickable"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "refresh"
+            },
+            "position": {
+              "basis": "30px",
+              "display": false,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "60px",
+          "shrink": 0
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "classes": "Main/Header/HeaderAlignment Main/Header/HeaderBackground",
+            "paddingLeft": "15px",
+            "paddingRight": "15px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "DatetimeInput",
+                          "tooltip": {
+                            "style": {
+                              "classes": "Headings/Heading_5 Text/Base/baseFont"
+                            },
+                            "text": "Expanding the time range may cause inability to render the ribbon charts."
+                          }
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.params.dateInputs.endDateTime": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.filters.datetime.endDateTime"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.params.dateInputs.startDateTime": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.filters.datetime.startDateTime"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "dateInputs": {
+                              "currentEvent": false,
+                              "dateInputType": "",
+                              "endDateTimeEnabled": true,
+                              "eventEndTime": "",
+                              "eventStartTime": "",
+                              "screenName": "LineLoss",
+                              "startDateTimeEnabled": true
+                            },
+                            "showCurrentShift": true,
+                            "showQuickRange": true
+                          },
+                          "path": "Main/Components/Datetime Input/DateRangeSelector",
+                          "useDefaultViewHeight": true,
+                          "useDefaultViewWidth": true
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "DatetimeInput"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "justify": "center",
+                      "style": {
+                        "paddingTop": "5px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "RequiredFilters"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Main/FilterBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "LineFilter"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Line Filter:"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "events": {
+                              "component": {
+                                "onActionPerformed": {
+                                  "config": {
+                                    "script": "\tsystem.perspective.closePopup(\"CaseFormerPopUp\")"
+                                  },
+                                  "scope": "G",
+                                  "type": "script"
+                                }
+                              }
+                            },
+                            "meta": {
+                              "name": "LineDropdown"
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "propConfig": {
+                              "props.options": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filterOptions.lines"
+                                  },
+                                  "type": "property"
+                                }
+                              },
+                              "props.value": {
+                                "binding": {
+                                  "config": {
+                                    "bidirectional": true,
+                                    "path": "/root.custom.filters.selectedLine"
+                                  },
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "placeholder": {
+                                "text": "Select Line..."
+                              },
+                              "showClearIcon": true,
+                              "style": {
+                                "borderBottomLeftRadius": "0.25rem",
+                                "borderBottomRightRadius": "0.25rem",
+                                "borderTopLeftRadius": "0.25rem",
+                                "borderTopRightRadius": "0.25rem",
+                                "classes": "Util/HoverCursor"
+                              }
+                            },
+                            "type": "ia.input.dropdown"
+                          }
+                        ],
+                        "meta": {
+                          "name": "LineSelection"
+                        },
+                        "position": {
+                          "basis": "31%",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "marginRight": "1rem",
+                            "overflow": "hidden",
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          },
+                          "wrap": "wrap"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "DurationFilter"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Minor Stops (sec):"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "DurationInput"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.value": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "/root.custom.filters.minorStops"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "align": "center",
+                                  "inputBounds": {
+                                    "maximum": 3600,
+                                    "minimum": 0
+                                  },
+                                  "placeholder": "Minor Stop",
+                                  "spinner": {
+                                    "enabled": false
+                                  },
+                                  "style": {
+                                    "marginRight": 10
+                                  }
+                                },
+                                "type": "ia.input.numeric-entry-field"
+                              }
+                            ],
+                            "meta": {
+                              "name": "DurationInput"
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "DurationSelection"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "marginRight": "0.5rem",
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "DurationFilter"
+                            },
+                            "position": {
+                              "shrink": 0
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "0.75rem"
+                              },
+                              "text": "Slow Cycles (cases/mins):"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "DurationInput"
+                                },
+                                "position": {
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.value": {
+                                    "binding": {
+                                      "config": {
+                                        "bidirectional": true,
+                                        "path": "/root.custom.filters.slowCycles"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "align": "center",
+                                  "inputBounds": {
+                                    "minimum": 0
+                                  },
+                                  "placeholder": "Slow Cycle",
+                                  "spinner": {
+                                    "enabled": false
+                                  },
+                                  "style": {
+                                    "marginRight": 10
+                                  }
+                                },
+                                "type": "ia.input.numeric-entry-field"
+                              }
+                            ],
+                            "meta": {
+                              "name": "DurationInput"
+                            },
+                            "position": {
+                              "basis": "40px",
+                              "shrink": 0
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "DurationSelection_0"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "paddingBottom": "0.5rem",
+                            "paddingTop": "0.5rem"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Filters"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Main/Cards/Card",
+                        "overflow": "hidden",
+                        "paddingTop": "5px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "OptionalFilters"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "Main/FilterBar/Card",
+                    "marginLeft": 0,
+                    "marginRight": 0,
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"LineLossGetData\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Generate"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.enabled": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.filters.selectedLine.value"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/autorenew"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginRight": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Generate"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \"LineLossReset\",\n\t\tscope \u003d \"page\"\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Reset"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/refresh"
+                        },
+                        "position": "right"
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": "Reset"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tsystem.perspective.openPopup(\n\t\t\"LineLossHelpPopup\",\n\t\t\"Main/Downtime/Line Loss/Help/LineLossHelp\",\n\t\tparams \u003d {},\n\t\tresizable \u003d False,\n\t\tdraggable \u003d False,\n\t\tmodal \u003d True,\n\t\tshowCloseIcon \u003d False\n\t)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Help"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "height": 40,
+                        "icon": {
+                          "path": "material/help_outline"
+                        },
+                        "width": 50
+                      },
+                      "style": {
+                        "marginBottom": "15px",
+                        "marginLeft": "15px",
+                        "marginTop": "15px"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Buttons"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/FilterBar/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FilterBar"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "rowCountLabel"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "style": {
+                            "marginLeft": "5px"
+                          },
+                          "text": "Total Row Count:"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "rowCountValue"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.display.rowCount"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "marginLeft": "10px"
+                          },
+                          "textStyle": {
+                            "fontWeight": "bolder"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "RowCount"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tsystem.perspective.sendMessage(\n\t\tmessageType \u003d \u0027DowntimeReportExportCSV\u0027, \n\t\tscope \u003d \u0027page\u0027\n\t)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "ExportCSV"
+                        },
+                        "position": {
+                          "basis": "125px",
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.filters.exportSetVal"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "confirm": {
+                            "enabled": true,
+                            "text": "Do you want to download a CSV?"
+                          },
+                          "readyState": {
+                            "icon": {
+                              "path": "material/archive",
+                              "style": {
+                                "height": "24px",
+                                "width": "2rem"
+                              }
+                            },
+                            "text": "Export CSV"
+                          },
+                          "setValue": 0,
+                          "writingState": {
+                            "icon": {
+                              "path": "material/save",
+                              "style": {
+                                "height": "24px",
+                                "width": "2rem"
+                              }
+                            },
+                            "text": "Exporting..."
+                          }
+                        },
+                        "type": "ia.input.oneshotbutton"
+                      }
+                    ],
+                    "meta": {
+                      "name": "ExportCSV"
+                    },
+                    "position": {
+                      "grow": 0.1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.display.showTable"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "justify": "flex-end",
+                      "style": {
+                        "marginRight": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "ExportPDF"
+                        },
+                        "position": {
+                          "display": false,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "image": {
+                            "height": 40,
+                            "icon": {
+                              "path": "material/picture_as_pdf"
+                            },
+                            "position": "right",
+                            "width": 30
+                          },
+                          "text": "Export"
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "ExportPDF"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.display.showTable"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "justify": "flex-end"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "ExportBar"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "marginBottom": "10px"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "selectToCont"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#717171",
+                        "textAlign": "center"
+                      },
+                      "text": "Select Filters and Click Generate to Continue"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "SelectToCont"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.display.selectToCont"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Main/Body/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "LoadingIcon"
+                    },
+                    "position": {
+                      "basis": "320px"
+                    },
+                    "propConfig": {
+                      "props.params.loadingText": {
+                        "binding": {
+                          "config": {
+                            "path": "/root.custom.display.loadingIconText"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "Main/Components/Loading/LoadingIcon"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Loading"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.display.dataLoading"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "alignItems": "center",
+                  "direction": "column",
+                  "justify": "center",
+                  "style": {
+                    "classes": "Main/Body/Card"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "props": {
+                                  "style": {
+                                    "fontSize": 24,
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "5px",
+                                    "textAlign": "center"
+                                  },
+                                  "text": "Summary"
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "CardTitle"
+                            },
+                            "position": {
+                              "basis": "40px"
+                            },
+                            "props": {
+                              "style": {
+                                "marginBottom": "10px"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "loadingIcon"
+                            },
+                            "position": {
+                              "display": false,
+                              "grow": 1,
+                              "shrink": 0
+                            },
+                            "props": {
+                              "params": {
+                                "loadingText": "Loading Results. Please Wait."
+                              },
+                              "path": "Components/Icons/loadingIcon"
+                            },
+                            "type": "ia.display.view"
+                          },
+                          {
+                            "meta": {
+                              "name": "SummaryCharts"
+                            },
+                            "position": {
+                              "basis": "320px",
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.params.cases.series": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.lossKPIs.countData"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn [{},{}]",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              },
+                              "props.params.downtime.series": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.lossKPIs.runTimeData"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn [{},{}]",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              },
+                              "props.params.speed.series": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.lossKPIs.performanceData"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn [{},{}]",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "params": {
+                                "cases": {
+                                  "ChartTitle": "Cases",
+                                  "colors": [
+                                    "#73aece",
+                                    "#f5b1c7"
+                                  ],
+                                  "noData": {
+                                    "text": "No Cases Produced for this time range"
+                                  },
+                                  "units": "cases"
+                                },
+                                "downtime": {
+                                  "ChartTitle": "Downtime",
+                                  "colors": [
+                                    "#adc794",
+                                    "#e7beb5",
+                                    "#7a4f5e"
+                                  ],
+                                  "noData": {
+                                    "text": "No recorded time for this time range"
+                                  },
+                                  "units": "mins"
+                                },
+                                "speed": {
+                                  "ChartTitle": "Speed",
+                                  "colors": [
+                                    "#62cfc0",
+                                    "#de6295"
+                                  ],
+                                  "noData": {
+                                    "text": "No Cases Produced for this time range"
+                                  },
+                                  "units": "mins"
+                                }
+                              },
+                              "path": "Main/Downtime/Line Loss/Line Loss Components/SummaryCharts"
+                            },
+                            "type": "ia.display.view"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Summary"
+                        },
+                        "position": {
+                          "basis": "38%"
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "classes": "Cards/Card",
+                            "marginRight": "10px",
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "props": {
+                                  "style": {
+                                    "fontSize": 24,
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "5px",
+                                    "textAlign": "center"
+                                  },
+                                  "text": "OEE"
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "CardTitle"
+                            },
+                            "position": {
+                              "basis": "40px"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "FlexRepeater"
+                                    },
+                                    "position": {
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "props.instances[0].color": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.oee"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[0].value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.oee"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn round(value * 100,1)\n\telse:\n\t\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[1].color": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.oee"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[1].value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.usle"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn round(value * 100,1)\n\telse:\n\t\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "alignContent": "space-between",
+                                      "alignItems": "center",
+                                      "instances": [
+                                        {
+                                          "instancePosition": {},
+                                          "instanceStyle": {
+                                            "classes": ""
+                                          },
+                                          "label": "OEE",
+                                          "units": "%"
+                                        },
+                                        {
+                                          "instancePosition": {},
+                                          "instanceStyle": {
+                                            "classes": ""
+                                          },
+                                          "label": "USLE",
+                                          "units": "%"
+                                        }
+                                      ],
+                                      "justify": "center",
+                                      "path": "Components/Objects/OEEGauges/oeeLegendValue",
+                                      "style": {
+                                        "overflow": "hidden"
+                                      },
+                                      "useDefaultViewHeight": false,
+                                      "useDefaultViewWidth": false
+                                    },
+                                    "type": "ia.display.flex-repeater"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "OEEAndUSLE"
+                                },
+                                "position": {
+                                  "basis": "20%",
+                                  "grow": 1
+                                },
+                                "type": "ia.container.flex"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "ViewCanvas"
+                                    },
+                                    "position": {
+                                      "basis": "100%",
+                                      "grow": 1,
+                                      "shrink": 0
+                                    },
+                                    "propConfig": {
+                                      "props.instances[0].viewParams.arcColor": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.oee"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[0].viewParams.value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.oee"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn value * 100\n\telse:\n\t\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[1].viewParams.arcColor": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.availability"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[1].viewParams.value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.availability"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn value*100\n\telse:\n\t\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[2].viewParams.arcColor": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.performance"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[2].viewParams.value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.performance"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn value * 100\n\telse:\n\t\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[3].viewParams.arcColor": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.quality"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[3].viewParams.value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.quality"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn value * 100\n\telse:\n\t\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "instances": [
+                                        {
+                                          "bottom": 0,
+                                          "height": "auto",
+                                          "left": 0,
+                                          "position": "absolute",
+                                          "right": 0,
+                                          "style": {
+                                            "classes": ""
+                                          },
+                                          "top": 0,
+                                          "viewParams": {
+                                            "arcWidth": 10,
+                                            "position": 1
+                                          },
+                                          "viewPath": "Components/Objects/OEEGauges/kpiGauge",
+                                          "width": "auto",
+                                          "zIndex": 4
+                                        },
+                                        {
+                                          "bottom": 0,
+                                          "height": "auto",
+                                          "left": 0,
+                                          "position": "absolute",
+                                          "right": 0,
+                                          "style": {
+                                            "classes": ""
+                                          },
+                                          "top": 0,
+                                          "viewParams": {
+                                            "arcWidth": 10,
+                                            "position": 2
+                                          },
+                                          "viewPath": "Components/Objects/OEEGauges/kpiGauge",
+                                          "width": "auto",
+                                          "zIndex": 3
+                                        },
+                                        {
+                                          "bottom": 0,
+                                          "height": "auto",
+                                          "left": 0,
+                                          "position": "absolute",
+                                          "right": 0,
+                                          "style": {
+                                            "classes": ""
+                                          },
+                                          "top": 0,
+                                          "viewParams": {
+                                            "arcWidth": 10,
+                                            "position": 3
+                                          },
+                                          "viewPath": "Components/Objects/OEEGauges/kpiGauge",
+                                          "width": "auto",
+                                          "zIndex": 2
+                                        },
+                                        {
+                                          "bottom": 0,
+                                          "height": "auto",
+                                          "left": 0,
+                                          "position": "absolute",
+                                          "right": 0,
+                                          "style": {
+                                            "classes": ""
+                                          },
+                                          "top": 0,
+                                          "viewParams": {
+                                            "arcWidth": 10,
+                                            "position": 4
+                                          },
+                                          "viewPath": "Components/Objects/OEEGauges/kpiGauge",
+                                          "width": "auto",
+                                          "zIndex": 1
+                                        }
+                                      ],
+                                      "style": {
+                                        "overflow": "hidden"
+                                      },
+                                      "transitionSettings": {
+                                        "duration": "1s",
+                                        "timingFunction": "linear"
+                                      },
+                                      "useDefaultViewHeight": false,
+                                      "useDefaultViewWidth": false
+                                    },
+                                    "type": "ia.display.viewcanvas"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "KPIGauges"
+                                },
+                                "position": {
+                                  "basis": "60%",
+                                  "grow": 1
+                                },
+                                "props": {
+                                  "direction": "column",
+                                  "justify": "center"
+                                },
+                                "type": "ia.container.flex"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "FlexRepeater"
+                                    },
+                                    "position": {
+                                      "grow": 1
+                                    },
+                                    "propConfig": {
+                                      "props.instances[0].color": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.availability"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[0].value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.availability"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn value * 100\n\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[1].color": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.performance"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[1].value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.performance"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn value * 100\n\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[2].color": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.display.oeeGaugeColors.quality"
+                                          },
+                                          "type": "property"
+                                        }
+                                      },
+                                      "props.instances[2].value": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "/root.custom.metrics.quality"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\tif value:\n\t\treturn value * 100\n\treturn 0.0",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
+                                      }
+                                    },
+                                    "props": {
+                                      "alignContent": "space-between",
+                                      "alignItems": "center",
+                                      "instances": [
+                                        {
+                                          "instancePosition": {},
+                                          "instanceStyle": {
+                                            "classes": ""
+                                          },
+                                          "label": "Availability",
+                                          "units": "%"
+                                        },
+                                        {
+                                          "instancePosition": {},
+                                          "instanceStyle": {
+                                            "classes": ""
+                                          },
+                                          "label": "Performance",
+                                          "units": "%"
+                                        },
+                                        {
+                                          "instancePosition": {},
+                                          "instanceStyle": {
+                                            "classes": ""
+                                          },
+                                          "label": "Quality",
+                                          "units": "%"
+                                        }
+                                      ],
+                                      "justify": "center",
+                                      "path": "Components/Objects/OEEGauges/oeeLegendValue",
+                                      "style": {
+                                        "marginBottom": 0,
+                                        "paddingTop": 0
+                                      },
+                                      "useDefaultViewHeight": false,
+                                      "useDefaultViewWidth": false
+                                    },
+                                    "type": "ia.display.flex-repeater"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "APQ"
+                                },
+                                "position": {
+                                  "basis": "20%",
+                                  "grow": 1
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "Graphics"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "Loading"
+                            },
+                            "position": {
+                              "display": false,
+                              "grow": 1,
+                              "shrink": 0
+                            },
+                            "props": {
+                              "path": "Components/Icons/loadingIcon",
+                              "style": {
+                                "classes": "disable-blur",
+                                "overflow": "hidden",
+                                "overflowX": "hidden",
+                                "overflowY": "hidden"
+                              }
+                            },
+                            "type": "ia.display.view"
+                          }
+                        ],
+                        "meta": {
+                          "name": "OEE"
+                        },
+                        "position": {
+                          "basis": "26%"
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "classes": "Cards/Card",
+                            "marginRight": "10px"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "props": {
+                                  "style": {
+                                    "fontSize": 24,
+                                    "fontWeight": "bold",
+                                    "paddingLeft": "5px",
+                                    "textAlign": "center"
+                                  },
+                                  "text": "Machine Centers"
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "CardTitle"
+                            },
+                            "position": {
+                              "basis": "35px",
+                              "shrink": 0
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "paretoDowntime"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "propConfig": {
+                              "props.params.endDateTime": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filters.datetime.endDateTime"
+                                  },
+                                  "overlayOptOut": true,
+                                  "type": "property"
+                                }
+                              },
+                              "props.params.lineId": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filters.selectedLine.value"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\tif value:\n\t\treturn str(value)\n\telse:\n\t\treturn",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
+                              },
+                              "props.params.startDateTime": {
+                                "binding": {
+                                  "config": {
+                                    "path": "/root.custom.filters.datetime.startDateTime"
+                                  },
+                                  "overlayOptOut": true,
+                                  "type": "property"
+                                }
+                              }
+                            },
+                            "props": {
+                              "params": {
+                                "chartType": "downtime"
+                              },
+                              "path": "Dashboards/assets/paretoMachineCenters"
+                            },
+                            "type": "ia.display.view"
+                          }
+                        ],
+                        "meta": {
+                          "name": "Chart"
+                        },
+                        "position": {
+                          "basis": "36%"
+                        },
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "classes": "Cards/Card",
+                            "overflow": "hidden"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Visualizations"
+                    },
+                    "position": {
+                      "basis": "50%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "marginBottom": "8px",
+                        "marginLeft": "8px",
+                        "marginRight": "8px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "props": {
+                              "style": {
+                                "fontSize": 24,
+                                "fontWeight": "bold",
+                                "paddingLeft": "5px",
+                                "textAlign": "center"
+                              },
+                              "text": "Loss Events"
+                            },
+                            "type": "ia.display.label"
+                          },
+                          {
+                            "children": [
+                              {
+                                "events": {
+                                  "component": {
+                                    "onActionPerformed": {
+                                      "config": {
+                                        "script": "\t\n\t# work with filter data if present\n\tfilterText \u003d self.parent.parent.parent.getChild(\"Table\").props.filter.text\n\tisFiltered \u003d True if filterText is not None and filterText !\u003d \"\" else False\n\t\n\t# grab table data\n\tif isFiltered:\n\t\tdata \u003d list(self.parent.parent.parent.getChild(\"Table\").props.filter.results.data)\n\telse:\n\t\tdata \u003d list(self.parent.parent.parent.getChild(\"Table\").props.data)\n\t\n\t# opens popup to name file and download as csv\n\tsystem.perspective.print(data)\n\tsystem.perspective.openPopup(\n\t\t\"downtimeDownloadHelpPopup\",\n\t\t\"Dashboards/Popups/downtimeDownloadHelp\",\n\t\tparams \u003d {\"table\": data},\n\t\tresizable \u003d False,\n\t\tdraggable \u003d False,\n\t\tmodal \u003d True,\n\t\toverlayDismiss \u003d True,\n\t\tshowCloseIcon \u003d False\n\t)\n"
+                                      },
+                                      "scope": "G",
+                                      "type": "script"
+                                    }
+                                  }
+                                },
+                                "meta": {
+                                  "name": "Download"
+                                },
+                                "position": {
+                                  "basis": "50px",
+                                  "shrink": 0
+                                },
+                                "propConfig": {
+                                  "props.enabled": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "..../Table.props.data"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\t\n\tif value in (None, \"\"):\n\t\treturn False\n\telse:\n\t\treturn True if len(list(value)) \u003e 0 else False",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "image": {
+                                    "height": 40,
+                                    "icon": {
+                                      "color": "--cc-red",
+                                      "path": "material/system_update_alt"
+                                    },
+                                    "width": 40
+                                  },
+                                  "style": {
+                                    "backgroundColor": "white",
+                                    "borderStyle": "none",
+                                    "marginBottom": 5,
+                                    "marginTop": 2
+                                  },
+                                  "text": ""
+                                },
+                                "type": "ia.input.button"
+                              }
+                            ],
+                            "meta": {
+                              "name": "Export"
+                            },
+                            "position": {
+                              "grow": 1
+                            },
+                            "props": {
+                              "justify": "flex-end"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "CardTitle"
+                        },
+                        "position": {
+                          "basis": "40px"
+                        },
+                        "props": {
+                          "style": {
+                            "marginBottom": "5px"
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "Table"
+                        },
+                        "position": {
+                          "basis": "300px",
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.lossTableLoading"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif value:\n\t\treturn False\n\telse:\n\t\treturn True",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.data": {
+                            "binding": {
+                              "config": {
+                                "path": "/root.custom.lossTable"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\tif value:\n\t\treturn value\n\telse:\n\t\treturn []",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.filter.text": {
+                            "binding": {
+                              "config": {
+                                "bidirectional": true,
+                                "path": "/root.custom.filters.tableText"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "columns": [
+                            {
+                              "align": "center",
+                              "boolean": "checkbox",
+                              "dateFormat": "MM/DD/YYYY",
+                              "editable": false,
+                              "field": "lossType",
+                              "filter": {
+                                "boolean": {
+                                  "condition": ""
+                                },
+                                "date": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "enabled": false,
+                                "number": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "string": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "visible": "on-hover"
+                              },
+                              "footer": {
+                                "align": "center",
+                                "justify": "left",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": ""
+                              },
+                              "header": {
+                                "align": "center",
+                                "justify": "center",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": "Loss Type"
+                              },
+                              "justify": "center",
+                              "nullFormat": {
+                                "includeNullStrings": false,
+                                "nullFormatValue": "",
+                                "strict": false
+                              },
+                              "number": "value",
+                              "numberFormat": "0,0.##",
+                              "progressBar": {
+                                "bar": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "max": 100,
+                                "min": 0,
+                                "track": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "value": {
+                                  "enabled": true,
+                                  "format": "0,0.##",
+                                  "justify": "center",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                }
+                              },
+                              "render": "auto",
+                              "resizable": true,
+                              "sort": "none",
+                              "sortable": true,
+                              "strictWidth": false,
+                              "style": {
+                                "classes": ""
+                              },
+                              "toggleSwitch": {
+                                "color": {
+                                  "selected": "",
+                                  "unselected": ""
+                                }
+                              },
+                              "viewParams": {},
+                              "viewPath": "",
+                              "visible": true,
+                              "width": ""
+                            },
+                            {
+                              "align": "center",
+                              "boolean": "checkbox",
+                              "dateFormat": "MM/DD/YYYY",
+                              "editable": false,
+                              "field": "productOrder",
+                              "filter": {
+                                "boolean": {
+                                  "condition": ""
+                                },
+                                "date": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "enabled": false,
+                                "number": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "string": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "visible": "on-hover"
+                              },
+                              "footer": {
+                                "align": "center",
+                                "justify": "left",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": ""
+                              },
+                              "header": {
+                                "align": "center",
+                                "justify": "center",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": "Product Order"
+                              },
+                              "justify": "center",
+                              "nullFormat": {
+                                "includeNullStrings": false,
+                                "nullFormatValue": "N/A",
+                                "strict": false
+                              },
+                              "number": "value",
+                              "numberFormat": "0,0.##",
+                              "progressBar": {
+                                "bar": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "max": 100,
+                                "min": 0,
+                                "track": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "value": {
+                                  "enabled": true,
+                                  "format": "0,0.##",
+                                  "justify": "center",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                }
+                              },
+                              "render": "auto",
+                              "resizable": true,
+                              "sort": "none",
+                              "sortable": true,
+                              "strictWidth": false,
+                              "style": {
+                                "classes": ""
+                              },
+                              "toggleSwitch": {
+                                "color": {
+                                  "selected": "",
+                                  "unselected": ""
+                                }
+                              },
+                              "viewParams": {},
+                              "viewPath": "",
+                              "visible": true,
+                              "width": ""
+                            },
+                            {
+                              "align": "center",
+                              "boolean": "checkbox",
+                              "dateFormat": "MM/DD/YYYY",
+                              "editable": false,
+                              "field": "product",
+                              "filter": {
+                                "boolean": {
+                                  "condition": ""
+                                },
+                                "date": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "enabled": false,
+                                "number": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "string": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "visible": "on-hover"
+                              },
+                              "footer": {
+                                "align": "center",
+                                "justify": "left",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": ""
+                              },
+                              "header": {
+                                "align": "center",
+                                "justify": "center",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": "Product Info"
+                              },
+                              "justify": "center",
+                              "nullFormat": {
+                                "includeNullStrings": false,
+                                "nullFormatValue": "N/A",
+                                "strict": false
+                              },
+                              "number": "value",
+                              "numberFormat": "0,0.##",
+                              "progressBar": {
+                                "bar": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "max": 100,
+                                "min": 0,
+                                "track": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "value": {
+                                  "enabled": true,
+                                  "format": "0,0.##",
+                                  "justify": "center",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                }
+                              },
+                              "render": "auto",
+                              "resizable": true,
+                              "sort": "none",
+                              "sortable": true,
+                              "strictWidth": true,
+                              "style": {
+                                "classes": ""
+                              },
+                              "toggleSwitch": {
+                                "color": {
+                                  "selected": "",
+                                  "unselected": ""
+                                }
+                              },
+                              "viewParams": {},
+                              "viewPath": "",
+                              "visible": true,
+                              "width": 400
+                            },
+                            {
+                              "align": "center",
+                              "boolean": "checkbox",
+                              "dateFormat": "MM/DD/YYYY",
+                              "editable": false,
+                              "field": "casesLost",
+                              "filter": {
+                                "boolean": {
+                                  "condition": ""
+                                },
+                                "date": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "enabled": false,
+                                "number": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "string": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "visible": "on-hover"
+                              },
+                              "footer": {
+                                "align": "center",
+                                "justify": "left",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": ""
+                              },
+                              "header": {
+                                "align": "center",
+                                "justify": "center",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": "Cases Lost"
+                              },
+                              "justify": "center",
+                              "nullFormat": {
+                                "includeNullStrings": false,
+                                "nullFormatValue": "",
+                                "strict": false
+                              },
+                              "number": "value",
+                              "numberFormat": "0,0.##",
+                              "progressBar": {
+                                "bar": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "max": 100,
+                                "min": 0,
+                                "track": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "value": {
+                                  "enabled": true,
+                                  "format": "0,0.##",
+                                  "justify": "center",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                }
+                              },
+                              "render": "auto",
+                              "resizable": true,
+                              "sort": "none",
+                              "sortable": true,
+                              "strictWidth": false,
+                              "style": {
+                                "classes": ""
+                              },
+                              "toggleSwitch": {
+                                "color": {
+                                  "selected": "",
+                                  "unselected": ""
+                                }
+                              },
+                              "viewParams": {},
+                              "viewPath": "",
+                              "visible": true,
+                              "width": ""
+                            },
+                            {
+                              "align": "center",
+                              "boolean": "checkbox",
+                              "dateFormat": "MM/DD/YYYY",
+                              "editable": false,
+                              "field": "timeLost",
+                              "filter": {
+                                "boolean": {
+                                  "condition": ""
+                                },
+                                "date": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "enabled": false,
+                                "number": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "string": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "visible": "on-hover"
+                              },
+                              "footer": {
+                                "align": "center",
+                                "justify": "left",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": ""
+                              },
+                              "header": {
+                                "align": "center",
+                                "justify": "center",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": "Time Lost"
+                              },
+                              "justify": "center",
+                              "nullFormat": {
+                                "includeNullStrings": false,
+                                "nullFormatValue": "",
+                                "strict": false
+                              },
+                              "number": "value",
+                              "numberFormat": "0,0.##",
+                              "progressBar": {
+                                "bar": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "max": 100,
+                                "min": 0,
+                                "track": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "value": {
+                                  "enabled": true,
+                                  "format": "0,0.##",
+                                  "justify": "center",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                }
+                              },
+                              "render": "auto",
+                              "resizable": true,
+                              "sort": "none",
+                              "sortable": true,
+                              "strictWidth": false,
+                              "style": {
+                                "classes": ""
+                              },
+                              "toggleSwitch": {
+                                "color": {
+                                  "selected": "",
+                                  "unselected": ""
+                                }
+                              },
+                              "viewParams": {},
+                              "viewPath": "",
+                              "visible": true,
+                              "width": ""
+                            },
+                            {
+                              "align": "center",
+                              "boolean": "checkbox",
+                              "dateFormat": "MM/DD/YYYY",
+                              "editable": false,
+                              "field": "reason",
+                              "filter": {
+                                "boolean": {
+                                  "condition": ""
+                                },
+                                "date": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "enabled": false,
+                                "number": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "string": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "visible": "on-hover"
+                              },
+                              "footer": {
+                                "align": "center",
+                                "justify": "left",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": ""
+                              },
+                              "header": {
+                                "align": "center",
+                                "justify": "center",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": "Loss Reason"
+                              },
+                              "justify": "center",
+                              "nullFormat": {
+                                "includeNullStrings": false,
+                                "nullFormatValue": "",
+                                "strict": false
+                              },
+                              "number": "value",
+                              "numberFormat": "0,0.##",
+                              "progressBar": {
+                                "bar": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "max": 100,
+                                "min": 0,
+                                "track": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "value": {
+                                  "enabled": true,
+                                  "format": "0,0.##",
+                                  "justify": "center",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                }
+                              },
+                              "render": "auto",
+                              "resizable": true,
+                              "sort": "none",
+                              "sortable": true,
+                              "strictWidth": true,
+                              "style": {
+                                "classes": ""
+                              },
+                              "toggleSwitch": {
+                                "color": {
+                                  "selected": "",
+                                  "unselected": ""
+                                }
+                              },
+                              "viewParams": {},
+                              "viewPath": "",
+                              "visible": true,
+                              "width": 350
+                            },
+                            {
+                              "align": "center",
+                              "boolean": "checkbox",
+                              "dateFormat": "MM/DD/YYYY",
+                              "editable": false,
+                              "field": "equipmentName",
+                              "filter": {
+                                "boolean": {
+                                  "condition": ""
+                                },
+                                "date": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "enabled": false,
+                                "number": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "string": {
+                                  "condition": "",
+                                  "value": ""
+                                },
+                                "visible": "on-hover"
+                              },
+                              "footer": {
+                                "align": "center",
+                                "justify": "left",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": ""
+                              },
+                              "header": {
+                                "align": "center",
+                                "justify": "center",
+                                "style": {
+                                  "classes": ""
+                                },
+                                "title": "Equipment"
+                              },
+                              "justify": "center",
+                              "nullFormat": {
+                                "includeNullStrings": false,
+                                "nullFormatValue": "",
+                                "strict": false
+                              },
+                              "number": "value",
+                              "numberFormat": "0,0.##",
+                              "progressBar": {
+                                "bar": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "max": 100,
+                                "min": 0,
+                                "track": {
+                                  "color": "",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                },
+                                "value": {
+                                  "enabled": true,
+                                  "format": "0,0.##",
+                                  "justify": "center",
+                                  "style": {
+                                    "classes": ""
+                                  }
+                                }
+                              },
+                              "render": "auto",
+                              "resizable": true,
+                              "sort": "none",
+                              "sortable": true,
+                              "strictWidth": false,
+                              "style": {
+                                "classes": ""
+                              },
+                              "toggleSwitch": {
+                                "color": {
+                                  "selected": "",
+                                  "unselected": ""
+                                }
+                              },
+                              "viewParams": {},
+                              "viewPath": "",
+                              "visible": true,
+                              "width": ""
+                            }
+                          ],
+                          "emptyMessage": {
+                            "noData": {
+                              "text": "No Data Found for Selected Filters",
+                              "textStyle": {
+                                "classes": "Text/Base/baseFont",
+                                "fontSize": 20
+                              }
+                            }
+                          },
+                          "filter": {
+                            "enabled": true
+                          },
+                          "rows": {
+                            "subview": {
+                              "enabled": true,
+                              "viewPath": "Dashboards/assets/linelossSubTable"
+                            }
+                          },
+                          "style": {
+                            "classes": "Cards/Card Text/Base/baseFont"
+                          }
+                        },
+                        "type": "ia.display.table"
+                      },
+                      {
+                        "meta": {
+                          "name": "Loading"
+                        },
+                        "position": {
+                          "display": false,
+                          "grow": 1,
+                          "shrink": 0
+                        },
+                        "props": {
+                          "path": "Components/Icons/loadingIcon",
+                          "style": {
+                            "classes": "disable-blur",
+                            "overflow": "hidden",
+                            "overflowX": "hidden",
+                            "overflowY": "hidden"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "LossEvents"
+                    },
+                    "position": {
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "classes": "Cards/Card",
+                        "marginBottom": "8px",
+                        "marginLeft": "8px",
+                        "marginRight": "8px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Content"
+                },
+                "position": {
+                  "basis": "200px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "/root.custom.display.hasData"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Data"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "display": {
+        "advancedToggle": false,
+        "dataLoading": false,
+        "fileName": null,
+        "hasData": false,
+        "lastLoadTime": {
+          "$": [
+            "ts",
+            192,
+            1796753124465
+          ],
+          "$ts": 1796753124465
+        },
+        "lossTableLoading": false,
+        "oeeGaugeColors": {
+          "availability": "#A3BE8C",
+          "oee": "#4C566A",
+          "performance": "#B48EAD",
+          "quality": "#5E81AC"
+        },
+        "summaryLoading": false,
+        "totalQueryTime": 0.22699999809265137
+      },
+      "filterOptions": {},
+      "filters": {
+        "datetime": {
+          "endDateTime": {
+            "$": [
+              "ts",
+              192,
+              1791581841128
+            ],
+            "$ts": 1791581841127
+          },
+          "startDateTime": {
+            "$": [
+              "ts",
+              192,
+              1791581841127
+            ],
+            "$ts": 1791567441127
+          }
+        },
+        "exportSetVal": 1,
+        "loadTime": {
+          "endDateTime": {
+            "$": [
+              "ts",
+              192,
+              1796753124466
+            ],
+            "$ts": 1796753124465
+          },
+          "startDateTime": {
+            "$": [
+              "ts",
+              192,
+              1796753124465
+            ],
+            "$ts": 1796738724465
+          }
+        },
+        "minorStops": "",
+        "selectedLine": {
+          "label": "BIB Line 1",
+          "value": "32CB83A2-122F-4883-AAA8-293908CB13B7"
+        },
+        "slowCycles": null,
+        "tableText": ""
+      },
+      "lossKPIs": null,
+      "lossTable": null,
+      "metrics": null
+    },
+    "events": {
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\tsystem.perspective.sendMessage(\n\t\t\tmessageType\u003d\"LineLossStartUp\", \n\t\t\tscope \u003d \"page\"\n\t)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.display.loadingIconText": {
+        "binding": {
+          "config": {
+            "path": "this.custom.filters.activePane"
+          },
+          "transforms": [
+            {
+              "code": "\ttext \u003d \u0027Loading...\u0027\n\tif value:\n\t\ttext \u003d \"Loading Results. This may take up to one minute. Please Wait...\"\n\telse:\n\t\ttext \u003d \"Loading Results... Please wait.\"\n\treturn text",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.display.rowCount": {
+        "binding": {
+          "config": {
+            "struct": {
+              "indCount": "{this.custom.downtimeData.individualRowCount}",
+              "tableType": "{this.custom.display.tableType}",
+              "totalCount": "{this.custom.downtimeData.totalizedRowCount}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\ttableType \u003d value.get(\u0027tableType\u0027)\n\tindCount \u003d value.get(\u0027indCount\u0027)\n\ttotalCount \u003d value.get(\u0027totalCount\u0027)\n\tif tableType:\n\t\tif str(tableType) \u003d\u003d \u0027total\u0027:\n\t\t\treturn totalCount\n\t\telse:\n\t\t\treturn indCount\n\telse:\n\t\treturn 0",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.display.selectToCont": {
+        "binding": {
+          "config": {
+            "struct": {
+              "dataLoading": "{this.custom.display.dataLoading}",
+              "showTable": "{this.custom.display.showTable}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tshowTable \u003d value.get(\u0027showTable\u0027)\n\tdataLoading \u003d value.get(\u0027dataLoading\u0027)\n\tif showTable or dataLoading:\n\t\treturn False\n\telse:\n\t\treturn True",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.display.showTable": {
+        "binding": {
+          "config": {
+            "struct": {
+              "hasData": "{this.custom.display.hasData}",
+              "hasQueryTime": "{this.custom.downtimeData.totalQueryTime}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\thasData \u003d value.get(\u0027hasData\u0027)\n\thasQueryTime \u003d value.get(\u0027hasQueryTime\u0027)\n\tif hasData or hasQueryTime:\n\t\treturn True\n\telse:\n\t\treturn False",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.filterOptions.lines": {
+        "binding": {
+          "config": {
+            "path": "this.custom.display.lastLoadTime"
+          },
+          "transforms": [
+            {
+              "code": "\tlines \u003d []\n\tif value:\n\t\tlines \u003d Main.MES.Equipment.Line.getLineDropdownOptions(includeBoxFormers\u003dFalse)\n\treturn lines",
+              "type": "script"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "custom.filters.datetime": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tlogger \u003d system.util.getLogger(\u0027Datetime Change Line Loss\u0027)\n\tif currentValue.value is not None:\n\t\tstartDateTime \u003d currentValue.value.get(\u0027startDateTime\u0027).value\n\t\tendDateTime \u003d currentValue.value.get(\u0027endDateTime\u0027).value\n\t\tloadStartTime \u003d self.custom.filters.loadTime.startDateTime\n\t\tloadEndTime \u003d self.custom.filters.loadTime.endDateTime\n\t\tif startDateTime !\u003d loadStartTime or endDateTime !\u003d loadEndTime:\n\t\t\tself.session.custom.filterSelection.downtime.lineLoss.datetime.startDateTime \u003d startDateTime\n\t\t\tself.session.custom.filterSelection.downtime.lineLoss.datetime.endDateTime \u003d endDateTime\n\t\telse:\n\t\t\tself.session.custom.filterSelection.downtime.lineLoss.datetime.startDateTime \u003d None\n\t\t\tself.session.custom.filterSelection.downtime.lineLoss.datetime.endDateTime \u003d None"
+        }
+      },
+      "custom.filters.minorStops": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tminorStops \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.lineLoss.minorStopsThreshold \u003d minorStops"
+        }
+      },
+      "custom.filters.selectedLine": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tselectedLine \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.lineLoss.selectedLine \u003d selectedLine"
+        }
+      },
+      "custom.filters.slowCycles": {
+        "onChange": {
+          "enabled": null,
+          "script": "\tif currentValue:\n\t\tslowCycles \u003d currentValue.value\n\t\tself.session.custom.filterSelection.downtime.lineLoss.slowCycleThreshold \u003d slowCycles"
+        }
+      },
+      "custom.filters.tableText": {
+        "onChange": {
+          "enabled": null,
+          "script": "\ttableText \u003d currentValue.value\n\tself.session.custom.filterSelection.downtime.lineLoss.tableText \u003d tableText"
+        }
+      },
+      "custom.lossKPIs": {
+        "binding": {
+          "config": {
+            "struct": {
+              "casesBreakPoint": "{this.custom.filters.slowCycles}",
+              "endDateTime": "{this.custom.filters.datetime.endDateTime}",
+              "minorStopSeconds": "{this.custom.filters.minorStops}",
+              "selectedLine": "{this.custom.filters.selectedLine}",
+              "startDateTime": "{this.custom.filters.datetime.startDateTime}"
+            },
+            "waitOnAll": true
+          },
+          "enabled": false,
+          "transforms": [
+            {
+              "code": "\tlineId \u003d None\n\tif value.get(\u0027selectedLine\u0027):\n\t\tselectedLine \u003d value.get(\u0027selectedLine\u0027)\n\t\tlineId \u003d selectedLine.get(\u0027value\u0027)\n\tstartDateTime \u003d value.get(\u0027startDateTime\u0027)\n\tendDateTime \u003d value.get(\u0027endDateTime\u0027)\n\tcasesBreakPoint \u003d value.get(\u0027casesBreakPoint\u0027,0)\n\tminorStopSeconds \u003d value.get(\u0027minorStopSeconds\u0027)\n\tdata \u003d []\n\tif startDateTime and endDateTime and lineId:\n\t\tself.custom.display.summaryLoading \u003d True\n\t\tif casesBreakPoint:\n\t\t\tdata \u003d mes.oee.lossAnalysis.getLossKpis(\n\t\t\t\tlineId, \n\t\t\t\tstartDateTime, \n\t\t\t\tendDateTime, \n\t\t\t\ttimeSliceMinutes \u003d 15, \n\t\t\t\tcasesBreakPoint \u003d casesBreakPoint,\n\t\t\t\tminorStopSeconds \u003d minorStopSeconds)\n\t\telse:\n\t\t\tdata \u003d mes.oee.lossAnalysis.getLossKpis(\n\t\t\t\tlineId, \n\t\t\t\tstartDateTime, \n\t\t\t\tendDateTime, \n\t\t\t\ttimeSliceMinutes \u003d 15, \n\t\t\t\tcasesBreakPoint \u003d None,\n\t\t\t\tminorStopSeconds \u003d minorStopSeconds)\n\tself.custom.display.summaryLoading \u003d False\n\treturn data",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.lossTable": {
+        "binding": {
+          "config": {
+            "struct": {
+              "endDateTime": "{this.custom.filters.datetime.endDateTime}",
+              "lineId": "{this.custom.filters.selectedLine.value}",
+              "minorStopSeconds": "{this.custom.filters.minorStops}",
+              "startDateTime": "{this.custom.filters.datetime.startDateTime}"
+            },
+            "waitOnAll": true
+          },
+          "enabled": false,
+          "overlayOptOut": true,
+          "transforms": [
+            {
+              "code": "\tlineId \u003d value.get(\u0027lineId\u0027)\n\tstartDateTime \u003d value.get(\u0027startDateTime\u0027)\n\tendDateTime \u003d value.get(\u0027endDateTime\u0027)\n\tcasesBreakPoint \u003d value.get(\u0027casesBreakPoint\u0027,0)\n\tminorStopSeconds \u003d value.get(\u0027minorStopSeconds\u0027)\n\ttableData \u003d []\n\tif lineId:\n\t\tself.custom.display.lossTableLoading \u003d True\n\t\tstartDateTime \u003d value.startDateTime\n\t\tendDateTime \u003d value.endDateTime\n\t\tminorStopSeconds \u003d value.minorStopSeconds\n\t\tif not minorStopSeconds:\n\t\t\tminorStopSeconds \u003d int(0)\n\t\ttableData \u003d mes.oee.lossAnalysis.getLossTableData(\n\t\t\tlineId, \n\t\t\tstartDateTime, \n\t\t\tendDateTime, \n\t\t\tminorStopSeconds\n\t\t)\n\tself.custom.display.lossTableLoading \u003d False\n\treturn tableData",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Main/Text/Base/BaseFont"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "LineLossGetData",
+          "pageScope": true,
+          "script": "\t\u0027\u0027\u0027\n\tPurpsoe: Calls a function that gets line loss data based on the filters\n\tAuthor: MO\n\tCreation Date: 05/29/2026\n\t\u0027\u0027\u0027\n\timport time\n\ttimeStart \u003d time.time()\n\t\n\t# Reset variables #\n\tself.custom.lossTable \u003d None\n\tself.custom.lossKPIs \u003d None\n\tself.custom.metrics \u003d None\n\tself.custom.display.totalQueryTime \u003d 0.0\n\t\n\t# Reset displays #\n\tself.custom.display.dataLoading \u003d True\n\tself.custom.display.hasData \u003d False\n\tself.custom.display.selectToCont \u003d False\n\n\t#Bring in Filters\n\tstartDateTime \u003d self.custom.filters.datetime.startDateTime\n\tendDateTime \u003d self.custom.filters.datetime.endDateTime\n\tcasesBreakPoint \u003d self.custom.filters.slowCycles\n\tminorStopSeconds \u003d 0\n\tif self.custom.filters.minorStops:\n\t\tminorStopSeconds \u003d int(self.custom.filters.minorStops)\n\tlineId \u003d None\n\t# Fall back instantiations\n\ttableData \u003d []\n\tlossKpis \u003d {}\n\tmetrics \u003d {}\n\ttotalQueryTime \u003d 0.0\n\tif self.custom.filters.selectedLine:\n\t\tlineId \u003d str(self.custom.filters.selectedLine.value)\n\t\tif lineId:\n\t\t\t### Loss KPIs ###\n\t\t\tif casesBreakPoint:\n\t\t\t\tlossKpis \u003d mes.oee.lossAnalysis.getLossKpisNew(\n\t\t\t\t\tlineId,\n\t\t\t\t\tstartDateTime, \n\t\t\t\t\tendDateTime, \n\t\t\t\t\ttimeSliceMinutes \u003d 15, \n\t\t\t\t\tcasesBreakPoint \u003d casesBreakPoint,\n\t\t\t\t\tminorStopSeconds \u003d minorStopSeconds\n\t\t\t\t)\n\t\t\telse:\n\t\t\t\tlossKpis \u003d mes.oee.lossAnalysis.getLossKpisNew(\n\t\t\t\t\tlineId, \n\t\t\t\t\tstartDateTime, \n\t\t\t\t\tendDateTime, \n\t\t\t\t\ttimeSliceMinutes \u003d 15, \n\t\t\t\t\tcasesBreakPoint \u003d None,\n\t\t\t\t\tminorStopSeconds \u003d minorStopSeconds\n\t\t\t\t)\n\t\t\t\n\t\t\t### Minor Stops ###\n\t\t\tif not minorStopSeconds:\n\t\t\t\tminorStopSeconds \u003d int(0)\n\t\t\ttableData \u003d mes.oee.lossAnalysis.getLossTableData(\n\t\t\t\tlineId, \n\t\t\t\tstartDateTime, \n\t\t\t\tendDateTime, \n\t\t\t\tminorStopSeconds\n\t\t\t)\n\t\t\t\n\t\t\t### Metrics ###\n\t\t\tlineMetrics \u003d Main.MES.OEE.Metrics.Line.getLineDowntimeMetrics(\n\t\t\t\tstartDateTime, \n\t\t\t\tendDateTime,\n\t\t\t\tlineId\u003dlineId,\n\t\t\t\tincludeBoxFormers\u003dFalse\n\t\t\t)\n\t\t\tif lineMetrics:\n\t\t\t\tmetrics \u003d lineMetrics[0]\n\tself.custom.lossKPIs \u003d lossKpis\n\tself.custom.lossTable \u003d tableData\n\tself.custom.metrics \u003d metrics\n\ttimeEnd \u003d time.time()\n\ttotalQueryTime \u003d timeEnd - timeStart\n\tself.custom.display.totalQueryTime \u003d totalQueryTime\n\t#Turn off the loading icon\n\tself.custom.display.dataLoading \u003d False\n\tself.custom.display.hasData \u003d True",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "LineLossExportCSV",
+          "pageScope": true,
+          "script": "\t\u0027\u0027\u0027\n\tPurpose: Exports a downtime data list of dictionaries to CSV.\n\t\n\tAuthor: MO\n\tCreation Date: 03/19/2026\n\t\u0027\u0027\u0027\n\treportType \u003d \u0027Summary\u0027\n\ttotalizeData \u003d self.custom.filters.totalizeData\n\tif totalizeData:\t\t\n\t\tcolumnsToKeep \u003d [\u0027lineName\u0027,\u0027equipmentName\u0027,\u0027equipmentType\u0027,\u0027numberOfStops\u0027, \u0027totalSeconds\u0027,\u0027duration\u0027]\n\t\trenameMap \u003d {\u0027lineName\u0027:\u0027Line Name\u0027, \u0027equipmentName\u0027: \u0027Equipment Name\u0027,\u0027equipmentType\u0027: \u0027Equipment Type\u0027,\u0027numberOfStops\u0027: \u0027Number of Stops\u0027, \u0027totalSeconds\u0027: \u0027Total Seconds\u0027,\u0027duration\u0027: \u0027Duration\u0027}\n\t\tdataset \u003d self.custom.downtimeData.totalizedData\n\t\tnewDataset \u003d Main.Utilities.Dataset.transformDataset(dataset, columnsToKeep, renameMap)\n\telse:\n\t\treportType \u003d \u0027Detail\u0027\n\t\tcolumnsToKeep \u003d [\u0027startTime\u0027, \u0027endTime\u0027,\u0027lineName\u0027,\u0027equipmentName\u0027,\u0027equipmentType\u0027,\u0027downtimeReason\u0027,\u0027totalSeconds\u0027,\u0027duration\u0027, \u0027product\u0027]\n\t\trenameMap \u003d {\u0027startTime\u0027:\u0027Start Time\u0027, \u0027endTime\u0027:\u0027End Time\u0027,\u0027lineName\u0027:\u0027Line Name\u0027, \u0027equipmentName\u0027: \u0027Equipment Name\u0027,\u0027equipmentType\u0027: \u0027Equipment Type\u0027,\u0027downtimeReason\u0027: \u0027Downtime Reason\u0027, \u0027totalSeconds\u0027: \u0027Total Seconds\u0027,\u0027duration\u0027: \u0027Duration\u0027, \u0027product\u0027:\u0027Product\u0027}\n\t\tdataset \u003d self.custom.downtimeData.individualData\n\t\tnewDataset \u003d Main.Utilities.Dataset.transformDataset(dataset, columnsToKeep, renameMap)\n\tif newDataset:\n\t\t# Convert dataset to CSV string\n\t\tcsvString \u003d system.dataset.toCSV(newDataset)\n\t\tstartDateTime \u003d self.custom.filters.datetime.startDateTime\n\t\tendDateTime \u003d self.custom.filters.datetime.endDateTime\n\t\tstartTimeFormatted \u003d str(system.date.format(startDateTime,\u0027yyyy-MM-dd HHmm_z\u0027))\n\t\tendTimeFormatted \u003d str(system.date.format(endDateTime,\u0027yyyy-MM-dd HHmm_z\u0027))\n\t\tfilename \u003d reportType + \"_DowntimeReport_From_\" +startTimeFormatted+ \"_To_\" + endTimeFormatted +\".csv\"\n\t\tsystem.perspective.download(filename, csvString, \"text/csv\")\n\t\tself.custom.filters.exportSetVal \u003d 1",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "LineLossReset",
+          "pageScope": true,
+          "script": "\t#Reset the display settings\n\tself.custom.display.dataLoading \u003d False\n\tself.custom.display.selectToCont \u003d True\n\tself.custom.display.showTable \u003d False\n\tself.custom.display.fileName \u003d None\n\tself.custom.display.hasData \u003d False\n\t\n\t#Reset filter inputs\n\tcurrentTime \u003d system.date.now()\n\tstartDateTime \u003d system.date.addHours(currentTime, -4)\n\tself.custom.filters.datetime.startDateTime \u003d startDateTime\n\tself.custom.filters.datetime.endDateTime \u003d currentTime\n\tself.custom.filters.loadTime.startDateTime \u003d startDateTime\n\tself.custom.filters.loadTime.endDateTime \u003d currentTime\n\tself.custom.filters.selectedLine \u003d None\n\tself.custom.filters.exportSetVal \u003d 1\n\tself.custom.filters.tableText \u003d \u0027\u0027\n\tself.custom.filters.minorStops \u003d None\n\tself.custom.filters.slowCycles \u003d None\n\n\t#Reset the last load time\n\tself.custom.display.lastLoadTime \u003d system.date.now()\n\t\n\tself.custom.lossKPIs \u003d None\n\tself.custom.lossTable \u003d None\n\tself.custom.metrics \u003d None",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "LineLossTimeUpdate",
+          "pageScope": true,
+          "script": "\tstartDateTime \u003d payload.get(\u0027startDateTime\u0027)\n\tendDateTime \u003d payload.get(\u0027endDateTime\u0027)\n\tself.custom.filters.datetime.startDateTime \u003d startDateTime\n\tself.custom.filters.datetime.endDateTime \u003d endDateTime",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "LineLossStartUp",
+          "pageScope": true,
+          "script": "\t#Reset the generic display settings\n\tself.custom.display.dataLoading \u003d False\n\tself.custom.display.selectToCont \u003d True\n\tself.custom.display.hasData \u003d False\n\n\t#Default load time\n\tloadTime \u003d system.date.now()\n\tstartDateTime \u003d system.date.addHours(loadTime, -4)\n\tself.custom.display.lastLoadTime \u003d loadTime\n\tself.custom.filters.loadTime.startDateTime \u003d startDateTime\n\tself.custom.filters.loadTime.endDateTime \u003d loadTime\n\n\t#Reset the metric data\n\tself.custom.lossKPIs \u003d None\n\tself.custom.lossTable \u003d None\n\tself.custom.metrics \u003d None\n\t\n\t## Persistant Filters Check ##\n\tsavedFilterCount \u003d 0\n\t### Datetimes ###\n\tsavedStartTime \u003d self.session.custom.filterSelection.downtime.lineLoss.datetime.startDateTime\n\tsavedEndTime \u003d self.session.custom.filterSelection.downtime.lineLoss.datetime.endDateTime\n\tif savedStartTime or savedEndTime:\n\t\tself.custom.filters.datetime.startDateTime \u003d savedStartTime\n\t\tself.custom.filters.datetime.endDateTime \u003d savedEndTime\n\telse:\n\t\tself.custom.filters.datetime.startDateTime \u003d startDateTime\n\t\tself.custom.filters.datetime.endDateTime \u003d loadTime\n\n\tself.custom.display.advancedToggle \u003d False\n\t### Selected Line ### \n\tselectedLine \u003d self.session.custom.filterSelection.downtime.lineLoss.selectedLine\n\tif selectedLine:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.selectedLine \u003d selectedLine\n\telse:\n\t\tself.custom.filters.selectedLine \u003d None\n\t\n\tminorStops \u003d self.session.custom.filterSelection.downtime.lineLoss.minorStopsThreshold\n\tif minorStops:\n\t\tself.custom.filters.minorStops \u003d minorStops\n\telse:\n\t\tself.custom.filters.minorStops \u003d None\n\t\n\tslowCycles \u003d self.session.custom.filterSelection.downtime.lineLoss.slowCycleThreshold\n\tif slowCycles:\n\t\tself.custom.filters.slowCycles \u003d slowCycles\n\telse:\n\t\tself.custom.filters.slowCycles \u003d None\n\t\n\ttableText \u003d self.session.custom.filterSelection.downtime.lineLoss.tableText\n\tif tableText:\n\t\tsavedFilterCount +\u003d 1\n\t\tself.custom.filters.tableText \u003d tableText\n\telse:\n\t\tself.custom.filters.tableText \u003d \u0027\u0027\n\t\n\tif savedFilterCount \u003e 0:\n\t\tself.custom.display.dataLoading \u003d True\n\t\tself.custom.display.selectToCont \u003d False\n\t\tsystem.perspective.sendMessage(\n\t\t\tmessageType \u003d \"LineLossGetData\",\n\t\t\tscope \u003d \"page\"\n\t\t)",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

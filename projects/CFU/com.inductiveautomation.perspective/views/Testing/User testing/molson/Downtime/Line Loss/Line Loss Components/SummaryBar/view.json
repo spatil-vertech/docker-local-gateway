@@ -1,0 +1,362 @@
+{
+  "custom": {},
+  "params": {
+    "ChartTitle": "Downtime",
+    "colors": [],
+    "noData": {
+      "text": "No Cases Produced for this time range"
+    },
+    "series": [
+      {
+        "data": [
+          4118
+        ],
+        "name": "Produced"
+      },
+      {
+        "data": [
+          1
+        ],
+        "name": "Scrap"
+      }
+    ],
+    "units": "cases"
+  },
+  "propConfig": {
+    "params.ChartTitle": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.colors": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.noData": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.series": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.units": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 105,
+      "width": 550
+    },
+    "loading": {
+      "mode": "blocking"
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "BarTitle"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.ChartTitle"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "BarName"
+        },
+        "position": {
+          "basis": "100px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "borderRightColor": "#c0c0c0",
+            "borderRightStyle": "solid",
+            "borderRightWidth": 0.5,
+            "paddingLeft": "10px",
+            "paddingRight": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "custom": {
+              "props": {
+                "chart": {
+                  "type": "bar"
+                },
+                "colors": [
+                  "#008FFB",
+                  "#00E396"
+                ],
+                "dataLabels": {
+                  "enabled": true,
+                  "offsetX": -6,
+                  "style": {
+                    "colors": [
+                      "#fff"
+                    ],
+                    "fontSize": "12px"
+                  }
+                },
+                "legend": {
+                  "position": "top"
+                },
+                "plotOptions": {
+                  "bar": {
+                    "dataLabels": {
+                      "position": "top"
+                    },
+                    "horizontal": true
+                  }
+                },
+                "series": [
+                  {
+                    "data": [],
+                    "name": "Series 1"
+                  },
+                  {
+                    "data": [],
+                    "name": "Series 2"
+                  }
+                ],
+                "stroke": {
+                  "colors": [
+                    "#fff"
+                  ],
+                  "show": true,
+                  "width": 1
+                },
+                "tooltip": {
+                  "intersect": false,
+                  "shared": true
+                },
+                "xaxis": {
+                  "categories": []
+                }
+              }
+            },
+            "meta": {
+              "name": "apexchart"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.options.colors": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.colors"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.options.noData": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.noData"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.options.stroke.colors": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.colors"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.options.yaxis.labels.formatter": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.units"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value:\n\t\tunits \u003d str(value)\n\t\treturn \"function (value) {return value \" + \"+\" + \u0027\"\u0027 + \" \" +units + \u0027\"\u0027 + \"};\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.series": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.series"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": {
+                "chart": {
+                  "animations": {
+                    "enabled": false
+                  },
+                  "offsetY": -7,
+                  "stackType": "100%",
+                  "stacked": true,
+                  "toolbar": {
+                    "show": false
+                  },
+                  "type": "bar"
+                },
+                "dataLabels": {
+                  "enabled": false,
+                  "offsetX": -6,
+                  "style": {
+                    "colors": [
+                      "#fff"
+                    ],
+                    "fontSize": "12px"
+                  }
+                },
+                "fill": {
+                  "opacity": 0.85,
+                  "type": "solid"
+                },
+                "grid": {
+                  "borderColor": "grey"
+                },
+                "legend": {
+                  "fontFamily": "Roboto",
+                  "fontSize": "14px",
+                  "fontWeight": 600,
+                  "markers": {
+                    "shape": "circle"
+                  },
+                  "offsetY": 20,
+                  "position": "left",
+                  "show": true
+                },
+                "plotOptions": {
+                  "bar": {
+                    "barHeight": "100%",
+                    "borderRadius": 0,
+                    "borderRadiusApplication": "end",
+                    "borderRadiusWhenStacked": "last",
+                    "dataLabels": {
+                      "position": "bottom"
+                    },
+                    "horizontal": true,
+                    "isFunnel": true
+                  }
+                },
+                "series": [
+                  {
+                    "data": [],
+                    "name": "Series 1"
+                  },
+                  {
+                    "data": [],
+                    "name": "Series 2"
+                  }
+                ],
+                "states": {
+                  "hover": {
+                    "filter": {
+                      "type": "lighten",
+                      "value": 0.05
+                    }
+                  }
+                },
+                "stroke": {
+                  "show": true,
+                  "width": 1
+                },
+                "tooltip": {
+                  "fixed": {
+                    "enabled": "True",
+                    "position": "bottomRight"
+                  },
+                  "intersect": false,
+                  "shared": true,
+                  "style": {
+                    "fontFamily": "Arial",
+                    "fontSize": "14px"
+                  },
+                  "theme": "dark",
+                  "x": {
+                    "show": false
+                  }
+                },
+                "xaxis": {
+                  "axisTicks": {
+                    "show": false
+                  },
+                  "labels": {
+                    "show": false
+                  }
+                },
+                "yaxis": {
+                  "labels": {
+                    "style": {}
+                  },
+                  "show": false,
+                  "tickAmount": 5
+                }
+              },
+              "style": {
+                "overflow": "hidden"
+              },
+              "type": "bar"
+            },
+            "type": "kyvislabs.display.apexchart"
+          }
+        ],
+        "meta": {
+          "name": "Chart"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderTopColor": "#c0c0c0",
+        "borderTopStyle": "solid",
+        "borderTopWidth": 0.5
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "custom": {},
+  "params": {
+    "actual": 60,
+    "badRange": 50,
+    "displayTarget": "",
+    "flipBar": false,
+    "goodRange": 50,
+    "okayRange": 50,
+    "target": 50
+  },
+  "propConfig": {
+    "params.actual": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.badRange": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.displayTarget": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.flipBar": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.goodRange": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.okayRange": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.target": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 39,
+      "width": 166
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ApexCharts"
+        },
+        "position": {
+          "basis": 80,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.options.annotations.points[0].x": {
+            "binding": {
+              "config": {
+                "path": "view.params.actual"
+              },
+              "type": "property"
+            }
+          },
+          "props.options.annotations.xaxis[0].label.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "displayTarget": "{view.params.displayTarget}",
+                  "target": "{view.params.target}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\ttarget \u003d value.get(\u0027target\u0027)\n\tdisplayTarget \u003d value.get(\u0027displayTarget\u0027)\n\tif displayTarget:\n\t\treturn \"Max: {}\".format(displayTarget)\n\telse:\n\t\tif target or int(value) \u003d\u003d 0:\n\t\t\treturn \"Target: {}\".format(target)\n\t\telse:\n\t\t\treturn \"No Target\"",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.options.annotations.xaxis[0].x": {
+            "binding": {
+              "config": {
+                "path": "view.params.target"
+              },
+              "type": "property"
+            }
+          },
+          "props.series": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.seriesSorted"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "options": {
+            "annotations": {
+              "points": [
+                {
+                  "marker": {
+                    "fillColor": "#ffffff",
+                    "offsetY": -6,
+                    "shape": "diamond",
+                    "size": 4,
+                    "strokeColor": "#000000",
+                    "strokeWidth": 0.75
+                  },
+                  "y": "metric"
+                }
+              ],
+              "xaxis": [
+                {
+                  "borderColor": "grey",
+                  "borderWidth": 1.5,
+                  "label": {
+                    "offsetY": 1.5,
+                    "orientation": "",
+                    "position": "bottom",
+                    "style": {
+                      "background": "grey",
+                      "color": "white",
+                      "fontFamily": "Arial",
+                      "fontSize": "7px"
+                    }
+                  },
+                  "strokeDashArray": 0
+                }
+              ]
+            },
+            "chart": {
+              "animations": {
+                "enabled": false
+              },
+              "offsetX": -10,
+              "offsetY": -35,
+              "stackType": "100%",
+              "stacked": true,
+              "toolbar": {
+                "show": false
+              },
+              "type": "bar"
+            },
+            "dataLabels": {
+              "enabled": false
+            },
+            "grid": {
+              "show": false
+            },
+            "legend": {
+              "show": false
+            },
+            "plotOptions": {
+              "bar": {
+                "barHeight": "30%",
+                "borderRadius": 2,
+                "horizontal": true
+              }
+            },
+            "tooltip": {
+              "enabled": false
+            },
+            "xaxis": {
+              "axisBorder": {
+                "show": false
+              },
+              "axisTicks": {
+                "show": false
+              },
+              "labels": {
+                "show": false
+              },
+              "max": 100,
+              "min": 0,
+              "offsetX": 0,
+              "sorted": false
+            },
+            "yaxis": {
+              "reversed": false,
+              "show": false
+            }
+          },
+          "redraw": true,
+          "type": "bar"
+        },
+        "type": "embr.chart.apex-charts"
+      }
+    ],
+    "custom": {
+      "series": [
+        {
+          "color": "#EA343A",
+          "data": [
+            {
+              "x": "metric"
+            }
+          ],
+          "name": "Bad",
+          "type": "bar"
+        },
+        {
+          "color": "#D8C93B",
+          "data": [
+            {
+              "x": "metric"
+            }
+          ],
+          "name": "Okay",
+          "type": "bar"
+        },
+        {
+          "color": "#419C2F",
+          "data": [
+            {
+              "x": "metric"
+            }
+          ],
+          "name": "Good",
+          "type": "bar"
+        }
+      ]
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.seriesSorted": {
+        "binding": {
+          "config": {
+            "struct": {
+              "flipVal": "{view.params.flipBar}",
+              "series": "{this.custom.series}"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\tflipVal \u003d value.get(\u0027flipVal\u0027)\n\tseries \u003d value.get(\u0027series\u0027)\n\toutputSeries \u003d series\n\tif flipVal:\n\t\torder_map \u003d {\u0027Good\u0027: 0, \u0027Okay\u0027: 1, \u0027Bad\u0027: 2}\n\t\toutputSeries \u003d sorted(series, key\u003dlambda d: order_map.get(d.get(\u0027name\u0027), 9))\n\treturn outputSeries",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      },
+      "custom.series[0].data[0].y": {
+        "binding": {
+          "config": {
+            "path": "view.params.badRange"
+          },
+          "type": "property"
+        }
+      },
+      "custom.series[1].data[0].y": {
+        "binding": {
+          "config": {
+            "path": "view.params.okayRange"
+          },
+          "type": "property"
+        }
+      },
+      "custom.series[2].data[0].y": {
+        "binding": {
+          "config": {
+            "path": "view.params.goodRange"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "custom": {}, 
+  "params": {
+    "site": "[default]VerInc/VerCore/Site1"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 317, 
+      "height": 710
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "classes": "Main/Overview/container"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Overview/data-hall-performance-grade/title Main/Overview/title"
+          }, 
+          "text": "Data Hall Performance Grade"
+        }, 
+        "meta": {
+          "name": "Title"
+        }, 
+        "position": {
+          "shrink": 0
+        }
+      }, 
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "justify": "center"
+        }, 
+        "children": [
+          {
+            "type": "ia.container.flex", 
+            "props": {
+              "justify": "space-evenly", 
+              "style": {
+                "gap": "15px"
+              }, 
+              "direction": "column"
+            }, 
+            "children": [
+              {
+                "type": "ia.container.flex", 
+                "props": {
+                  "justify": "center", 
+                  "style": {
+                    "gap": "5px"
+                  }, 
+                  "direction": "column"
+                }, 
+                "children": [
+                  {
+                    "type": "ia.display.label", 
+                    "props": {
+                      "style": {
+                        "classes": "Main/Overview/data-hall-performance-grade/title Main/Overview/title"
+                      }, 
+                      "text": "DH1 SECTIONS"
+                    }, 
+                    "meta": {
+                      "name": "Title"
+                    }, 
+                    "position": {
+                      "shrink": 0
+                    }
+                  }, 
+                  {
+                    "type": "ia.container.flex", 
+                    "props": {
+                      "justify": "space-between", 
+                      "direction": "column"
+                    }, 
+                    "children": [
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 1, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section1"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall1/Section1/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 2, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section2"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall1/Section2/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 3, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section3"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall1/Section3/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 4, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section4"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall1/Section4/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ], 
+                    "meta": {
+                      "name": "Statuses"
+                    }, 
+                    "position": {
+                      "basis": "205px"
+                    }
+                  }
+                ], 
+                "meta": {
+                  "name": "DataHall1"
+                }, 
+                "position": {
+                  "basis": "220px"
+                }
+              }, 
+              {
+                "type": "ia.container.flex", 
+                "props": {
+                  "justify": "center", 
+                  "style": {
+                    "gap": "5px"
+                  }, 
+                  "direction": "column"
+                }, 
+                "children": [
+                  {
+                    "type": "ia.display.label", 
+                    "props": {
+                      "style": {
+                        "classes": "Main/Overview/data-hall-performance-grade/title Main/Overview/title"
+                      }, 
+                      "text": "DH2 SECTIONS"
+                    }, 
+                    "meta": {
+                      "name": "Title"
+                    }, 
+                    "position": {
+                      "shrink": 0
+                    }
+                  }, 
+                  {
+                    "type": "ia.container.flex", 
+                    "props": {
+                      "justify": "space-between", 
+                      "direction": "column"
+                    }, 
+                    "children": [
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 1, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section1"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall2/Section1/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 2, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section2"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall2/Section2/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 3, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section3"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall2/Section3/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }, 
+                      {
+                        "type": "ia.display.view", 
+                        "props": {
+                          "params": {
+                            "display": {
+                              "statusBackground": "var(--callToAction)", 
+                              "statusText": "var(--neutral-10)"
+                            }, 
+                            "location": {
+                              "section": 4, 
+                              "dataHall": 1
+                            }
+                          }, 
+                          "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/SectionStatus"
+                        }, 
+                        "meta": {
+                          "name": "Section4"
+                        }, 
+                        "propConfig": {
+                          "props.params.status": {
+                            "binding": {
+                              "type": "tag", 
+                              "config": {
+                                "references": {
+                                  "site": "{view.params.site}"
+                                }, 
+                                "fallbackDelay": 2.5, 
+                                "mode": "indirect", 
+                                "tagPath": "{site}/DataHall2/Section4/Section/CompositePerformanceStatus"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ], 
+                    "meta": {
+                      "name": "Statuses"
+                    }, 
+                    "position": {
+                      "basis": "205px"
+                    }
+                  }
+                ], 
+                "meta": {
+                  "name": "DataHall2"
+                }, 
+                "position": {
+                  "basis": "220px"
+                }
+              }
+            ], 
+            "meta": {
+              "name": "Sections"
+            }, 
+            "position": {
+              "basis": "min(245px, 85%)"
+            }
+          }
+        ], 
+        "meta": {
+          "name": "RowContainer"
+        }, 
+        "position": {
+          "grow": 1, 
+          "basis": "494px"
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "params.site": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "custom": {
+    "engUnit": "%", 
+    "currentValue": 0.9236032366752625
+  }, 
+  "params": {
+    "tagPath": "[default]VerInc/VerCore/Site1/Site/AverageCompositePerformanceIndex", 
+    "fontSize": "75vw"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 508, 
+      "height": 403
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "classes": "Main/Overview/container", 
+        "gap": "7.5px"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Overview/simple-gauge/title Main/Overview/title"
+          }, 
+          "text": "Composite Performance Index"
+        }, 
+        "meta": {
+          "name": "Title"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "transforms": [
+                {
+                  "code": "\treturn value.title()", 
+                  "type": "script"
+                }
+              ], 
+              "type": "tag", 
+              "enabled": false, 
+              "config": {
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                }, 
+                "fallbackDelay": 2.5, 
+                "mode": "indirect", 
+                "tagPath": "{tagPath}.Documentation"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.view", 
+        "props": {
+          "params": {
+            "startAngle": 135, 
+            "endAngle": 405, 
+            "label": {
+              "visible": true, 
+              "color": "var(--callToAction)", 
+              "maxDecimal": 1, 
+              "offsetX": 0, 
+              "offsetY": 0
+            }, 
+            "arc": {
+              "color": "var(--callToAction)", 
+              "width": 25
+            }, 
+            "arcBackground": {
+              "color": "var(--neutral-50)", 
+              "opacity": 0.2
+            }
+          }, 
+          "path": "Main/Projects/VerCore/PopUps/EmbeddedViews/SimpleGauge/SimpleGaugeChart", 
+          "style": {
+            "classes": "Main/Overview/simple-gauge/current-value Main/Overview/simple-gauge/gauge"
+          }
+        }, 
+        "meta": {
+          "name": "SimpleGauge"
+        }, 
+        "position": {
+          "grow": 1, 
+          "basis": "212.5px"
+        }, 
+        "propConfig": {
+          "props.params.label.size": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.fontSize"
+              }
+            }
+          }, 
+          "props.params.maxValue": {
+            "binding": {
+              "type": "tag", 
+              "config": {
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                }, 
+                "fallbackDelay": 2.5, 
+                "mode": "indirect", 
+                "tagPath": "{tagPath}.engHigh"
+              }
+            }
+          }, 
+          "props.params.label.units": {
+            "binding": {
+              "transforms": [
+                {
+                  "code": "\treturn '' if value in ['n/a', None] else value", 
+                  "type": "script"
+                }
+              ], 
+              "type": "tag", 
+              "config": {
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                }, 
+                "fallbackDelay": 2.5, 
+                "mode": "indirect", 
+                "tagPath": "{tagPath}.engUnit"
+              }
+            }
+          }, 
+          "props.params.minValue": {
+            "binding": {
+              "type": "tag", 
+              "config": {
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                }, 
+                "fallbackDelay": 2.5, 
+                "mode": "indirect", 
+                "tagPath": "{tagPath}.engLow"
+              }
+            }
+          }, 
+          "props.params.value": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "if({view.custom.engUnit}='%',\r\n{view.custom.currentValue} * 100.0,\r\n{view.custom.currentValue})"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "custom.engUnit": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}.engUnit"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.currentValue": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.fontSize": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

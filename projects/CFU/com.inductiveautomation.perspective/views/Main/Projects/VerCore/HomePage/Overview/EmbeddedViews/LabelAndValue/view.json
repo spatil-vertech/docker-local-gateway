@@ -1,0 +1,129 @@
+{
+  "custom": {}, 
+  "params": {
+    "title": "Location", 
+    "tagPath": "[default]VerInc/VerCore/Site1/Site/Details/Location", 
+    "isNumeric": false
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 451, 
+      "height": 117
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "classes": "Main/Overview/container"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Overview/simple-gauge/title Main/Overview/title"
+          }
+        }, 
+        "meta": {
+          "name": "Title"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.title"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Overview/label-and-value/current-value"
+          }
+        }, 
+        "meta": {
+          "name": "CurrentValue"
+        }, 
+        "position": {
+          "grow": 1
+        }, 
+        "propConfig": {
+          "custom.currentValue": {
+            "binding": {
+              "type": "tag", 
+              "config": {
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                }, 
+                "fallbackDelay": 2.5, 
+                "mode": "indirect", 
+                "tagPath": "{tagPath}"
+              }
+            }
+          }, 
+          "props.text": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "if({view.params.isNumeric},\r\nif({this.custom.engUnits}='%',\r\nnumberFormat(100.0 * {this.custom.currentValue}, {this.custom.formatString}) + {this.custom.engUnits},\r\nnumberFormat({this.custom.currentValue}, {this.custom.formatString}) + {this.custom.engUnits}),\r\n{this.custom.currentValue})"
+              }
+            }
+          }, 
+          "custom.formatString": {
+            "binding": {
+              "type": "tag", 
+              "config": {
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                }, 
+                "fallbackDelay": 2.5, 
+                "mode": "indirect", 
+                "tagPath": "{tagPath}.formatString"
+              }
+            }
+          }, 
+          "custom.engUnits": {
+            "binding": {
+              "type": "tag", 
+              "config": {
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                }, 
+                "fallbackDelay": 2.5, 
+                "mode": "indirect", 
+                "tagPath": "{tagPath}.engUnit"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.title": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.isNumeric": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

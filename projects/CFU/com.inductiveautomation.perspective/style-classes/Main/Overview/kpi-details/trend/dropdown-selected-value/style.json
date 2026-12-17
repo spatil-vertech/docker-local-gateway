@@ -1,0 +1,16 @@
+{
+  "base": {
+    "style": {
+      "padding": "0.15vmin", 
+      "backgroundColor": "#FFFFFF00", 
+      "borderColor": "var(--neutral-30)", 
+      "color": "var(--label)", 
+      "borderTopLeftRadius": "10px", 
+      "fontFamily": "Roboto", 
+      "borderBottomLeftRadius": "10px", 
+      "borderBottomRightRadius": "10px", 
+      "borderTopRightRadius": "10px", 
+      "fontSize": "13px"
+    }
+  }
+}

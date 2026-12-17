@@ -1,0 +1,15 @@
+{
+  "base": {
+    "style": {
+      "padding": "6.5px", 
+      "whiteSpace": "nowrap", 
+      "textAlign": "center", 
+      "borderTopLeftRadius": "10px", 
+      "fontFamily": "Roboto", 
+      "borderBottomLeftRadius": "10px", 
+      "borderBottomRightRadius": "10px", 
+      "borderTopRightRadius": "10px", 
+      "fontSize": "19px"
+    }
+  }
+}

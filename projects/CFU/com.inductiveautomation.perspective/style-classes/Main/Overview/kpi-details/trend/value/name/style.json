@@ -1,0 +1,10 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--label)", 
+      "textAlign": "center", 
+      "fontFamily": "Roboto", 
+      "fontSize": "12px"
+    }
+  }
+}

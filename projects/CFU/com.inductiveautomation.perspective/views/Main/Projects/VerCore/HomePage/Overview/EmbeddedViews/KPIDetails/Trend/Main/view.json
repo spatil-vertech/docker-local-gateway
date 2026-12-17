@@ -1,0 +1,411 @@
+{
+  "custom": {
+    "history": {
+      "info": [
+        {
+          "aggregate": "LastValue", 
+          "alias": "value"
+        }
+      ]
+    }
+  }, 
+  "params": {
+    "rangeSelected": "24HR", 
+    "trendColor": "var(--callToAction)", 
+    "desired": {
+      "high": 1.806, 
+      "low": 1.224
+    }, 
+    "numberFormat": "#,##0.000", 
+    "tagPath": "[default]VerInc/VerCore/Site1/Site/PowerUsageEffectiveness", 
+    "tagUnits": ""
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 528, 
+      "height": 265
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "gap": "7.5px"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.container.flex", 
+        "children": [
+          {
+            "type": "ia.input.dropdown", 
+            "props": {
+              "dropdownOptionStyle": {
+                "classes": "Main/Overview/kpi-details/trend/dropdown-option"
+              }, 
+              "options": [
+                {
+                  "label": "24HR", 
+                  "value": "24HR"
+                }, 
+                {
+                  "label": "7DAY", 
+                  "value": "7DAY"
+                }, 
+                {
+                  "label": "30DAY", 
+                  "value": "30DAY"
+                }
+              ], 
+              "style": {
+                "classes": "Main/Overview/kpi-details/trend/dropdown-selected-value"
+              }
+            }, 
+            "meta": {
+              "name": "Dropdown"
+            }, 
+            "position": {
+              "shrink": 0, 
+              "basis": "93px"
+            }, 
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "bidirectional": true, 
+                    "path": "view.params.rangeSelected"
+                  }
+                }
+              }
+            }
+          }
+        ], 
+        "meta": {
+          "name": "TimeRange"
+        }, 
+        "position": {
+          "shrink": 0
+        }
+      }, 
+      {
+        "type": "ia.display.sparkline", 
+        "props": {
+          "desired": {
+            "fill": {
+              "opacity": 0
+            }, 
+            "stroke": {
+              "color": "var(--neutral-30)", 
+              "width": 2
+            }
+          }, 
+          "marker": {
+            "last": {
+              "size": 0
+            }, 
+            "high": {
+              "size": 0
+            }, 
+            "low": {
+              "size": 0
+            }, 
+            "first": {
+              "size": 0
+            }
+          }, 
+          "width": 2
+        }, 
+        "meta": {
+          "name": "Sparkline"
+        }, 
+        "position": {
+          "grow": 1, 
+          "basis": "35px"
+        }, 
+        "propConfig": {
+          "props.color": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.trendColor"
+              }
+            }
+          }, 
+          "props.points": {
+            "binding": {
+              "transforms": [
+                {
+                  "code": "\treturn [row['value'] for row in value]", 
+                  "type": "script"
+                }
+              ], 
+              "type": "property", 
+              "config": {
+                "path": "view.custom.history.data"
+              }
+            }
+          }, 
+          "props.range": {
+            "binding": {
+              "transforms": [
+                {
+                  "code": "\tif value:\t\n\t\treturn {'low': min(value), 'high': max(value)}\n\telse:\n\t\treturn {'low': '', 'high': ''}", 
+                  "type": "script"
+                }
+              ], 
+              "type": "property", 
+              "config": {
+                "path": "this.props.points"
+              }
+            }
+          }, 
+          "props.desired.low": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.desired.low"
+              }
+            }
+          }, 
+          "props.desired.high": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.desired.high"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "style": {
+            "gap": "12.5px"
+          }
+        }, 
+        "children": [
+          {
+            "type": "ia.display.view", 
+            "props": {
+              "params": {
+                "name": "MIN"
+              }, 
+              "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Trend/Value"
+            }, 
+            "meta": {
+              "name": "Min"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.params.numberFormat": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.params.numberFormat"
+                  }
+                }
+              }, 
+              "props.params.value": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.history.metricsPercentCheck[0].Minimum"
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.display.view", 
+            "props": {
+              "params": {
+                "name": "MAX"
+              }, 
+              "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Trend/Value"
+            }, 
+            "meta": {
+              "name": "Max"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.params.numberFormat": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.params.numberFormat"
+                  }
+                }
+              }, 
+              "props.params.value": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.history.metricsPercentCheck[0].Maximum"
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.display.view", 
+            "props": {
+              "params": {
+                "name": "AVG"
+              }, 
+              "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Trend/Value"
+            }, 
+            "meta": {
+              "name": "Avg"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.params.numberFormat": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.params.numberFormat"
+                  }
+                }
+              }, 
+              "props.params.value": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.history.metricsPercentCheck[0].Average"
+                  }
+                }
+              }
+            }
+          }
+        ], 
+        "meta": {
+          "name": "Metrics"
+        }, 
+        "position": {
+          "shrink": 0
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "custom.history.metrics": {
+      "binding": {
+        "type": "tag-history", 
+        "config": {
+          "avoidScanClassValidation": true, 
+          "dateRange": {
+            "mostRecent": "case({/root/TimeRange/Dropdown.props.value},\r     '24HR',  24,\r     '7DAY', 168,     \r     '30DAY', 720,     \r     24          \r )", 
+            "mostRecentUnits": "HOUR"
+          }, 
+          "ignoreBadQuality": false, 
+          "valueFormat": "DOCUMENT", 
+          "polling": {
+            "enabled": true, 
+            "rate": "60"
+          }, 
+          "enableValueCache": true, 
+          "tags": "{view.custom.history.info}", 
+          "calculations": [
+            "Minimum", 
+            "Maximum", 
+            "Average"
+          ], 
+          "returnFormat": "Calculations", 
+          "preventInterpolation": false
+        }
+      }
+    }, 
+    "params.numberFormat": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.rangeSelected": {
+      "paramDirection": "inout", 
+      "persistent": true
+    }, 
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.history.metricsPercentCheck": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\tmetrics = value['metrics']\n\t\n\tif len(metrics) == 0:\n\t\treturn [{'t_stamp': '', 'Minimum': '', 'Maximum': '', 'Average': ''}]\n\telse:\n\t\tmetricValues = metrics[0]\n\t\t\n\t\tif value['tagUnits'] == '%':\n\t\t\treturn [{'t_stamp': metricValues.get('t_stamp'), 'Minimum': metricValues.get('Minimum') * 100.0,\n\t\t\t\t'Maximum': metricValues.get('Maximum') * 100.0, 'Average': metricValues.get('Average') * 100.0}]\n\t\telse:\n\t\t\treturn metrics", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "metrics": "{view.custom.history.metrics}", 
+            "tagUnits": "{view.params.tagUnits}"
+          }, 
+          "waitOnAll": true
+        }
+      }
+    }, 
+    "custom.history.data": {
+      "binding": {
+        "type": "tag-history", 
+        "config": {
+          "returnSize": {
+            "numRows": "100", 
+            "type": "FIXED"
+          }, 
+          "avoidScanClassValidation": true, 
+          "dateRange": {
+            "mostRecent": "case({/root/TimeRange/Dropdown.props.value},\r     '24HR',  24,\r     '7DAY', 168,     \r     '30DAY', 720,     \r     24          \r )", 
+            "mostRecentUnits": "HOUR"
+          }, 
+          "ignoreBadQuality": false, 
+          "valueFormat": "DOCUMENT", 
+          "polling": {
+            "enabled": true, 
+            "rate": "60"
+          }, 
+          "aggregate": "MinMax", 
+          "enableValueCache": true, 
+          "tags": "{view.custom.history.info}", 
+          "returnFormat": "Wide", 
+          "preventInterpolation": false
+        }
+      }
+    }, 
+    "params.desired": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.history": {
+      "persistent": true
+    }, 
+    "custom.history.info[0].path": {
+      "binding": {
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }
+    }, 
+    "params.tagUnits": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.trendColor": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

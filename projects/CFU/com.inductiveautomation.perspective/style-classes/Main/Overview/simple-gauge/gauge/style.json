@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "paddingRight": "25px", 
+      "paddingBottom": "25px", 
+      "paddingLeft": "25px"
+    }
+  }
+}

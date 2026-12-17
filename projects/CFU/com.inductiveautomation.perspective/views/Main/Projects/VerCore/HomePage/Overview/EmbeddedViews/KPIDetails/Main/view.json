@@ -1,0 +1,477 @@
+{
+  "custom": {
+    "engLow": 1.03, 
+    "engHigh": 2, 
+    "engUnits": "", 
+    "currentValue": 1.1974286511074985
+  }, 
+  "params": {
+    "trend": {
+      "lineColor": "var(--callToAction)", 
+      "desired": {
+        "high": 1.806, 
+        "low": 1.224
+      }
+    }, 
+    "rangesSelected": [
+      "24HR", 
+      "7DAY"
+    ], 
+    "title": "Power Usage Effectiveness (PUE)", 
+    "currentValueBasis": "auto", 
+    "numberFormat": "#,##0.000", 
+    "tagPath": "[default]VerInc/VerCore/Site1/Site/PowerUsageEffectiveness", 
+    "movingAnalogIndicator": {
+      "indicator": {
+        "color": "var(--label)", 
+        "reverse": false, 
+        "stroke": {
+          "color": "var(--neutral-100)", 
+          "width": 0
+        }, 
+        "size": 3.5
+      }, 
+      "defaultRangeColor": "var(--neutral-10)", 
+      "setpoint": {
+        "color": "var(--neutral-10)", 
+        "stroke": {
+          "color": "var(--info)", 
+          "width": 0.5
+        }, 
+        "value": null
+      }, 
+      "alarms": {
+        "inactiveRangeColor": "var(--neutral-60)", 
+        "level1": {
+          "highHigh": null, 
+          "rangeColor": "var(--error)", 
+          "lowLow": null
+        }, 
+        "level2": {
+          "rangeColor": "var(--warningSecondary)", 
+          "high": null, 
+          "low": null
+        }
+      }, 
+      "label": {
+        "visible": false, 
+        "format": "#,##0", 
+        "style": {
+          "classes": "", 
+          "fill": "var(--neutral-100)", 
+          "fontSize": 4
+        }, 
+        "position": {
+          "verticalOffset": 1, 
+          "horizontalOffset": 1, 
+          "applyOffsetsOnlyWhenLabelVisible": true
+        }
+      }, 
+      "desired": {
+        "rangeColor": "var(--callToAction)", 
+        "high": 1.806, 
+        "low": 1.224
+      }, 
+      "rangesBar": {
+        "stroke": {
+          "color": "var(--neutral-50)", 
+          "width": 0.2
+        }, 
+        "size": 5, 
+        "verticalDisplay": true
+      }, 
+      "interlocks": {
+        "rangeColor": "var(--neutral-100)", 
+        "high": null, 
+        "low": null
+      }
+    }
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 523, 
+      "height": 293
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "classes": "Main/Overview/kpi-details/container", 
+        "gap": "7.5px"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Overview/kpi-details/title"
+          }
+        }, 
+        "meta": {
+          "name": "Title"
+        }, 
+        "position": {
+          "shrink": 0, 
+          "basis": "20px"
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.title"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "style": {
+            "gap": "17.5px"
+          }
+        }, 
+        "children": [
+          {
+            "type": "ia.container.flex", 
+            "props": {
+              "alignItems": "center", 
+              "direction": "column"
+            }, 
+            "children": [
+              {
+                "type": "ia.display.view", 
+                "props": {
+                  "path": "Main/Projects/VerCore/PopUps/EmbeddedViews/SVGMovingAnalogIndicator/SVGMovingAnalogIndicator", 
+                  "style": {
+                    "width": "50px"
+                  }
+                }, 
+                "meta": {
+                  "name": "MovingAnalogIndicator"
+                }, 
+                "position": {
+                  "grow": 1, 
+                  "basis": "90px"
+                }, 
+                "propConfig": {
+                  "props.params": {
+                    "binding": {
+                      "transforms": [
+                        {
+                          "code": "\tparams = {key: theValue for key, theValue in value.get('movingAnalogIndicator').iteritems()}\n\t\n\tparams['minValue'] = value.get('minValue')\n\tparams['maxValue'] = value.get('maxValue')\n\tparams['processValue'] = value.get('processValue')\n\t\n\treturn params", 
+                          "type": "script"
+                        }
+                      ], 
+                      "type": "expr-struct", 
+                      "config": {
+                        "struct": {
+                          "maxValue": "{view.custom.engHigh}", 
+                          "processValue": "{view.custom.currentValue}", 
+                          "minValue": "{view.custom.engLow}", 
+                          "movingAnalogIndicator": "{view.params.movingAnalogIndicator}"
+                        }, 
+                        "waitOnAll": true
+                      }
+                    }
+                  }
+                }
+              }, 
+              {
+                "type": "ia.display.label", 
+                "props": {
+                  "style": {
+                    "classes": "Main/Overview/kpi-details/current-value"
+                  }
+                }, 
+                "meta": {
+                  "name": "CurrentValue"
+                }, 
+                "position": {
+                  "shrink": 0
+                }, 
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "expr", 
+                      "config": {
+                        "expression": "if({view.custom.engUnits}='%',\r\nconcat(numberFormat({view.custom.currentValue} * 100.0, {view.params.numberFormat}), {view.custom.engUnits}),\r\nconcat(numberFormat({view.custom.currentValue}, {view.params.numberFormat}), {view.custom.engUnits}))"
+                      }
+                    }
+                  }
+                }
+              }
+            ], 
+            "meta": {
+              "name": "IndicatorAndValue"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.params.currentValueBasis"
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.container.flex", 
+            "props": {
+              "style": {
+                "gap": "15px"
+              }, 
+              "direction": "column"
+            }, 
+            "children": [
+              {
+                "type": "ia.display.view", 
+                "props": {
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Trend/Main"
+                }, 
+                "meta": {
+                  "name": "TopTrend"
+                }, 
+                "position": {
+                  "grow": 1, 
+                  "basis": "120px"
+                }, 
+                "propConfig": {
+                  "props.params.trendColor": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.trend.lineColor"
+                      }
+                    }
+                  }, 
+                  "props.params.numberFormat": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.numberFormat"
+                      }
+                    }
+                  }, 
+                  "props.params.tagUnits": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.custom.engUnits"
+                      }
+                    }
+                  }, 
+                  "props.params.tagPath": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.tagPath"
+                      }
+                    }
+                  }, 
+                  "props.params.rangeSelected": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "bidirectional": true, 
+                        "path": "view.params.rangesSelected[0]"
+                      }
+                    }
+                  }, 
+                  "props.params.desired": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.trend.desired"
+                      }
+                    }
+                  }
+                }
+              }, 
+              {
+                "type": "ia.display.view", 
+                "props": {
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Trend/Main"
+                }, 
+                "meta": {
+                  "name": "BottomTrend"
+                }, 
+                "position": {
+                  "grow": 1, 
+                  "basis": "120px"
+                }, 
+                "propConfig": {
+                  "props.params.trendColor": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.trend.lineColor"
+                      }
+                    }
+                  }, 
+                  "props.params.numberFormat": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.numberFormat"
+                      }
+                    }
+                  }, 
+                  "props.params.tagUnits": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.custom.engUnits"
+                      }
+                    }
+                  }, 
+                  "props.params.tagPath": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.tagPath"
+                      }
+                    }
+                  }, 
+                  "props.params.rangeSelected": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "bidirectional": true, 
+                        "path": "view.params.rangesSelected[1]"
+                      }
+                    }
+                  }, 
+                  "props.params.desired": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.params.trend.desired"
+                      }
+                    }
+                  }
+                }
+              }
+            ], 
+            "meta": {
+              "name": "Trends"
+            }, 
+            "position": {
+              "grow": 1
+            }
+          }
+        ], 
+        "meta": {
+          "name": "IndicatorAndTrends"
+        }, 
+        "position": {
+          "grow": 1, 
+          "basis": "212.5px"
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "params.numberFormat": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.currentValueBasis": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.movingAnalogIndicator": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.currentValue": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.engLow": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}.engLow"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.title": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.trend": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.engUnits": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\tif value not in ['n/a', None]:\n\t\treturn value\n\telse:\n\t\treturn ''", 
+            "type": "script"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}.engUnit"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.rangesSelected": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.engHigh": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}.engHigh"
+        }
+      }, 
+      "persistent": true
+    }
+  }
+}

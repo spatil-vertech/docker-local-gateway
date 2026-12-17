@@ -1,0 +1,10 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--callToAction)", 
+      "textAlign": "center", 
+      "fontFamily": "Roboto", 
+      "fontSize": "31px"
+    }
+  }
+}

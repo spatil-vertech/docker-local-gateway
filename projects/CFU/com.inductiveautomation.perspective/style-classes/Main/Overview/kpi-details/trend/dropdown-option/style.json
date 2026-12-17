@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "padding": "7.5px", 
+      "backgroundColor": "#FFFFFF00", 
+      "color": "var(--label)", 
+      "fontFamily": "Roboto", 
+      "fontSize": "13px"
+    }
+  }
+}

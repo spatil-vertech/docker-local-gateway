@@ -1,0 +1,85 @@
+{
+  "custom": {
+    "status": {
+      "style": "Main/Overview/data-hall-performance-grade/status Main/Overview/data-hall-performance-grade/statuses/optimal", 
+      "text": "OPTIMAL"
+    }
+  }, 
+  "params": {
+    "status": "OPTIMAL"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 191, 
+      "height": 53
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "gap": "10px"
+      }
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "paddingRight": "30px", 
+            "paddingLeft": "30px"
+          }
+        }, 
+        "meta": {
+          "name": "Status"
+        }, 
+        "position": {
+          "grow": 1, 
+          "basis": "150px"
+        }, 
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.status.style"
+              }
+            }
+          }, 
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.status.text"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "custom.status": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\t# Define style class used on status label.\n\tstatusLabelStyle = 'Main/Overview/data-hall-performance-grade/status'\n\t\n\t# Define base style class path for the different statuses.\n\tbaseStylePath = 'Main/Overview/data-hall-performance-grade/statuses'\n\t\n\t# Get status text.\n\tstatusText = value\n\t\n\treturn {'text': statusText, 'style': '{labelStyle} {baseStylePath}/{status}'.format(\n\t\tlabelStyle = statusLabelStyle, baseStylePath = baseStylePath, status = statusText.lower().replace(' ', '-'))}", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.status"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.status": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

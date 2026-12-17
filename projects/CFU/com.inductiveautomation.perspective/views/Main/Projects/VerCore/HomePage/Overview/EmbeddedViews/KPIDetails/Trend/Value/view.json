@@ -1,0 +1,82 @@
+{
+  "custom": {}, 
+  "params": {
+    "numberFormat": "#,##0.0", 
+    "name": "MIN", 
+    "value": 13.1
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 136, 
+      "height": 90
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "justify": "center", 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Overview/kpi-details/trend/value/name"
+          }
+        }, 
+        "meta": {
+          "name": "Name"
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.name"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Overview/kpi-details/trend/value/value"
+          }
+        }, 
+        "meta": {
+          "name": "Value"
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "numberFormat({view.params.value}, {view.params.numberFormat})"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "params.numberFormat": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.value": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.name": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

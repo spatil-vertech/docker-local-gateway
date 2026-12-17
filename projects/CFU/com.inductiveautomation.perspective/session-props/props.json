@@ -1,6 +1,14 @@
 {
-  "custom": {},
+  "custom": {
+    "lastActivity": "value"
+  },
   "propConfig": {
+    "custom.lastActivity": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tua.sessionProbe.recordActivity(self.props.id, currentValue.value)"
+      }
+    },
     "props.auth": {
       "access": "PRIVATE",
       "persistent": false

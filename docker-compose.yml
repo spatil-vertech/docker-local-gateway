@@ -12,5 +12,20 @@ services:
     volumes:
       - gateway-data:/usr/local/bin/ignition/data
       - ./projects:/usr/local/bin/ignition/data/projects
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ignition
+      POSTGRES_PASSWORD: ignition
+      POSTGRES_DB: ignition
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
 volumes:
   gateway-data:
+  pg-data:

@@ -1,1368 +1,1320 @@
 {
   "custom": {
     "gap": "10px"
-  }, 
-  "params": {}, 
-  "props": {
-    "defaultSize": {
-      "width": 1920, 
-      "height": 1080
-    }
-  }, 
-  "root": {
-    "type": "ia.container.flex", 
-    "props": {
-      "style": {
-        "padding": "10px", 
-        "overflow": "hidden", 
-        "gap": "10px"
-      }, 
-      "direction": "row"
-    }, 
-    "children": [
-      {
-        "type": "ia.container.flex", 
-        "props": {
-          "style": {
-            "gap": "10px"
-          }, 
-          "direction": "column"
-        }, 
-        "children": [
-          {
-            "type": "ia.container.flex", 
-            "version": 0, 
-            "props": {
-              "style": {
-                "gap": "10px"
-              }, 
-              "direction": "row"
-            }, 
-            "children": [
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {
-                        "high": 0.63, 
-                        "low": 0.57
-                      }
-                    }, 
-                    "rangesSelected": [
-                      "24HR", 
-                      "7DAY"
-                    ], 
-                    "title": "Cooling Capacity", 
-                    "currentValueBasis": "auto", 
-                    "numberFormat": "#,##0.00", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/CoolingCapacity", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)", 
-                        "high": 0.63, 
-                        "low": 0.57
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "CoolingCapacity"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }, 
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {
-                        "high": 1.806, 
-                        "low": 1.224
-                      }
-                    }, 
-                    "rangesSelected": [
-                      "24HR", 
-                      "7DAY"
-                    ], 
-                    "title": "Power Usage Effectiveness (PUE)", 
-                    "currentValueBasis": "auto", 
-                    "numberFormat": "#,##0.00", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/PowerUsageEffectiveness", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)", 
-                        "high": 1.806, 
-                        "low": 1.224
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "PowerUsageEffectiveness"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }, 
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {
-                        "high": 8720, 
-                        "low": 7280
-                      }
-                    }, 
-                    "rangesSelected": [
-                      "24HR", 
-                      "7DAY"
-                    ], 
-                    "title": "IT Load (MW)", 
-                    "currentValueBasis": "115px", 
-                    "numberFormat": "#,##0.0", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/ItLaodMw", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)", 
-                        "high": 8720, 
-                        "low": 7280
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "TotalFacilityLoad"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }
-            ], 
-            "meta": {
-              "name": "Row1"
-            }, 
-            "position": {
-              "grow": 1, 
-              "shrink": 1, 
-              "basis": "0px"
-            }
-          }, 
-          {
-            "type": "ia.container.flex", 
-            "version": 0, 
-            "props": {
-              "style": {
-                "gap": "10px"
-              }, 
-              "direction": "row"
-            }, 
-            "children": [
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {
-                        "high": 0.944, 
-                        "low": 0.836
-                      }
-                    }, 
-                    "rangesSelected": [
-                      "24HR", 
-                      "7DAY"
-                    ], 
-                    "title": "UPS Capacity", 
-                    "currentValueBasis": "auto", 
-                    "numberFormat": "#,##0.00", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/UpsCapacity", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)", 
-                        "high": 0.944, 
-                        "low": 0.836
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "UpsCapacity"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }, 
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {
-                        "high": 8.04, 
-                        "low": 2.16
-                      }
-                    }, 
-                    "rangesSelected": [
-                      "7DAY", 
-                      "30DAY"
-                    ], 
-                    "title": "Water Usage Effectiveness (WUE)", 
-                    "currentValueBasis": "380px", 
-                    "numberFormat": "#,##0.00", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/WaterUsageEffectiveness", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)", 
-                        "high": 8.04, 
-                        "low": 2.16
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "WaterUsageEffectiveness"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }, 
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {}
-                    }, 
-                    "rangesSelected": [
-                      "24HR", 
-                      "7DAY"
-                    ], 
-                    "title": "Cold Aisle Average Temp", 
-                    "currentValueBasis": "auto", 
-                    "numberFormat": "#,##0.0", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/CaMeanTemperature", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)"
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "ColdAisleAverageTemp"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }, 
-                "propConfig": {
-                  "props.params.trend.desired.high": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaHigh"
-                      }
-                    }
-                  }, 
-                  "props.params.movingAnalogIndicator.desired.low": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaLow"
-                      }
-                    }
-                  }, 
-                  "custom.slaCaLow": {
-                    "binding": {
-                      "type": "tag", 
-                      "config": {
-                        "fallbackDelay": 2.5, 
-                        "mode": "direct", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaLowTemp"
-                      }
-                    }
-                  }, 
-                  "props.params.trend.desired.low": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaLow"
-                      }
-                    }
-                  }, 
-                  "props.params.movingAnalogIndicator.desired.high": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaHigh"
-                      }
-                    }
-                  }, 
-                  "custom.slaCaHigh": {
-                    "binding": {
-                      "type": "tag", 
-                      "config": {
-                        "fallbackDelay": 2.5, 
-                        "mode": "direct", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaHighTemp"
-                      }
-                    }
-                  }
-                }
-              }
-            ], 
-            "meta": {
-              "name": "Row2"
-            }, 
-            "position": {
-              "grow": 1, 
-              "shrink": 1, 
-              "basis": "0px"
-            }
-          }, 
-          {
-            "type": "ia.container.flex", 
-            "version": 0, 
-            "props": {
-              "style": {
-                "gap": "10px"
-              }, 
-              "direction": "row"
-            }, 
-            "children": [
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {
-                        "high": 1.98, 
-                        "low": 1.62
-                      }
-                    }, 
-                    "rangesSelected": [
-                      "7DAY", 
-                      "30DAY"
-                    ], 
-                    "title": "Carbon Usage Effectiveness (CUE)", 
-                    "currentValueBasis": "auto", 
-                    "numberFormat": "#,##0.00", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/CarbonUsageEffectiveness", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)", 
-                        "high": 1.98, 
-                        "low": 1.62
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "CarbonUsageEffectiveness"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }, 
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {
-                        "high": 8.1, 
-                        "low": 7.8
-                      }
-                    }, 
-                    "rangesSelected": [
-                      "24HR", 
-                      "7DAY"
-                    ], 
-                    "title": "Energy Efficiency Ratio", 
-                    "currentValueBasis": "auto", 
-                    "numberFormat": "#,##0.000", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/EnergyEfficiencyRatio", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)", 
-                        "high": 8.1, 
-                        "low": 7.8
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "EnergyEfficiencyRatio"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }, 
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "trend": {
-                      "lineColor": "var(--callToAction)", 
-                      "desired": {}
-                    }, 
-                    "rangesSelected": [
-                      "24HR", 
-                      "7DAY"
-                    ], 
-                    "title": "Cold Aisle Maximum Temp", 
-                    "currentValueBasis": "auto", 
-                    "numberFormat": "#,##0.0", 
-                    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/HottestCaTemperature", 
-                    "movingAnalogIndicator": {
-                      "indicator": {
-                        "color": "var(--label)", 
-                        "reverse": false, 
-                        "stroke": {
-                          "color": "var(--neutral-100)", 
-                          "width": 0
-                        }, 
-                        "size": 5
-                      }, 
-                      "defaultRangeColor": "var(--neutral-10)", 
-                      "setpoint": {
-                        "color": "var(--neutral-10)", 
-                        "stroke": {
-                          "color": "var(--info)", 
-                          "width": 0.5
-                        }, 
-                        "value": null
-                      }, 
-                      "alarms": {
-                        "inactiveRangeColor": "var(--neutral-60)", 
-                        "level1": {
-                          "highHigh": null, 
-                          "rangeColor": "var(--error)", 
-                          "lowLow": null
-                        }, 
-                        "level2": {
-                          "rangeColor": "var(--warningSecondary)", 
-                          "high": null, 
-                          "low": null
-                        }
-                      }, 
-                      "label": {
-                        "visible": false, 
-                        "format": "#,##0", 
-                        "style": {
-                          "classes": "", 
-                          "fill": "var(--neutral-100)", 
-                          "fontSize": 4
-                        }, 
-                        "position": {
-                          "verticalOffset": 1, 
-                          "horizontalOffset": 1, 
-                          "applyOffsetsOnlyWhenLabelVisible": true
-                        }
-                      }, 
-                      "desired": {
-                        "rangeColor": "var(--callToAction)"
-                      }, 
-                      "rangesBar": {
-                        "stroke": {
-                          "color": "var(--neutral-50)", 
-                          "width": 0.2
-                        }, 
-                        "size": 5, 
-                        "verticalDisplay": true
-                      }, 
-                      "interlocks": {
-                        "rangeColor": "var(--neutral-100)", 
-                        "high": null, 
-                        "low": null
-                      }
-                    }
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
-                }, 
-                "meta": {
-                  "name": "ColdAisleMaximumTemp"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }, 
-                "propConfig": {
-                  "props.params.trend.desired.high": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaHigh"
-                      }
-                    }
-                  }, 
-                  "props.params.movingAnalogIndicator.desired.low": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaLow"
-                      }
-                    }
-                  }, 
-                  "custom.slaCaLow": {
-                    "binding": {
-                      "type": "tag", 
-                      "config": {
-                        "fallbackDelay": 2.5, 
-                        "mode": "direct", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaLowTemp"
-                      }
-                    }
-                  }, 
-                  "props.params.trend.desired.low": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaLow"
-                      }
-                    }
-                  }, 
-                  "props.params.movingAnalogIndicator.desired.high": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "this.custom.slaCaHigh"
-                      }
-                    }
-                  }, 
-                  "custom.slaCaHigh": {
-                    "binding": {
-                      "type": "tag", 
-                      "config": {
-                        "fallbackDelay": 2.5, 
-                        "mode": "direct", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaHighTemp"
-                      }
-                    }
-                  }
-                }
-              }
-            ], 
-            "meta": {
-              "name": "Row3"
-            }, 
-            "position": {
-              "grow": 1, 
-              "shrink": 1, 
-              "basis": "0px"
-            }
-          }
-        ], 
-        "meta": {
-          "name": "KpiTrends"
-        }, 
-        "position": {
-          "grow": 5, 
-          "shrink": 1, 
-          "basis": "0px"
-        }, 
-        "propConfig": {
-          "props.style.gap": {
-            "binding": {
-              "type": "property", 
-              "config": {
-                "path": "view.custom.gap"
-              }
-            }
-          }
-        }
-      }, 
-      {
-        "type": "ia.container.flex", 
-        "props": {
-          "style": {
-            "gap": "10px"
-          }, 
-          "direction": "row"
-        }, 
-        "children": [
-          {
-            "type": "ia.container.flex", 
-            "props": {
-              "style": {
-                "gap": "10px"
-              }, 
-              "direction": "column"
-            }, 
-            "children": [
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "tagPath": "[default]VerInc/VerCore/Site1/Site/AverageCompositePerformanceIndex", 
-                    "fontSize": "33px"
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/SimpleGauge"
-                }, 
-                "meta": {
-                  "name": "CompositePerformanceIndex"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }, 
-              {
-                "type": "ia.display.view", 
-                "props": {
-                  "params": {
-                    "site": "[default]VerInc/VerCore/Site1"
-                  }, 
-                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/Main"
-                }, 
-                "meta": {
-                  "name": "DataHallPerformanceGrade"
-                }, 
-                "position": {
-                  "grow": 2, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }
-              }
-            ], 
-            "meta": {
-              "name": "Column1"
-            }, 
-            "position": {
-              "grow": 1, 
-              "shrink": 1, 
-              "basis": "0px"
-            }, 
-            "propConfig": {
-              "props.style.gap": {
-                "binding": {
-                  "type": "property", 
-                  "config": {
-                    "path": "view.custom.gap"
-                  }
-                }
-              }
-            }
-          }, 
-          {
-            "type": "ia.container.flex", 
-            "props": {
-              "style": {
-                "gap": "10px"
-              }, 
-              "direction": "column"
-            }, 
-            "children": [
-              {
-                "type": "ia.container.flex", 
-                "props": {
-                  "style": {
-                    "gap": "10px"
-                  }, 
-                  "direction": "column"
-                }, 
-                "children": [
-                  {
-                    "type": "ia.display.view", 
-                    "props": {
-                      "params": {
-                        "title": "Location", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/Site/Details/Location", 
-                        "isNumeric": false
-                      }, 
-                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
-                    }, 
-                    "meta": {
-                      "name": "Location"
-                    }, 
-                    "position": {
-                      "grow": 1, 
-                      "shrink": 1, 
-                      "basis": "0px"
-                    }
-                  }, 
-                  {
-                    "type": "ia.display.view", 
-                    "props": {
-                      "params": {
-                        "title": "Devices Online", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/Site/Details/DevicesOnline", 
-                        "isNumeric": true
-                      }, 
-                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
-                    }, 
-                    "meta": {
-                      "name": "DevicesOnline"
-                    }, 
-                    "position": {
-                      "grow": 1, 
-                      "shrink": 1, 
-                      "basis": "0px"
-                    }
-                  }, 
-                  {
-                    "type": "ia.display.view", 
-                    "props": {
-                      "params": {
-                        "title": "Hot Aisle Mean Temp", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/Site/HottestHaTemperature", 
-                        "isNumeric": true
-                      }, 
-                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
-                    }, 
-                    "meta": {
-                      "name": "HaMeanTemp"
-                    }, 
-                    "position": {
-                      "grow": 1, 
-                      "shrink": 1, 
-                      "basis": "0px"
-                    }
-                  }, 
-                  {
-                    "type": "ia.display.view", 
-                    "props": {
-                      "params": {
-                        "title": "Hot Aisle Max Temp", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/Site/HottestHaTemperature", 
-                        "isNumeric": true
-                      }, 
-                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
-                    }, 
-                    "meta": {
-                      "name": "HaMaxTemp"
-                    }, 
-                    "position": {
-                      "grow": 1, 
-                      "shrink": 1, 
-                      "basis": "0px"
-                    }
-                  }, 
-                  {
-                    "type": "ia.display.view", 
-                    "props": {
-                      "params": {
-                        "title": "Outdoor Dry Bulb Temp", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/Site/OutdoorDryBulbTemperature", 
-                        "isNumeric": true
-                      }, 
-                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
-                    }, 
-                    "meta": {
-                      "name": "OutdoorDryBulbTemp"
-                    }, 
-                    "position": {
-                      "grow": 1, 
-                      "shrink": 1, 
-                      "basis": "0px"
-                    }
-                  }, 
-                  {
-                    "type": "ia.display.view", 
-                    "props": {
-                      "params": {
-                        "title": "Outdoor Relative Humidity", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/Site/OutdoorRelativeHumidity", 
-                        "isNumeric": true
-                      }, 
-                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
-                    }, 
-                    "meta": {
-                      "name": "OutdoorRelativeHumidity"
-                    }, 
-                    "position": {
-                      "grow": 1, 
-                      "shrink": 0, 
-                      "basis": "260px"
-                    }
-                  }, 
-                  {
-                    "type": "ia.display.view", 
-                    "props": {
-                      "params": {
-                        "title": "24HR Alarm Count", 
-                        "tagPath": "[default]VerInc/VerCore/Site1/Site/Details/24HrAlarmCount", 
-                        "isNumeric": true
-                      }, 
-                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
-                    }, 
-                    "meta": {
-                      "name": "AlarmCount"
-                    }, 
-                    "position": {
-                      "grow": 1, 
-                      "shrink": 1, 
-                      "basis": "0px"
-                    }
-                  }
-                ], 
-                "meta": {
-                  "name": "Metrics"
-                }, 
-                "position": {
-                  "grow": 1, 
-                  "shrink": 1, 
-                  "basis": "0px"
-                }, 
-                "propConfig": {
-                  "props.style.gap": {
-                    "binding": {
-                      "type": "property", 
-                      "config": {
-                        "path": "view.custom.gap"
-                      }
-                    }
-                  }
-                }
-              }
-            ], 
-            "meta": {
-              "name": "Column2"
-            }, 
-            "position": {
-              "grow": 1, 
-              "shrink": 1, 
-              "basis": "0px"
-            }
-          }
-        ], 
-        "meta": {
-          "name": "Kpis"
-        }, 
-        "position": {
-          "grow": 2, 
-          "shrink": 1, 
-          "basis": "0px"
-        }, 
-        "propConfig": {
-          "props.style.gap": {
-            "binding": {
-              "type": "property", 
-              "config": {
-                "path": "view.custom.gap"
-              }
-            }
-          }
-        }
-      }
-    ], 
-    "meta": {
-      "name": "root"
-    }, 
-    "propConfig": {
-      "props.style.gap": {
-        "binding": {
-          "type": "property", 
-          "config": {
-            "path": "view.custom.gap"
-          }
-        }
-      }
-    }
-  }, 
+  },
+  "params": {},
   "propConfig": {
     "custom.gap": {
       "persistent": true
     }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "CoolingCapacity"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "auto",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "high": 0.63,
+                        "low": 0.57,
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.00",
+                    "rangesSelected": [
+                      "24HR",
+                      "7DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/CoolingCapacity",
+                    "title": "Cooling Capacity",
+                    "trend": {
+                      "desired": {
+                        "high": 0.63,
+                        "low": 0.57
+                      },
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "PowerUsageEffectiveness"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "auto",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "high": 1.806,
+                        "low": 1.224,
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.00",
+                    "rangesSelected": [
+                      "24HR",
+                      "7DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/PowerUsageEffectiveness",
+                    "title": "Power Usage Effectiveness (PUE)",
+                    "trend": {
+                      "desired": {
+                        "high": 1.806,
+                        "low": 1.224
+                      },
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "TotalFacilityLoad"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "115px",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "high": 8720,
+                        "low": 7280,
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.0",
+                    "rangesSelected": [
+                      "24HR",
+                      "7DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/ItLaodMw",
+                    "title": "IT Load (MW)",
+                    "trend": {
+                      "desired": {
+                        "high": 8720,
+                        "low": 7280
+                      },
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Row1"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "UpsCapacity"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "auto",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "high": 0.944,
+                        "low": 0.836,
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.00",
+                    "rangesSelected": [
+                      "24HR",
+                      "7DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/UpsCapacity",
+                    "title": "UPS Capacity",
+                    "trend": {
+                      "desired": {
+                        "high": 0.944,
+                        "low": 0.836
+                      },
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "WaterUsageEffectiveness"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "380px",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "high": 8.04,
+                        "low": 2.16,
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.00",
+                    "rangesSelected": [
+                      "7DAY",
+                      "30DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/WaterUsageEffectiveness",
+                    "title": "Water Usage Effectiveness (WUE)",
+                    "trend": {
+                      "desired": {
+                        "high": 8.04,
+                        "low": 2.16
+                      },
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "ColdAisleAverageTemp"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "custom.slaCaHigh": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaHighTemp"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "custom.slaCaLow": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaLowTemp"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.params.movingAnalogIndicator.desired.high": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaHigh"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.movingAnalogIndicator.desired.low": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaLow"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.trend.desired.high": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaHigh"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.trend.desired.low": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaLow"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "auto",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.0",
+                    "rangesSelected": [
+                      "24HR",
+                      "7DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/CaMeanTemperature",
+                    "title": "Cold Aisle Average Temp",
+                    "trend": {
+                      "desired": {},
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Row2"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "CarbonUsageEffectiveness"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "auto",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "high": 1.98,
+                        "low": 1.62,
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.00",
+                    "rangesSelected": [
+                      "7DAY",
+                      "30DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/CarbonUsageEffectiveness",
+                    "title": "Carbon Usage Effectiveness (CUE)",
+                    "trend": {
+                      "desired": {
+                        "high": 1.98,
+                        "low": 1.62
+                      },
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EnergyEfficiencyRatio"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "auto",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "high": 8.1,
+                        "low": 7.8,
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.000",
+                    "rangesSelected": [
+                      "24HR",
+                      "7DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/EnergyEfficiencyRatio",
+                    "title": "Energy Efficiency Ratio",
+                    "trend": {
+                      "desired": {
+                        "high": 8.1,
+                        "low": 7.8
+                      },
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "ColdAisleMaximumTemp"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "custom.slaCaHigh": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaHighTemp"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "custom.slaCaLow": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/SlaCaLowTemp"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.params.movingAnalogIndicator.desired.high": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaHigh"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.movingAnalogIndicator.desired.low": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaLow"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.trend.desired.high": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaHigh"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.trend.desired.low": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.slaCaLow"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "currentValueBasis": "auto",
+                    "movingAnalogIndicator": {
+                      "alarms": {
+                        "inactiveRangeColor": "var(--neutral-60)",
+                        "level1": {
+                          "highHigh": null,
+                          "lowLow": null,
+                          "rangeColor": "var(--error)"
+                        },
+                        "level2": {
+                          "high": null,
+                          "low": null,
+                          "rangeColor": "var(--warningSecondary)"
+                        }
+                      },
+                      "defaultRangeColor": "var(--neutral-10)",
+                      "desired": {
+                        "rangeColor": "var(--callToAction)"
+                      },
+                      "indicator": {
+                        "color": "var(--label)",
+                        "reverse": false,
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-100)",
+                          "width": 0
+                        }
+                      },
+                      "interlocks": {
+                        "high": null,
+                        "low": null,
+                        "rangeColor": "var(--neutral-100)"
+                      },
+                      "label": {
+                        "format": "#,##0",
+                        "position": {
+                          "applyOffsetsOnlyWhenLabelVisible": true,
+                          "horizontalOffset": 1,
+                          "verticalOffset": 1
+                        },
+                        "style": {
+                          "classes": "",
+                          "fill": "var(--neutral-100)",
+                          "fontSize": 4
+                        },
+                        "visible": false
+                      },
+                      "rangesBar": {
+                        "size": 5,
+                        "stroke": {
+                          "color": "var(--neutral-50)",
+                          "width": 0.2
+                        },
+                        "verticalDisplay": true
+                      },
+                      "setpoint": {
+                        "color": "var(--neutral-10)",
+                        "stroke": {
+                          "color": "var(--info)",
+                          "width": 0.5
+                        },
+                        "value": null
+                      }
+                    },
+                    "numberFormat": "#,##0.0",
+                    "rangesSelected": [
+                      "24HR",
+                      "7DAY"
+                    ],
+                    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/DataHall/HottestCaTemperature",
+                    "title": "Cold Aisle Maximum Temp",
+                    "trend": {
+                      "desired": {},
+                      "lineColor": "var(--callToAction)"
+                    }
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/KPIDetails/Main"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Row3"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "KpiTrends"
+        },
+        "position": {
+          "basis": "0px",
+          "grow": 5
+        },
+        "propConfig": {
+          "props.style.gap": {
+            "binding": {
+              "config": {
+                "path": "view.custom.gap"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "CompositePerformanceIndex"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "fontSize": "33px",
+                    "tagPath": "[default]VerInc/VerCore/Site1/Site/AverageCompositePerformanceIndex"
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/SimpleGauge"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "DataHallPerformanceGrade"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 2
+                },
+                "props": {
+                  "params": {
+                    "site": "[default]VerInc/VerCore/Site1"
+                  },
+                  "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/DataHallPerformanceGrade/Main"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Column1"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.gap": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.gap"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Location"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "isNumeric": false,
+                        "tagPath": "[default]VerInc/VerCore/Site1/Site/Details/Location",
+                        "title": "Location"
+                      },
+                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "DevicesOnline"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "isNumeric": true,
+                        "tagPath": "[default]VerInc/VerCore/Site1/Site/Details/DevicesOnline",
+                        "title": "Devices Online"
+                      },
+                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "HaMeanTemp"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "isNumeric": true,
+                        "tagPath": "[default]VerInc/VerCore/Site1/Site/HottestHaTemperature",
+                        "title": "Hot Aisle Mean Temp"
+                      },
+                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "HaMaxTemp"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "isNumeric": true,
+                        "tagPath": "[default]VerInc/VerCore/Site1/Site/HottestHaTemperature",
+                        "title": "Hot Aisle Max Temp"
+                      },
+                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "OutdoorDryBulbTemp"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "isNumeric": true,
+                        "tagPath": "[default]VerInc/VerCore/Site1/Site/OutdoorDryBulbTemperature",
+                        "title": "Outdoor Dry Bulb Temp"
+                      },
+                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "OutdoorRelativeHumidity"
+                    },
+                    "position": {
+                      "basis": "260px",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "props": {
+                      "params": {
+                        "isNumeric": true,
+                        "tagPath": "[default]VerInc/VerCore/Site1/Site/OutdoorRelativeHumidity",
+                        "title": "Outdoor Relative Humidity"
+                      },
+                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "AlarmCount"
+                    },
+                    "position": {
+                      "basis": "0px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "isNumeric": true,
+                        "tagPath": "[default]VerInc/VerCore/Site1/Site/Details/24HrAlarmCount",
+                        "title": "24HR Alarm Count"
+                      },
+                      "path": "Main/Projects/VerCore/HomePage/Overview/EmbeddedViews/LabelAndValue"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Metrics"
+                },
+                "position": {
+                  "basis": "0px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.style.gap": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.gap"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Column2"
+            },
+            "position": {
+              "basis": "0px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Kpis"
+        },
+        "position": {
+          "basis": "0px",
+          "grow": 2
+        },
+        "propConfig": {
+          "props.style.gap": {
+            "binding": {
+              "config": {
+                "path": "view.custom.gap"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.gap": {
+        "binding": {
+          "config": {
+            "path": "view.custom.gap"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "overflow": "hidden",
+        "padding": "10px"
+      }
+    },
+    "type": "ia.container.flex"
   }
 }

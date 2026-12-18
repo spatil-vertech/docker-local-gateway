@@ -1,0 +1,99 @@
+{
+  "custom": {
+    "stylePath": [
+      "", 
+      "Main/Devices/singleline/equipment/common/alarmPriority/low", 
+      "", 
+      "Main/Devices/singleline/equipment/common/alarmPriority/high", 
+      ""
+    ], 
+    "iconPath": [
+      "", 
+      "material/warning", 
+      "", 
+      "material/notification_important", 
+      ""
+    ]
+  }, 
+  "params": {
+    "basis": "30px", 
+    "priority": 3
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 40, 
+      "height": 40
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.icon", 
+        "meta": {
+          "name": "Icon"
+        }, 
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "transforms": [
+                {
+                  "expression": "if({view.params.priority} != \"\", {value}[{view.params.priority}], \"\")", 
+                  "type": "expression"
+                }
+              ], 
+              "type": "property", 
+              "config": {
+                "path": "view.custom.stylePath"
+              }
+            }
+          }, 
+          "props.path": {
+            "binding": {
+              "transforms": [
+                {
+                  "expression": "if({view.params.priority} != \"\", {value}[{view.params.priority}], \"\")", 
+                  "type": "expression"
+                }
+              ], 
+              "type": "property", 
+              "config": {
+                "path": "view.custom.iconPath"
+              }
+            }
+          }, 
+          "position.basis": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.basis"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }, 
+  "propConfig": {
+    "params.priority": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.iconPath": {
+      "persistent": true
+    }, 
+    "params.basis": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.stylePath": {
+      "persistent": true
+    }
+  }
+}

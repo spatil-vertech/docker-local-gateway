@@ -1,0 +1,253 @@
+{
+  "custom": {
+    "active": false, 
+    "alarmPriority": 0, 
+    "deviceName": "GEN1A", 
+    "voltage": 0, 
+    "current": 0, 
+    "popupTitle": "Site 1 - Data Hall 1 - Section 1 - GEN 1A", 
+    "power": 0, 
+    "status": "Standby"
+  }, 
+  "params": {
+    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/Section1/GEN/GEN1A"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 237, 
+      "height": 128
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "justify": "space-evenly", 
+      "style": {
+        "overflow": "hidden"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base"
+          }
+        }, 
+        "meta": {
+          "name": "DeviceName"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.deviceName"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base"
+          }
+        }, 
+        "meta": {
+          "name": "DeviceStatus"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.custom.status}"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }, 
+    "events": {
+      "dom": {
+        "onClick": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\tviewPath = \"Main/Projects/VerCore/PopUps/Devices/GenFp\"\n\ttagPath = self.view.params.tagPath\n\tpopupTitle = self.view.custom.popupTitle\n\tviewParams = {\"tagPath\": tagPath}\n\n\tpayload = {\n\t\t  'command' : 'openPopup'\n\t\t, 'self': self\n\t\t, 'event': event\n\t\t, 'parameters': {\n\t\t\t'id' : tagPath\n\t\t\t, 'view': viewPath\n\t\t\t, 'params': viewParams\n\t\t\t, 'title' : popupTitle\n\t\t\t, 'resizable': False\n\t\t\t, 'modal': True\n\t\t\t, 'showCloseIcon': False\n\t\t}\n\t}\n\t\n\tsystem.perspective.sendMessage('pan-zoom-iframe-clicked', payload, scope = 'session')"
+          }
+        }
+      }
+    }, 
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "type": "expr", 
+          "config": {
+            "expression": "if({view.custom.active},\"Main/Devices/singleline/equipment/device/on Main/Devices/framework/clickable\", \"Main/Devices/singleline/equipment/device/off Main/Devices/framework/clickable\")"
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.alarmPriority": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\ttagPath = value.tagPath\n\talarmMap = {\n\t\t\t\"Low\": 1,\n\t\t\t\"High\": 3\n\t\t}\n\treturn max(set([alarmMap.get(str(alarm.get(\"priority\"))) for alarm in system.alarm.queryStatus(state=[\"ActiveUnacked\", \"ActiveAcked\"], path=[\"*%s*\" % tagPath.rsplit(\"]\",1)[1]])] + [0]))", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "watchdog": "{[default]Exchange/DataCenter/Watchdog/rate10sec}", 
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "waitOnAll": true
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.current": {
+      "binding": {
+        "transforms": [
+          {
+            "expression": "round({value},2)", 
+            "type": "expression"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Metering/AvgCurrent"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.voltage": {
+      "binding": {
+        "transforms": [
+          {
+            "expression": "round({value},1)", 
+            "type": "expression"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Metering/AvgVoltageLL"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.power": {
+      "binding": {
+        "transforms": [
+          {
+            "expression": "round({value},2)", 
+            "type": "expression"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Power/RealPowerTotal"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.status": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/Status"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.active": {
+      "binding": {
+        "transforms": [
+          {
+            "expression": "{value}='Running'", 
+            "type": "expression"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/State"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.popupTitle": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Info/PopupTitle"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.deviceName": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\treturn value.rsplit(\"/\",1)[1]", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }, 
+      "persistent": true
+    }
+  }
+}

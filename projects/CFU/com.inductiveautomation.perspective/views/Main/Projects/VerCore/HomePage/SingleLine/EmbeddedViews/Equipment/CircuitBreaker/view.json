@@ -1,0 +1,669 @@
+{
+  "custom": {
+    "realPowerTotal": {}, 
+    "svg": {
+      "vertical": {
+        "viewBox": "0 0 1.5818707 5.6281157", 
+        "elements": [
+          {
+            "type": "defs", 
+            "elements": [
+              {
+                "type": "clipPath", 
+                "clipPathUnits": "userSpaceOnUse", 
+                "elements": [
+                  {
+                    "d": "M 0,1224.0599 H 792 V 0.05994 H 0 Z", 
+                    "type": "path", 
+                    "transform": "translate(0,2.1000001e-5)", 
+                    "name": "path486-3", 
+                    "id": "path486-3"
+                  }
+                ], 
+                "name": "clipPath486-4", 
+                "id": "clipPath486-4"
+              }
+            ], 
+            "name": "defs1", 
+            "id": "defs1"
+          }, 
+          {
+            "d": "M 0.56755104,0.53055378 V 2.2059067 m 3e-6,-2.16327692 -0.524923,0.713307 m 0.524923,-0.713307 0.52458096,0.713307 M 0.56755104,0.53053978 0.04262804,1.2442127 M 0.56755104,0.53053978 1.092132,1.2442127 m -0.5245813,2.133953 v 1.719446 m 0,-1.4e-5 0.524581,-0.713673 m -0.524581,0.713673 -0.524923,-0.713673 m 0.524923,1.201561 -0.524923,-0.713306 m 0.524923,0.713306 0.524581,-0.713306 M 0.95172204,3.3781517 C 1.275216,3.3732517 1.533816,3.1065267 1.528885,2.7826657 1.523585,2.4662317 1.268178,2.2108237 0.95172204,2.2058917", 
+            "fill": {
+              "paint": "transparent"
+            }, 
+            "type": "path", 
+            "stroke": {
+              "linecap": "round", 
+              "miterlimit": "4", 
+              "width": "0.105833", 
+              "dasharray": "none", 
+              "opacity": "1", 
+              "linejoin": "round"
+            }, 
+            "name": "Top", 
+            "id": "Top"
+          }
+        ]
+      }, 
+      "horizontal": {
+        "viewBox": "0 0 5.6052977 1.548768", 
+        "elements": [
+          {
+            "type": "defs", 
+            "elements": [
+              {
+                "type": "clipPath", 
+                "clipPathUnits": "userSpaceOnUse", 
+                "elements": [
+                  {
+                    "d": "M 0,1224.0599 H 792 V 0.05994 H 0 Z", 
+                    "type": "path", 
+                    "transform": "translate(0,2.1000001e-5)", 
+                    "name": "path486-3", 
+                    "id": "path486-3"
+                  }
+                ], 
+                "name": "clipPath486-4", 
+                "id": "clipPath486-4"
+              }
+            ], 
+            "name": "defs1", 
+            "id": "defs1"
+          }, 
+          {
+            "d": "M 0.51914485,0.99262394 H 2.1944978 m -2.16327695,-3e-6 0.713307,0.52492296 m -0.713307,-0.52492296 0.713307,-0.5245809 M 0.51913085,0.99262394 1.2328038,1.5175469 M 0.51913085,0.99262394 1.2328038,0.46804304 m 2.133953,0.5245812 h 1.719446 m -1.4e-5,0 -0.713673,-0.5245809 m 0.713673,0.5245809 -0.713673,0.52492296 M 5.5740768,0.99262424 4.8607708,1.5175472 m 0.713306,-0.52492296 -0.713306,-0.5245809 m -1.494028,0.1404096 c -0.0049,-0.3234939 -0.271625,-0.5820939 -0.595486,-0.5771629 -0.316434,0.0053 -0.571842,0.260707 -0.576774,0.5771629", 
+            "fill": {
+              "paint": "transparent"
+            }, 
+            "type": "path", 
+            "stroke": {
+              "linecap": "round", 
+              "miterlimit": "4", 
+              "width": "0.10583333", 
+              "dasharray": "none", 
+              "opacity": "1", 
+              "linejoin": "round"
+            }, 
+            "name": "Top", 
+            "id": "Top"
+          }
+        ]
+      }
+    }, 
+    "alarmPriority": 0, 
+    "deviceName": "Breaker1A", 
+    "currentAvg": {}, 
+    "popupTitle": "Site 1 - Data Hall 1 - Section 1 - Breaker 1A", 
+    "closed": true, 
+    "maintenanceMode": false, 
+    "tripped": false, 
+    "normally": {
+      "display": true, 
+      "value": "N.C."
+    }, 
+    "status": "closed"
+  }, 
+  "params": {
+    "vertical": false, 
+    "displayData": false, 
+    "reverse": false, 
+    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/Section1/Breaker/Breaker1A", 
+    "unmanaged": false
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 79, 
+      "height": 33
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "overflow": "visible", 
+        "fontSize": "4.5px"
+      }
+    }, 
+    "children": [
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "justify": "center", 
+          "style": {
+            "overflow": "visible", 
+            "user-select": "none"
+          }
+        }, 
+        "children": [
+          {
+            "type": "ia.display.view", 
+            "props": {
+              "path": "Main/Projects/VerCore/HomePage/SingleLine/EmbeddedViews/AlarmIndicator", 
+              "style": {
+                "strokeWidth": "0px"
+              }
+            }, 
+            "meta": {
+              "name": "AlarmIndicator"
+            }, 
+            "position": {
+              "shrink": 0, 
+              "basis": "7.5px"
+            }, 
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "type": "expr", 
+                  "config": {
+                    "expression": "{view.custom.alarmPriority} != 0"
+                  }
+                }
+              }, 
+              "props.params.priority": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.alarmPriority"
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.container.flex", 
+            "props": {
+              "justify": "center", 
+              "direction": "column"
+            }, 
+            "children": [
+              {
+                "type": "ia.display.label", 
+                "meta": {
+                  "name": "Status"
+                }, 
+                "position": {
+                  "shrink": 0
+                }, 
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "transforms": [
+                        {
+                          "code": "\treturn value.upper()", 
+                          "type": "script"
+                        }
+                      ], 
+                      "type": "property", 
+                      "config": {
+                        "path": "view.custom.status"
+                      }
+                    }
+                  }
+                }
+              }, 
+              {
+                "type": "ia.display.label", 
+                "props": {
+                  "style": {
+                    "color": "var(--neutral-70)"
+                  }
+                }, 
+                "meta": {
+                  "name": "Normally"
+                }, 
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.custom.normally.display"
+                      }
+                    }
+                  }, 
+                  "props.text": {
+                    "binding": {
+                      "type": "property", 
+                      "config": {
+                        "path": "view.custom.normally.value"
+                      }
+                    }
+                  }
+                }
+              }
+            ], 
+            "meta": {
+              "name": "StatusAndNormally"
+            }, 
+            "position": {
+              "shrink": 0
+            }
+          }
+        ], 
+        "meta": {
+          "name": "Status"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.params.unmanaged}=False"
+              }
+            }
+          }, 
+          "position.basis": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "if({view.params.vertical}, '20px', '18px')"
+              }
+            }
+          }, 
+          "props.direction": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "if({view.params.vertical}=False, 'row', 'column')"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.shapes.svg", 
+        "props": {
+          "style": {
+            "overflow": "visible"
+          }
+        }, 
+        "meta": {
+          "name": "Symbol"
+        }, 
+        "position": {
+          "shrink": 0, 
+          "basis": "10px"
+        }, 
+        "propConfig": {
+          "props.elements": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "if({view.params.vertical},\r\n{view.custom.svg.vertical.elements},\r\n{view.custom.svg.horizontal.elements})"
+              }
+            }
+          }, 
+          "props.viewBox": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "if({view.params.vertical},\r\n{view.custom.svg.vertical.viewBox},\r\n{view.custom.svg.horizontal.viewBox})"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "justify": "center", 
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/breaker/numeric-value", 
+            "overflow": "visible", 
+            "gap": "1px"
+          }, 
+          "direction": "column"
+        }, 
+        "children": [
+          {
+            "type": "ia.display.label", 
+            "props": {
+              "style": {
+                "overflow": "visible", 
+                "fontSize": "4.5px"
+              }
+            }, 
+            "meta": {
+              "name": "Power"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "transforms": [
+                    {
+                      "code": "\treturn '{value} {units}'.format(value = round(value['value'],1), units = value['units'])", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "expr-struct", 
+                  "config": {
+                    "struct": {
+                      "units": "{view.custom.realPowerTotal.units}", 
+                      "value": "{view.custom.realPowerTotal.value}"
+                    }, 
+                    "waitOnAll": true
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.display.label", 
+            "props": {
+              "style": {
+                "overflow": "visible", 
+                "fontSize": "4.5px"
+              }
+            }, 
+            "meta": {
+              "name": "Current"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "transforms": [
+                    {
+                      "code": "\treturn '{value} {units}'.format(value = round(value['value'],1), units = value['units'])", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "expr-struct", 
+                  "config": {
+                    "struct": {
+                      "units": "{view.custom.currentAvg.units}", 
+                      "value": "{view.custom.currentAvg.value}"
+                    }, 
+                    "waitOnAll": true
+                  }
+                }
+              }
+            }
+          }
+        ], 
+        "meta": {
+          "name": "Data"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.params.displayData"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "tooltip": {
+        "location": "top", 
+        "text": "Breaker is unmanaged"
+      }, 
+      "name": "root"
+    }, 
+    "events": {
+      "dom": {
+        "onClick": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\tviewPath = \"Main/Projects/VerCore/PopUps/Devices/CircuitBreakerFp\"\n\ttagPath = self.view.params.tagPath\n\tisUnmanaged = self.view.params.unmanaged\n\tviewParams = {\"tagPath\": tagPath, \"showClose\": True}\n\tpopupTitle = self.view.custom.popupTitle\n\n\tif isUnmanaged:\n\t\treturn None\n\telse:\n\t\tpayload = {\n\t\t\t  'command' : 'openPopup'\n\t\t\t, 'self': self\n\t\t\t, 'event': event\n\t\t\t, 'parameters': {\n\t\t\t\t'id' : tagPath\n\t\t\t\t, 'view': viewPath\n\t\t\t\t, 'params': viewParams\n\t\t\t\t, 'title' : popupTitle\n\t\t\t\t, 'resizable' : False\n\t\t\t\t, 'modal': True\n\t\t\t\t, 'showCloseIcon': False\n\t\t\t}\n\t\t}\n\t\tsystem.perspective.sendMessage('pan-zoom-iframe-clicked', payload, scope = 'session')"
+          }
+        }
+      }
+    }, 
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "transforms": [
+            {
+              "code": "\tif value != 'unmanaged':\t\n\t\treturn 'Main/Devices/singleline/equipment/breaker/base Main/Devices/singleline/equipment/common/base Main/Devices/framework/clickable Main/Devices/singleline/equipment/breaker/{status}'.format(status = value)\n\telse:\n\t\treturn 'Main/Devices/singleline/equipment/breaker/base Main/Devices/singleline/equipment/common/base Main/Devices/singleline/equipment/breaker/{status}'.format(status = value)", 
+              "type": "script"
+            }
+          ], 
+          "type": "property", 
+          "config": {
+            "path": "view.custom.status"
+          }
+        }
+      }, 
+      "meta.tooltip.enabled": {
+        "binding": {
+          "type": "expr", 
+          "config": {
+            "expression": "{view.params.unmanaged}"
+          }
+        }
+      }, 
+      "props.direction": {
+        "binding": {
+          "transforms": [
+            {
+              "code": "\tif value['vertical']:\n\t\treturn 'row-reverse' if value['reverse'] else 'row'\n\telse:\n\t\treturn 'column' if value['reverse'] else 'column-reverse'", 
+              "type": "script"
+            }
+          ], 
+          "type": "expr-struct", 
+          "config": {
+            "struct": {
+              "vertical": "{view.params.vertical}", 
+              "reverse": "{view.params.reverse}"
+            }, 
+            "waitOnAll": true
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "params.displayData": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.reverse": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.realPowerTotal.value": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Power/RealPowerTotal"
+        }
+      }
+    }, 
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.maintenanceMode": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/IsMaintenanceModeActive"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.normally": {
+      "persistent": true
+    }, 
+    "params.vertical": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.closed": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/IsBreakerClosed"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.alarmPriority": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\talarmMap = {\n\t\t\t\"Low\": 1,\n\t\t\t\"High\": 3\n\t\t}\n\t\n\ttagPath = value['tagPath']\n\t\n\treturn max(set([alarmMap.get(str(alarm.get(\"priority\"))) for alarm in system.alarm.queryStatus(state=[\"ActiveUnacked\", \"ActiveAcked\"], path=[\"*%s*\" % tagPath.rsplit(\"]\",1)[1]])] + [0]))", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "tagPath": "{view.params.tagPath}", 
+            "closed": "{view.custom.closed}", 
+            "maintenanceMode": "{view.custom.maintenanceMode}", 
+            "tripped": "{view.custom.tripped}"
+          }, 
+          "waitOnAll": true
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.currentAvg.units": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Metering/CurrentMean.EngUnit"
+        }
+      }
+    }, 
+    "custom.realPowerTotal.units": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Power/RealPowerTotal.EngUnit"
+        }
+      }
+    }, 
+    "custom.svg": {
+      "persistent": true
+    }, 
+    "custom.tripped": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/IsBreakerTripped"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.realPowerTotal": {
+      "persistent": true
+    }, 
+    "custom.status": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\tif value['unmanaged']:\n\t\treturn 'unmanaged'\n\telse:\t\n\t\tif value['tripped']:\n\t\t\treturn 'tripped'\n\t\telse:\n\t\t\tif value['closed']:\n\t\t\t\treturn 'closed'\n\t\t\telse:\n\t\t\t\treturn 'open'", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "unmanaged": "{view.params.unmanaged}", 
+            "closed": "{view.custom.closed}", 
+            "tripped": "{view.custom.tripped}"
+          }, 
+          "waitOnAll": true
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.popupTitle": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Info/PopupTitle"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.currentAvg.value": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Metering/CurrentMean"
+        }
+      }
+    }, 
+    "custom.currentAvg": {
+      "persistent": true
+    }, 
+    "custom.deviceName": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\treturn value.rsplit(\"/\",1)[1]", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.unmanaged": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

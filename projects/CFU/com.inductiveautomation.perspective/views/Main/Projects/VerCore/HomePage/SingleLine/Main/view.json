@@ -1,0 +1,39 @@
+{
+  "custom": {}, 
+  "params": {}, 
+  "props": {}, 
+  "root": {
+    "type": "ia.container.coord", 
+    "props": {
+      "style": {
+        "touch-action": "none"
+      }
+    }, 
+    "children": [
+      {
+        "type": "ia.display.view", 
+        "props": {
+          "params": {
+            "inputs": {
+              "targetDetailedUrl": "", 
+              "width": 1084.611, 
+              "targetUrl": "/single-line-iframe", 
+              "height": 521.157
+            }
+          }, 
+          "path": "Main/Projects/VerCore/HomePage/SingleLine/EmbeddedViews/PanZoomIframe"
+        }, 
+        "meta": {
+          "name": "PanZoomIframe"
+        }, 
+        "position": {
+          "width": "100%", 
+          "height": "100%"
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }
+  }
+}

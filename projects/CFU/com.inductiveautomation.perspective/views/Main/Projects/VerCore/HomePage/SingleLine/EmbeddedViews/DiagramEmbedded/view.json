@@ -1,0 +1,71 @@
+{
+  "custom": {
+    "pageDimensions": {}
+  }, 
+  "params": {}, 
+  "props": {
+    "defaultSize": {
+      "width": 1084.611, 
+      "height": 521.157
+    }
+  }, 
+  "root": {
+    "type": "ia.container.coord", 
+    "props": {
+      "style": {
+        "backgroundColor": "var(--neutral-10)", 
+        "overflow": "hidden", 
+        "touch-action": "none"
+      }
+    }, 
+    "children": [
+      {
+        "type": "ia.display.view", 
+        "props": {
+          "useDefaultViewWidth": true, 
+          "path": "Main/Projects/VerCore/HomePage/SingleLine/EmbeddedViews/Diagram", 
+          "style": {
+            "overflow": "hidden"
+          }, 
+          "useDefaultViewHeight": true
+        }, 
+        "meta": {
+          "name": "Diagram"
+        }, 
+        "position": {
+          "width": "100%", 
+          "height": "100%"
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }, 
+    "events": {
+      "system": {
+        "onStartup": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\t# This view is shown inside an iframe on the /single-line page.\n\t# Hide the project's shared header and sidebar docks inside the iframe.\n\tif self.page.props.path == '/single-line-iframe':\n\t\tsystem.perspective.alterDock('Sidebar', {'handle': 'hide', 'show': 'onDemand'})\n\t\tsystem.perspective.alterDock('Header', {'show': 'onDemand'})\n\t\tsystem.perspective.closeDock('Sidebar')\n\t\tsystem.perspective.closeDock('Header')"
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "custom.pageDimensions": {
+      "binding": {
+        "type": "property", 
+        "config": {
+          "path": "page.props.dimensions"
+        }
+      }, 
+      "persistent": false, 
+      "onChange": {
+        "enabled": null, 
+        "script": "\t# Docks can open after onStartup runs, so hide them again whenever the page size changes.\n\tif self.page.props.path == '/single-line-iframe':\n\t\tsystem.perspective.alterDock('Sidebar', {'handle': 'hide', 'show': 'onDemand'})\n\t\tsystem.perspective.alterDock('Header', {'show': 'onDemand'})\n\t\tsystem.perspective.closeDock('Sidebar')\n\t\tsystem.perspective.closeDock('Header')"
+      }
+    }
+  }
+}

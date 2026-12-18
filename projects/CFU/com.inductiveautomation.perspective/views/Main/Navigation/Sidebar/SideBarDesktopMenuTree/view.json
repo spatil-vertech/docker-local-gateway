@@ -237,6 +237,27 @@
                         "icon": {
                           "path": ""
                         }, 
+                        "text": "EPMS Single Line"
+                      }, 
+                      "enabled": true, 
+                      "target": "/single-line", 
+                      "resetOnClick": false, 
+                      "style": {
+                        "classes": ""
+                      }, 
+                      "items": []
+                    }, 
+                    {
+                      "backActionText": "", 
+                      "visible": true, 
+                      "showHeader": true, 
+                      "navIcon": {
+                        "path": ""
+                      }, 
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        }, 
                         "text": "Reports"
                       }, 
                       "enabled": true, 

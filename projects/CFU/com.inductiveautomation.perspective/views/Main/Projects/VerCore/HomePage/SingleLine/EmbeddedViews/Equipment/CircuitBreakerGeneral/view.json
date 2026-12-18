@@ -1,0 +1,327 @@
+{
+  "custom": {
+    "display": "open", 
+    "alarmPriority": 1, 
+    "deviceName": "Breaker1A", 
+    "closed": true, 
+    "tripped": false, 
+    "normally": {
+      "display": true, 
+      "value": "N.C."
+    }
+  }, 
+  "params": {
+    "vertical": true, 
+    "reverse": false, 
+    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/Section1/Breaker/Breaker1A", 
+    "unmanaged": false
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 59, 
+      "height": 98
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "style": {
+        "overflow": "visible"
+      }
+    }, 
+    "children": [
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "justify": "center", 
+          "style": {
+            "overflow": "visible", 
+            "user-select": "none"
+          }, 
+          "direction": "column"
+        }, 
+        "children": [
+          {
+            "type": "ia.display.label", 
+            "meta": {
+              "name": "Status"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "transforms": [
+                    {
+                      "code": "\treturn value.upper()", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.status"
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.display.label", 
+            "props": {
+              "style": {
+                "color": "var(--neutral-70)"
+              }
+            }, 
+            "meta": {
+              "name": "Normally"
+            }, 
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.normally.display"
+                  }
+                }
+              }, 
+              "props.text": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.normally.value"
+                  }
+                }
+              }
+            }
+          }
+        ], 
+        "meta": {
+          "name": "Status"
+        }, 
+        "position": {
+          "shrink": 0, 
+          "basis": "14px"
+        }, 
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.params.unmanaged}=False"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.shapes.svg", 
+        "props": {
+          "viewBox": "0 0 0.68302281 1.2781138", 
+          "elements": [
+            {
+              "type": "defs", 
+              "elements": [
+                {
+                  "type": "clipPath", 
+                  "clipPathUnits": "userSpaceOnUse", 
+                  "elements": [
+                    {
+                      "d": "M 0,1224.0599 H 792 V 0.05994 H 0 Z", 
+                      "type": "path", 
+                      "transform": "translate(-5.0000006e-7,2.1000001e-5)", 
+                      "name": "path8065-4", 
+                      "id": "path8065-4"
+                    }
+                  ], 
+                  "name": "clipPath8065-6", 
+                  "id": "clipPath8065-6"
+                }
+              ], 
+              "name": "defs1", 
+              "id": "defs1"
+            }, 
+            {
+              "type": "group", 
+              "transform": "translate(-19.147545,-3.6810532)", 
+              "elements": [
+                {
+                  "d": "m 406.06201,669.22406 c -0.014,0.91895 -0.76999,1.64996 -1.68698,1.63593 -0.89801,-0.0129 -1.62302,-0.73798 -1.63602,-1.63593", 
+                  "fill": {
+                    "paint": "transparent"
+                  }, 
+                  "type": "path", 
+                  "stroke": {
+                    "linecap": "round", 
+                    "miterlimit": "4", 
+                    "width": "0.3", 
+                    "dasharray": "none", 
+                    "opacity": "1", 
+                    "linejoin": "round"
+                  }, 
+                  "transform": "matrix(0,0.35277777,0.35277777,0,-216.88691,-138.3434)", 
+                  "name": "CB", 
+                  "id": "CB"
+                }
+              ], 
+              "name": "layer1", 
+              "id": "layer1"
+            }
+          ], 
+          "style": {
+            "overflow": "visible"
+          }
+        }, 
+        "meta": {
+          "name": "Symbol"
+        }
+      }
+    ], 
+    "meta": {
+      "tooltip": {
+        "location": "top", 
+        "text": "Breaker is unmanaged"
+      }, 
+      "name": "root"
+    }, 
+    "events": {
+      "dom": {
+        "onClick": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\tif not self.view.params.unmanaged:\n\t\tsystem.perspective.openPopup(self.view.params.tagPath, 'Main/Projects/VerCore/PopUps/Devices/CircuitBreakerFp', params = {'tagPath': self.view.params.tagPath}, title = self.view.custom.deviceName, resizable = True)\n\t\tpayload = {\n\t\t\t  'command' : 'openPopup'\n\t\t\t, 'self': self\n\t\t\t, 'event': event\n\t\t\t, 'parameters': {\n\t\t\t\t'id' : self.view.params.tagPath\n\t\t\t\t, 'view':'Main/Projects/VerCore/PopUps/Devices/CircuitBreakerFp'\n\t\t\t\t, 'params': {'tagPath': self.view.params.tagPath}\n\t\t\t\t, 'title' : self.view.custom.deviceName\n\t\t\t\t, 'resizable' : True\n\t\t\t}\n\t\t}\n\t\tsystem.perspective.sendMessage('pan-zoom-iframe-clicked', payload, scope = 'session')"
+          }
+        }
+      }
+    }, 
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "transforms": [
+            {
+              "code": "\tif value != 'unmanaged':\t\n\t\treturn 'Main/Devices/singleline/equipment/breaker/base Main/Devices/singleline/equipment/common/base Main/Devices/framework/clickable Main/Devices/singleline/equipment/breaker/{status}'.format(status = value)\n\telse:\n\t\treturn 'Main/Devices/singleline/equipment/breaker/base Main/Devices/singleline/equipment/common/base Main/Devices/singleline/equipment/breaker/{status}'.format(status = value)", 
+              "type": "script"
+            }
+          ], 
+          "type": "property", 
+          "config": {
+            "path": "view.custom.status"
+          }
+        }
+      }, 
+      "meta.tooltip.enabled": {
+        "binding": {
+          "type": "expr", 
+          "config": {
+            "expression": "{view.params.unmanaged}"
+          }
+        }
+      }, 
+      "props.direction": {
+        "binding": {
+          "transforms": [
+            {
+              "code": "\tif value['vertical']:\n\t\treturn 'row-reverse' if value['reverse'] else 'row'\n\telse:\n\t\treturn 'column' if value['reverse'] else 'column-reverse'", 
+              "type": "script"
+            }
+          ], 
+          "type": "expr-struct", 
+          "config": {
+            "struct": {
+              "vertical": "{view.params.vertical}", 
+              "reverse": "{view.params.reverse}"
+            }, 
+            "waitOnAll": true
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "params.reverse": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.normally": {
+      "persistent": true
+    }, 
+    "params.vertical": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.closed": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/IsBreakerClosed"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.alarmPriority": {
+      "persistent": true
+    }, 
+    "custom.tripped": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/IsBreakerTripped"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.status": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\tif value['unmanaged']:\n\t\treturn 'unmanaged'\n\telse:\t\n\t\tif value['tripped']:\n\t\t\treturn 'tripped'\n\t\telse:\n\t\t\tif value['closed']:\n\t\t\t\treturn 'closed'\n\t\t\telse:\n\t\t\t\treturn 'open'", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "unmanaged": "{view.params.unmanaged}", 
+            "closed": "{view.custom.closed}", 
+            "tripped": "{view.custom.tripped}"
+          }, 
+          "waitOnAll": true
+        }
+      }
+    }, 
+    "custom.deviceName": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\treturn value.rsplit(\"/\",1)[1]", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.unmanaged": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "custom": {
+    "alarmPriority": 0, 
+    "deviceName": "PQM2B", 
+    "currentAvg": {}, 
+    "voltage": {}, 
+    "activePowerTotal": {}, 
+    "popupTitle": "Site 1 - Data Hall 1 - Section 1 - PQM 2B"
+  }, 
+  "params": {
+    "reverse": false, 
+    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/Section1/PQM/PQM2B"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 59, 
+      "height": 48
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "justify": "space-between", 
+      "style": {
+        "padding": "1px", 
+        "classes": "Main/Devices/singleline/equipment/pqm/base Main/Devices/framework/clickable", 
+        "fill": "--neutral-90", 
+        "overflow": "visible", 
+        "gap": "2px"
+      }
+    }, 
+    "children": [
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "justify": "center", 
+          "style": {
+            "overflow": "visible", 
+            "gap": "1px"
+          }, 
+          "direction": "column"
+        }, 
+        "children": [
+          {
+            "type": "ia.display.label", 
+            "props": {
+              "style": {
+                "classes": "Main/Devices/singleline/equipment/pqm/title"
+              }
+            }, 
+            "meta": {
+              "name": "Title"
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.deviceName"
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.shapes.svg", 
+            "props": {
+              "viewBox": "0 0 16.898374 18.893619", 
+              "elements": [
+                {
+                  "type": "defs", 
+                  "name": "defs3", 
+                  "id": "defs3"
+                }, 
+                {
+                  "type": "group", 
+                  "transform": "translate(-3.5539058,-1.5539067)", 
+                  "elements": [
+                    {
+                      "type": "group", 
+                      "elements": [
+                        {
+                          "type": "rect", 
+                          "stroke": {
+                            "width": "1"
+                          }, 
+                          "name": "rect2", 
+                          "width": "8", 
+                          "x": "7.9999056", 
+                          "y": "6.3999066", 
+                          "id": "rect2", 
+                          "height": "0.8125"
+                        }, 
+                        {
+                          "rx": "4", 
+                          "fill": {
+                            "paint": "transparent", 
+                            "rule": "evenodd", 
+                            "opacity": "1"
+                          }, 
+                          "type": "rect", 
+                          "stroke": {
+                            "dashoffset": "0", 
+                            "paint": "var(--neutral-90)", 
+                            "linecap": "butt", 
+                            "miterlimit": "4", 
+                            "width": "0.9", 
+                            "dasharray": "none", 
+                            "opacity": "1", 
+                            "linejoin": "miter"
+                          }, 
+                          "name": "rect3", 
+                          "width": "15.998374", 
+                          "x": "4.0039058", 
+                          "y": "2.0039067", 
+                          "style": {
+                            "stopOpacity": "1", 
+                            "fontVariationSettings": "normal", 
+                            "opacity": "1", 
+                            "stopColor": "#000000"
+                          }, 
+                          "id": "rect3", 
+                          "height": "17.99362"
+                        }, 
+                        {
+                          "type": "group", 
+                          "stroke": {
+                            "width": "2.84647"
+                          }, 
+                          "transform": "matrix(0.3433454,0,0,0.35946423,7.8829483,8.081479)", 
+                          "elements": [
+                            {
+                              "d": "M 14.69,2.21 4.33,11.49 c -0.64,0.58 -0.28,1.65 0.58,1.73 L 13,14 8.15,20.76 c -0.22,0.31 -0.19,0.74 0.08,1.01 v 0 c 0.3,0.3 0.77,0.31 1.08,0.02 l 10.36,-9.28 c 0.64,-0.58 0.28,-1.65 -0.58,-1.73 L 11,10 15.85,3.24 C 16.07,2.93 16.04,2.5 15.77,2.23 v 0 C 15.47,1.93 15,1.92 14.69,2.21 Z", 
+                              "type": "path", 
+                              "stroke": {
+                                "width": "2.84647"
+                              }, 
+                              "name": "path1", 
+                              "id": "path1"
+                            }
+                          ], 
+                          "name": "g2-3", 
+                          "id": "g2-3"
+                        }
+                      ], 
+                      "name": "g2", 
+                      "id": "g2"
+                    }
+                  ], 
+                  "name": "g3", 
+                  "id": "g3"
+                }
+              ], 
+              "style": {
+                "margin": 0, 
+                "overflow": "visible"
+              }
+            }, 
+            "meta": {
+              "name": "Symbol"
+            }
+          }
+        ], 
+        "meta": {
+          "name": "SymbolAndTitle"
+        }, 
+        "position": {
+          "basis": "10px"
+        }
+      }, 
+      {
+        "type": "ia.container.flex", 
+        "props": {
+          "justify": "center", 
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/pqm/value", 
+            "overflow": "visible", 
+            "gap": "1px"
+          }, 
+          "direction": "column"
+        }, 
+        "children": [
+          {
+            "type": "ia.display.view", 
+            "props": {
+              "path": "Main/Projects/VerCore/HomePage/SingleLine/EmbeddedViews/AlarmIndicator"
+            }, 
+            "meta": {
+              "name": "AlarmIndicator"
+            }, 
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "type": "expr", 
+                  "config": {
+                    "expression": "{view.custom.alarmPriority} != 0"
+                  }
+                }
+              }, 
+              "meta.visible": {
+                "binding": {
+                  "type": "expr", 
+                  "config": {
+                    "expression": "{view.custom.alarmPriority} != ''"
+                  }
+                }
+              }, 
+              "props.params.priority": {
+                "binding": {
+                  "type": "property", 
+                  "config": {
+                    "path": "view.custom.alarmPriority"
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.display.label", 
+            "props": {
+              "style": {
+                "classes": "Main/Devices/framework/data/numeric-value"
+              }
+            }, 
+            "meta": {
+              "name": "Voltage"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "transforms": [
+                    {
+                      "code": "\treturn '{value} {units}'.format(value = round(value['value'],1), units = value['units'])", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "expr-struct", 
+                  "config": {
+                    "struct": {
+                      "units": "{view.custom.voltage.units}", 
+                      "value": "{view.custom.voltage.value}"
+                    }, 
+                    "waitOnAll": true
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.display.label", 
+            "props": {
+              "style": {
+                "classes": "Main/Devices/framework/data/numeric-value"
+              }
+            }, 
+            "meta": {
+              "name": "Power"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "transforms": [
+                    {
+                      "code": "\treturn '{value} {units}'.format(value = round(value['value'],1), units = value['units'])", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "expr-struct", 
+                  "config": {
+                    "struct": {
+                      "units": "{view.custom.activePowerTotal.units}", 
+                      "value": "{view.custom.activePowerTotal.value}"
+                    }, 
+                    "waitOnAll": true
+                  }
+                }
+              }
+            }
+          }, 
+          {
+            "type": "ia.display.label", 
+            "props": {
+              "style": {
+                "classes": "Main/Devices/framework/data/numeric-value"
+              }
+            }, 
+            "meta": {
+              "name": "Current"
+            }, 
+            "position": {
+              "shrink": 0
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "transforms": [
+                    {
+                      "code": "\treturn '{value} {units}'.format(value = round(value['value'],1), units = value['units'])", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "expr-struct", 
+                  "config": {
+                    "struct": {
+                      "units": "{view.custom.currentAvg.units}", 
+                      "value": "{view.custom.currentAvg.value}"
+                    }, 
+                    "waitOnAll": true
+                  }
+                }
+              }
+            }
+          }
+        ], 
+        "meta": {
+          "name": "Data"
+        }, 
+        "position": {
+          "shrink": 0
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }, 
+    "events": {
+      "dom": {
+        "onClick": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\tviewPath = \"Main/Projects/VerCore/PopUps/Devices/PqmFp\"\n\ttagPath = self.view.params.tagPath\n\tdeviceName = self.view.custom.deviceName\n\tviewParams = {\"tagPath\": tagPath, \"showClose\": True}\n\tpopupTitle = self.view.custom.popupTitle\n\n\tpayload = {\n\t\t  'command' : 'openPopup'\n\t\t, 'self': self\n\t\t, 'event': event\n\t\t, 'parameters': {\n\t\t\t'id' : tagPath\n\t\t\t, 'view': viewPath\n\t\t\t, 'params': viewParams\n\t\t\t, 'title' : popupTitle\n\t\t\t, 'resizable' : False\n\t\t\t, 'modal': True\n\t\t\t, 'showCloseIcon': False\n\t\t}\n\t}\n\tsystem.perspective.sendMessage('pan-zoom-iframe-clicked', payload, scope = 'session')"
+          }
+        }
+      }
+    }, 
+    "propConfig": {
+      "props.direction": {
+        "binding": {
+          "type": "expr", 
+          "config": {
+            "expression": "if({view.params.reverse}, 'row-reverse', 'row')"
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "custom.activePowerTotal.value": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Power/ActivePowerTotal"
+        }
+      }
+    }, 
+    "params.reverse": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.voltage.units": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Voltage/VoltageLLMean.EngUnit"
+        }
+      }
+    }, 
+    "custom.alarmPriority": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\talarmMap = {\n\t\t\t\"Low\": 1,\n\t\t\t\"High\": 3\n\t\t}\n\t\n\ttagPath = value['tagPath']\n\t\n\treturn max(set([alarmMap.get(str(alarm.get(\"priority\"))) for alarm in system.alarm.queryStatus(state=[\"ActiveUnacked\", \"ActiveAcked\"], path=[\"*%s*\" % tagPath.rsplit(\"]\",1)[1]])] + [0]))", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "refresh": "{[default]Exchange/DataCenter/Watchdog/rate10sec}", 
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "waitOnAll": true
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.currentAvg.units": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Current/CurrentAbcMean.EngUnit"
+        }
+      }
+    }, 
+    "custom.activePowerTotal": {
+      "persistent": true
+    }, 
+    "custom.voltage.value": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Voltage/VoltageLLMean"
+        }
+      }
+    }, 
+    "custom.voltage": {
+      "persistent": true
+    }, 
+    "custom.popupTitle": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Info/PopupTitle"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.currentAvg.value": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Current/CurrentAbcMean"
+        }
+      }
+    }, 
+    "custom.currentAvg": {
+      "persistent": true
+    }, 
+    "custom.deviceName": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\treturn value.rsplit(\"/\",1)[1]", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.activePowerTotal.units": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Power/ActivePowerTotal.EngUnit"
+        }
+      }
+    }
+  }
+}

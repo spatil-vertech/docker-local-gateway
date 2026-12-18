@@ -1,0 +1,246 @@
+{
+  "custom": {
+    "active": true, 
+    "alarmPriority": 0, 
+    "deviceName": "PDU1A", 
+    "popupTitle": "Site 1 - Data Hall 1 - Section 1 - PDU 1A", 
+    "activePower": "167.85", 
+    "status": "Warning"
+  }, 
+  "params": {
+    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/Section1/PDU/PDU1A"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 106, 
+      "height": 150
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "justify": "space-evenly", 
+      "style": {
+        "classes": "Main/Devices/singleline/equipment/device/on Main/Devices/framework/clickable", 
+        "overflow": "hidden"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.view", 
+        "props": {
+          "path": "Main/Projects/VerCore/HomePage/SingleLine/EmbeddedViews/AlarmIndicator"
+        }, 
+        "meta": {
+          "name": "AlarmIndicator"
+        }, 
+        "position": {
+          "shrink": 0, 
+          "basis": "30%"
+        }, 
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.custom.alarmPriority} > 0"
+              }
+            }
+          }, 
+          "props.params.priority": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.alarmPriority"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base"
+          }
+        }, 
+        "meta": {
+          "name": "DeviceName"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.deviceName"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base Main/Devices/singleline/equipment/common/value"
+          }
+        }, 
+        "meta": {
+          "name": "DeviceStatus"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.custom.status}"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base Main/Devices/singleline/equipment/common/value"
+          }
+        }, 
+        "meta": {
+          "name": "ActivePower"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.custom.activePower} + \" kW\""
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }, 
+    "events": {
+      "dom": {
+        "onClick": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\tviewPath = \"Main/Projects/VerCore/PopUps/Devices/PduFp\"\n\ttagPath = self.view.params.tagPath\n\tviewParams = {\"tagPath\": tagPath}\n\tpopupTitle = self.view.custom.popupTitle\n\n\tpayload = {\n\t\t  'command' : 'openPopup'\n\t\t, 'self': self\n\t\t, 'event': event\n\t\t, 'parameters': {\n\t\t\t'id' : tagPath\n\t\t\t, 'view': viewPath\n\t\t\t, 'params': viewParams\n\t\t\t, 'title' : popupTitle\n\t\t\t, 'resizable' : True\n\t\t\t, 'modal': True\n\t\t\t, 'showCloseIcon': False\n\t\t}\n\t}\n\tsystem.perspective.sendMessage('pan-zoom-iframe-clicked', payload, scope = 'session')"
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "custom.activePower": {
+      "binding": {
+        "transforms": [
+          {
+            "type": "format", 
+            "formatValue": "0.##", 
+            "formatType": "numeric"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Inlet/Inlet1/ActivePower"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.alarmPriority": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\ttagPath = value.tagPath\n\talarmMap = {\n\t\t\t\"Low\": 1,\n\t\t\t\"High\": 3\n\t\t}\n\n\treturn max(set([alarmMap.get(str(alarm.get(\"priority\"))) for alarm in system.alarm.queryStatus(state=[\"ActiveUnacked\", \"ActiveAcked\"], path=[\"*%s*\" % tagPath.rsplit(\"]\",1)[1]])] + [0]))", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "watchdog": "{[default]Exchange/DataCenter/Watchdog/rate10sec}", 
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "waitOnAll": true
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.status": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\ttagPath = value.tagPath\n\t\n\tstatusMap = {\n\t\t\"False\": \"Warning\",\n\t\t\"True\": \"Normal\"\n\t}\n\t\n\toutletControlCoilStatus = all([a.value for a in system.tag.readBlocking([\"%s/IsControlCoilEnergized\" % tag.get(\"fullPath\") for tag in system.tag.browse(\"%s/Outlet\" % tagPath)])])\n\tocpTripped = all([a.value for a in system.tag.readBlocking([\"%s/IsOcpTripped\" % tag.get(\"fullPath\") for tag in system.tag.browse(\"%s/Ocp\" % tagPath)])])\n\tinletSPStatus = all([a.value for a in system.tag.readBlocking([\"%s/IsSurgeProtectorHealthy\" % tag.get(\"fullPath\") for tag in system.tag.browse(\"%s/Inlet\" % tagPath)])])\n\t\n\tstatus = outletControlCoilStatus and not ocpTripped and not inletSPStatus\n\treturn statusMap.get(str(status))", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "watchdog": "{[default]Exchange/DataCenter/rate30sec}", 
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "waitOnAll": true
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.active": {
+      "persistent": true
+    }, 
+    "custom.popupTitle": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Info/PopupTitle"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.deviceName": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\treturn value.rsplit(\"/\",1)[1]", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }, 
+      "persistent": true
+    }
+  }
+}

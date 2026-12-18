@@ -1,0 +1,359 @@
+{
+  "custom": {
+    "alarmPriority": 0, 
+    "deviceName": "UPS1A", 
+    "batteryDischarging": "Not discharging", 
+    "popupTitle": "Site 1 - Data Hall 1 - Section 1 - UPS 1A", 
+    "systemStatus": "Online", 
+    "batteryCapacity": 95.6, 
+    "batteryCharging": "Charging"
+  }, 
+  "params": {
+    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/Section1/UPS/UPS1A"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 187, 
+      "height": 153
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "justify": "space-evenly", 
+      "style": {
+        "overflow": "hidden"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.view", 
+        "props": {
+          "path": "Main/Projects/VerCore/HomePage/SingleLine/EmbeddedViews/AlarmIndicator"
+        }, 
+        "meta": {
+          "name": "AlarmIndicator"
+        }, 
+        "position": {
+          "shrink": 0, 
+          "basis": "30%"
+        }, 
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.custom.alarmPriority} > 0"
+              }
+            }
+          }, 
+          "props.params.priority": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.alarmPriority"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base"
+          }
+        }, 
+        "meta": {
+          "name": "DeviceName"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.deviceName"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base"
+          }
+        }, 
+        "meta": {
+          "name": "DeviceStatus"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.systemStatus"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base Main/Devices/singleline/equipment/common/value"
+          }
+        }, 
+        "meta": {
+          "name": "BatteryCharging"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.batteryCharging"
+              }
+            }
+          }
+        }
+      }, 
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base Main/Devices/singleline/equipment/common/value"
+          }
+        }, 
+        "meta": {
+          "name": "BatteryCharge"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr", 
+              "config": {
+                "expression": "{view.custom.batteryCapacity} + \" %\""
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }, 
+    "events": {
+      "dom": {
+        "onClick": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\tviewPath = \"Main/Projects/VerCore/PopUps/Devices/UpsFp\"\n\ttagPath = self.view.params.tagPath\n\tpopupTitle = self.view.custom.popupTitle\n\tviewParams = {\"tagPath\": tagPath}\n\t\n\tpayload = {\n\t\t  'command' : 'openPopup'\n\t\t, 'self': self\n\t\t, 'event': event\n\t\t, 'parameters': {\n\t\t\t'id' : 'upsPopup-{tagPath}'.format(tagPath = tagPath)\n\t\t\t, 'view': viewPath\n\t\t\t, 'params': viewParams\n\t\t\t, 'title' : popupTitle\n\t\t\t, 'resizable' : True\n\t\t\t, 'modal': False\n\t\t\t, 'showCloseIcon': False\n\t\t}\n\t}\n\tsystem.perspective.sendMessage('pan-zoom-iframe-clicked', payload, scope = 'session')"
+          }
+        }
+      }
+    }, 
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "transforms": [
+            {
+              "code": "\tdeviceStatusClass = 'Main/Devices/singleline/equipment/device/on' if value == 'Online' else 'Main/Devices/singleline/equipment/device/off'\n\t\n\treturn '{deviceStatusClass} Main/Devices/framework/clickable'.format(deviceStatusClass = deviceStatusClass)", 
+              "type": "script"
+            }
+          ], 
+          "type": "property", 
+          "config": {
+            "path": "view.custom.systemStatus"
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.batteryCapacity": {
+      "binding": {
+        "transforms": [
+          {
+            "expression": "round({value},1)", 
+            "type": "expression"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Battery/BatteryCapacityRemaining"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.alarmPriority": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\ttagPath = value.tagPath\n\talarmMap = {\n\t\t\t\"Low\": 1,\n\t\t\t\"High\": 3\n\t\t}\n\t\n\treturn max(set([alarmMap.get(str(alarm.get(\"priority\"))) for alarm in system.alarm.queryStatus(state=[\"ActiveUnacked\", \"ActiveAcked\"], path=[\"*%s*\" % tagPath.rsplit(\"]\",1)[1]])] + [0]))", 
+            "type": "script"
+          }
+        ], 
+        "type": "expr-struct", 
+        "config": {
+          "struct": {
+            "watchdog": "{[default]Exchange/DataCenter/Watchdog/rate10sec}", 
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "waitOnAll": true
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.batteryDischarging": {
+      "binding": {
+        "transforms": [
+          {
+            "outputType": "scalar", 
+            "type": "map", 
+            "mappings": [
+              {
+                "output": "Not discharging", 
+                "input": false
+              }, 
+              {
+                "output": "Discharging", 
+                "input": true
+              }
+            ], 
+            "inputType": "scalar", 
+            "fallback": "Unknown"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Battery/IsBatteryDischarging"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.batteryCharging": {
+      "binding": {
+        "transforms": [
+          {
+            "outputType": "scalar", 
+            "type": "map", 
+            "mappings": [
+              {
+                "output": "Not charging", 
+                "input": false
+              }, 
+              {
+                "output": "Charging", 
+                "input": true
+              }
+            ], 
+            "inputType": "scalar", 
+            "fallback": "Unknown"
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Battery/IsBatteryCharging"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.systemStatus": {
+      "binding": {
+        "transforms": [
+          {
+            "outputType": "scalar", 
+            "type": "map", 
+            "mappings": [
+              {
+                "output": "Online", 
+                "input": 1
+              }, 
+              {
+                "output": "Offline", 
+                "input": 0
+              }
+            ], 
+            "inputType": "scalar", 
+            "fallback": null
+          }
+        ], 
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Status/SystemStatus"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.popupTitle": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Info/PopupTitle"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.deviceName": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\treturn value.rsplit(\"/\",1)[1]", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }, 
+      "persistent": true
+    }
+  }
+}

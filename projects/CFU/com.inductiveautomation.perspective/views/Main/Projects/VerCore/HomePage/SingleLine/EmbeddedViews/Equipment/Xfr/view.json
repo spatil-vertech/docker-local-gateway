@@ -1,0 +1,101 @@
+{
+  "custom": {
+    "deviceName": "Utility XFR1A", 
+    "popupTitle": "Site 1 - Data Hall 1 - Section 1 - XFR 1A"
+  }, 
+  "params": {
+    "tagPath": "[default]VerInc/VerCore/Site1/DataHall1/Section1/XFR/XFR1A"
+  }, 
+  "props": {
+    "defaultSize": {
+      "width": 124, 
+      "height": 52
+    }
+  }, 
+  "root": {
+    "type": "ia.container.flex", 
+    "props": {
+      "justify": "space-evenly", 
+      "style": {
+        "classes": "Main/Devices/singleline/equipment/device/off Main/Devices/framework/clickable", 
+        "overflow": "hidden"
+      }, 
+      "direction": "column"
+    }, 
+    "children": [
+      {
+        "type": "ia.display.label", 
+        "props": {
+          "style": {
+            "classes": "Main/Devices/singleline/equipment/common/base"
+          }
+        }, 
+        "meta": {
+          "name": "DeviceName"
+        }, 
+        "position": {
+          "shrink": 0
+        }, 
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property", 
+              "config": {
+                "path": "view.custom.deviceName"
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }, 
+    "events": {
+      "dom": {
+        "onClick": {
+          "type": "script", 
+          "scope": "G", 
+          "config": {
+            "script": "\tviewPath = \"Main/Projects/VerCore/PopUps/Devices/XfrFp\"\n\ttagPath = self.view.params.tagPath\n\tpopupTitle = self.view.custom.popupTitle\n\tviewParams = {\"tagPath\": tagPath}\n\n\tpayload = {\n\t\t  'command' : 'openPopup'\n\t\t, 'self': self\n\t\t, 'event': event\n\t\t, 'parameters': {\n\t\t\t'id' : tagPath\n\t\t\t, 'view': viewPath\n\t\t\t, 'params': viewParams\n\t\t\t, 'title' : popupTitle\n\t\t\t, 'resizable': False\n\t\t\t, 'modal': True\n\t\t\t, 'showCloseIcon': False\n\t\t}\n\t}\n\t\n\tsystem.perspective.sendMessage('pan-zoom-iframe-clicked', payload, scope = 'session')"
+          }
+        }
+      }
+    }
+  }, 
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "input", 
+      "persistent": true
+    }, 
+    "custom.popupTitle": {
+      "binding": {
+        "type": "tag", 
+        "config": {
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          }, 
+          "fallbackDelay": 2.5, 
+          "mode": "indirect", 
+          "tagPath": "{tagPath}/Info/PopupTitle"
+        }
+      }, 
+      "persistent": true
+    }, 
+    "custom.deviceName": {
+      "binding": {
+        "transforms": [
+          {
+            "code": "\treturn 'Utility {name}'.format(name = value.rsplit(\"/\",1)[1])", 
+            "type": "script"
+          }
+        ], 
+        "type": "property", 
+        "config": {
+          "path": "view.params.tagPath"
+        }
+      }, 
+      "persistent": true
+    }
+  }
+}

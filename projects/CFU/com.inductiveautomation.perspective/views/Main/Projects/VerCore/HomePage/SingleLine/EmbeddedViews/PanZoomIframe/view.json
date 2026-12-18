@@ -1,0 +1,80 @@
+{
+  "custom": {}, 
+  "params": {
+    "inputs": {
+      "targetDetailedUrl": "", 
+      "width": "100%", 
+      "targetUrl": "/single-line-iframe", 
+      "height": "100%"
+    }
+  }, 
+  "props": {}, 
+  "root": {
+    "type": "ia.container.coord", 
+    "props": {
+      "style": {
+        "backgroundColor": "--neutral-10", 
+        "touch-action": "none"
+      }
+    }, 
+    "children": [
+      {
+        "type": "ia.display.iframe", 
+        "props": {
+          "style": {
+            "touch-action": "none"
+          }
+        }, 
+        "meta": {
+          "name": "Iframe"
+        }, 
+        "position": {
+          "width": "100%", 
+          "height": "100%"
+        }, 
+        "propConfig": {
+          "props.src": {
+            "binding": {
+              "transforms": [
+                {
+                  "code": "\tendpoint = '{gatewayAddress}/system/webdev/{projectName}/vercore/pan-zoom-iframe/html?gatewayAddress={gatewayAddress}&projectName={projectName}&targetUrl={targetUrl}&targetDetailedUrl={targetDetailedUrl}&height={height}&width={width}'\n\tif value['address'] is None:\n\t\tgatewayAddress = system.util.getGatewayAddress()\n\telse:\n\t\tgatewayAddress = value['address']\n\tprops = {\n\t\t\t  'gatewayAddress': gatewayAddress\n\t\t\t, 'projectName': system.util.getProjectName()\n\t\t\t, 'targetUrl': value['inputs']['targetUrl']\n\t\t\t, 'targetDetailedUrl' : value['inputs']['targetDetailedUrl']\n\t\t\t, 'height': str(value['inputs']['height']).replace('%','%25')\n\t\t\t, 'width' : str(value['inputs']['width']).replace('%','%25')\n\t}\n\treturn endpoint.format(**props)", 
+                  "type": "script"
+                }
+              ], 
+              "type": "expr-struct", 
+              "config": {
+                "struct": {
+                  "address": "{session.props.gateway.address}", 
+                  "inputs": "{view.params.inputs}"
+                }, 
+                "waitOnAll": true
+              }
+            }
+          }
+        }
+      }
+    ], 
+    "meta": {
+      "name": "root"
+    }, 
+    "scripts": {
+      "messageHandlers": [
+        {
+          "viewScope": true, 
+          "script": "\tif 'command' in payload:\n\t\tif payload['command'].lower() == 'openpopup':\n\t\t\ttry:\n\t\t\t\tbreakpoint = int(self.session.custom.breakpoint)\n\t\t\texcept:\n\t\t\t\tbreakpoint = 1200  # CFU has no session.custom.breakpoint\n\t\t\tif int(self.page.props.dimensions.viewport.width) <= breakpoint:\n\t\t\t\tpayload['parameters']['position'] = {\"width\": \"100%\", \"height\": \"100%\"}\n\t\t\t\tpayload['parameters']['params']['mobile'] = True\n\t\t\t\tpayload['parameters']['resizable'] = False\n\t\t\t\tpayload['parameters']['draggable'] = False\n\t\t\tsystem.perspective.openPopup(**payload['parameters'])\t\t\n\t\t\tsystem.perspective.closePopup(payload['parameters']['id'], pageId = payload['self'].view.page.id)", 
+          "messageType": "pan-zoom-iframe-clicked", 
+          "sessionScope": true, 
+          "pageScope": true
+        }
+      ], 
+      "customMethods": [], 
+      "extensionFunctions": null
+    }
+  }, 
+  "propConfig": {
+    "params.inputs": {
+      "paramDirection": "input", 
+      "persistent": true
+    }
+  }
+}
